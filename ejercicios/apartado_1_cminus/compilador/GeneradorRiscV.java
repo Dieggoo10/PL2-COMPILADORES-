@@ -2,6 +2,7 @@ import java.util.List;
 import java.util.Set;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.misc.Interval;
+import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.ParseTreeProperty;
 
 /**
@@ -10,10 +11,25 @@ import org.antlr.v4.runtime.tree.ParseTreeProperty;
  * (los mismos que los ejemplos 1 a 12 hechos a mano).
  *
  * Expresiones: cada visita deja el valor en el siguiente temporal libre
- * (t0, t1, ... t6) y devuelve su número. En un operador binario el
+ * (t0, t1, ... t5) y devuelve su número. En un operador binario el
  * resultado queda en el temporal del operando izquierdo y se libera el
  * derecho. 'ocupados' es el número de temporales en uso. Una llamada a una
  * función void devuelve -1.
+ *
+ * t6 no se reparte: es el registro auxiliar (AUX) para direcciones que se
+ * usan en el momento (la de una global, la base de un array) y para
+ * recuperar un operando que se ha tenido que guardar en la pila.
+ *
+ * Sin límite de temporales: si al ir a evaluar el segundo operando de una
+ * operación ya no queda ningún temporal libre, el primero se guarda en la
+ * pila, el segundo se calcula en ese mismo temporal y el primero se
+ * recupera en t6 justo antes de operar (apilarSiLleno / desapilar).
+ *
+ * Optimizaciones (se desactivan con -O0):
+ *  - plegado de constantes: una (sub)expresión cuyos operandos son todos
+ *    constantes se calcula al compilar y se genera un solo li;
+ *  - mirilla (clase Mirilla): elimina cargas y almacenamientos
+ *    redundantes, mv inútiles y saltos a la instrucción siguiente.
  *
  * Registro de activación (s0 = sp al entrar en la función):
  *     s0-4  ra
@@ -32,7 +48,8 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
         public LimiteExcedido(int linea, String msg) { super(msg); this.linea = linea; }
     }
 
-    private static final int NUM_TEMPORALES = 7;   // t0..t6
+    private static final int NUM_TEMPORALES = 6;   // t0..t5 para valores intermedios
+    private static final String AUX = "t6";        // registro auxiliar (no se reparte)
 
     /** Nombres que no se pueden usar como etiqueta tal cual (registros e instrucciones). */
     private static final Set<String> RESERVADOS = Set.of(
@@ -49,14 +66,21 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
     private final CMinusParser.ProgramContext programa;
     private final StringBuilder out = new StringBuilder();
 
+    private final boolean optimizar;
     private int ocupados;           // temporales en uso
     private int etiquetas;          // contador para etiquetas únicas
     private Simbolo funcionActual;
     private boolean usaArrays;      // hace falta la rutina error_indice
+    private boolean usaInput;       // hace falta la rutina de input()
 
     public GeneradorRiscV(AnalizadorSemantico sem, CMinusParser.ProgramContext programa) {
+        this(sem, programa, true);
+    }
+
+    public GeneradorRiscV(AnalizadorSemantico sem, CMinusParser.ProgramContext programa, boolean optimizar) {
         this.sem = sem;
         this.programa = programa;
+        this.optimizar = optimizar;
     }
 
     // ------------------------------------------------------------------
@@ -76,14 +100,38 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
     private String t(int k) { return "t" + k; }
 
     private int nuevo(ParserRuleContext ctx) {
+        // No debería pasar nunca: toda evaluación empieza con al menos un
+        // temporal libre gracias a apilarSiLleno. Se deja como comprobación.
         if (ocupados >= NUM_TEMPORALES) {
             throw new LimiteExcedido(ctx.getStart().getLine(),
-                "expresión demasiado compleja: necesita más de " + NUM_TEMPORALES + " temporales");
+                "error interno del generador: no quedan temporales libres");
         }
         return ocupados++;
     }
 
     private void liberar() { ocupados--; }
+
+    /**
+     * Se llama con el primer operando ya calculado en t(a), antes de evaluar
+     * el segundo. Si no queda ningún temporal libre, guarda t(a) en la pila y
+     * lo libera, de modo que el segundo operando se calcule en t(a).
+     * Devuelve true si lo ha apilado (entonces hay que llamar a desapilar).
+     */
+    private boolean apilarSiLleno(int a) {
+        if (ocupados < NUM_TEMPORALES) return false;
+        comentario("no quedan temporales libres: " + t(a) + " se guarda en la pila");
+        ins("addi", "sp, sp, -4");
+        ins("sw", t(a) + ", 0(sp)");
+        liberar();
+        return true;
+    }
+
+    /** Recupera en AUX (t6) el operando guardado por apilarSiLleno. */
+    private String desapilar() {
+        ins("lw", AUX + ", 0(sp)");
+        ins("addi", "sp, sp, 4");
+        return AUX;
+    }
 
     /** Etiqueta en ensamblador de una variable global o función. */
     public static String nombre(String id) {
@@ -112,8 +160,15 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
     @Override
     public Integer visitProgram(CMinusParser.ProgramContext ctx) {
         out.append("# Código generado por el compilador de C- (PL2)\n");
-        if (!sem.globales.isEmpty()) {
+        boolean conInput = llamaAInput(ctx);
+        if (!sem.globales.isEmpty() || conInput) {
             out.append("\n        .data\n");
+            if (conInput) {
+                // Buffer de la línea que lee input(). El '_' no puede aparecer en
+                // un identificador de C-, así que no choca con ninguna global.
+                out.append(String.format("%-15s .zero %d%s# línea leída por input()%n",
+                    "_buffer_input:", TAM_BUFFER_INPUT + 4, "        "));
+            }
             for (Simbolo g : sem.globales) {
                 String et = nombre(g.nombre) + ":";
                 if (g.esArray) {
@@ -141,7 +196,74 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
             ins("li", "a7, 93");
             ins("ecall");
         }
+        if (usaInput) rutinaInput();
         return null;
+    }
+
+    /** ¿Hay alguna llamada a input() en el subárbol? (input no se puede redeclarar) */
+    private static boolean llamaAInput(ParseTree n) {
+        if (n instanceof CMinusParser.CallContext c && c.ID().getText().equals("input")) return true;
+        for (int i = 0; i < n.getChildCount(); i++) {
+            if (llamaAInput(n.getChild(i))) return true;
+        }
+        return false;
+    }
+
+    private static final int TAM_BUFFER_INPUT = 16;
+
+    /**
+     * int input(void): lee una línea de la consola con la llamada 63 (read,
+     * a0 = 0 entrada estándar, a1 = buffer, a2 = tamaño máximo; devuelve en
+     * a0 los bytes leídos) y la convierte a entero: salta espacios, admite
+     * un '-' y acumula dígitos hasta el primer carácter que no lo sea.
+     * Es una función hoja: solo usa a0-a2, a7 y t0-t3, que conserva el
+     * llamador (los temporales vivos ya se guardan en visitCall).
+     */
+    private void rutinaInput() {
+        out.append("\n# ---------------------------------------------------------------\n");
+        out.append("# int input(void): lee una línea (llamada 63) y la convierte a entero\n");
+        out.append("# ---------------------------------------------------------------\n");
+        etiqueta("input");
+        ins("li", "a0, 0               # 0 = entrada estándar (consola)");
+        ins("la", "a1, _buffer_input");
+        ins("li", "a2, " + TAM_BUFFER_INPUT);
+        ins("li", "a7, 63");
+        ins("ecall");
+        ins("bgez", "a0, _input_leido     # a0 = bytes leídos (negativo si error)");
+        ins("li", "a0, 0");
+        etiqueta("_input_leido");
+        ins("add", "t0, a1, a0          # marcar el final de lo leído con un 0");
+        ins("sb", "zero, 0(t0)");
+        ins("mv", "t0, a1              # t0 recorre el buffer");
+        ins("li", "a0, 0               # a0 = valor acumulado");
+        ins("li", "t1, 0               # t1 = 1 si es negativo");
+        etiqueta("_input_espacios");
+        ins("lbu", "t2, 0(t0)");
+        ins("li", "t3, 32              # ' '");
+        ins("bne", "t2, t3, _input_signo");
+        ins("addi", "t0, t0, 1");
+        ins("j", "_input_espacios");
+        etiqueta("_input_signo");
+        ins("li", "t3, 45              # '-'");
+        ins("bne", "t2, t3, _input_digito");
+        ins("li", "t1, 1");
+        ins("addi", "t0, t0, 1");
+        etiqueta("_input_digito");
+        ins("lbu", "t2, 0(t0)");
+        ins("addi", "t2, t2, -48         # carácter -> dígito");
+        ins("bltz", "t2, _input_fin       # menor que '0': se acaba el número");
+        ins("li", "t3, 9");
+        ins("bgt", "t2, t3, _input_fin    # mayor que '9': se acaba el número");
+        ins("li", "t3, 10");
+        ins("mul", "a0, a0, t3");
+        ins("add", "a0, a0, t2");
+        ins("addi", "t0, t0, 1");
+        ins("j", "_input_digito");
+        etiqueta("_input_fin");
+        ins("beqz", "t1, _input_ret");
+        ins("neg", "a0, a0");
+        etiqueta("_input_ret");
+        ins("ret");
     }
 
     @Override
@@ -314,7 +436,12 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
         if (v.expression() != null) {
             // v[E1] = E2: dirección en tK, valor en tK+1
             int dir = direccionElemento(v);
+            boolean apilado = apilarSiLleno(dir);
             int val = visit(ctx.expression());
+            if (apilado) {                          // la dirección estaba en la pila
+                ins("sw", t(val) + ", 0(" + desapilar() + ")");
+                return val;                         // val == dir: mismo temporal
+            }
             ins("sw", t(val) + ", 0(" + t(dir) + ")");
             ins("mv", t(dir) + ", " + t(val));      // el valor sigue disponible (a = v[i] = 3)
             liberar();
@@ -322,10 +449,8 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
         }
         int val = visit(ctx.expression());
         if (s.global) {
-            int aux = nuevo(ctx);
-            ins("la", t(aux) + ", " + nombre(s.nombre));
-            ins("sw", t(val) + ", 0(" + t(aux) + ")");
-            liberar();
+            ins("la", AUX + ", " + nombre(s.nombre));
+            ins("sw", t(val) + ", 0(" + AUX + ")");
         } else {
             ins("sw", t(val) + ", " + s.desplazamiento + "(s0)");
         }
@@ -336,6 +461,8 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
     public Integer visitLogicalOrExpression(CMinusParser.LogicalOrExpressionContext ctx) {
         List<CMinusParser.LogicalAndExpressionContext> ops = ctx.logicalAndExpression();
         if (ops.size() == 1) return visit(ops.get(0));
+        Integer c = plegar(ctx);
+        if (c != null) return cargarConstante(ctx, c);
         // Cortocircuito: en cuanto un operando es cierto, el resultado es 1.
         String fin = "o_fin" + (++etiquetas);
         int r = visit(ops.get(0));
@@ -354,6 +481,8 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
     public Integer visitLogicalAndExpression(CMinusParser.LogicalAndExpressionContext ctx) {
         List<CMinusParser.SimpleExpressionContext> ops = ctx.simpleExpression();
         if (ops.size() == 1) return visit(ops.get(0));
+        Integer c = plegar(ctx);
+        if (c != null) return cargarConstante(ctx, c);
         // Cortocircuito: en cuanto un operando es falso (0), el resultado es 0.
         String fin = "y_fin" + (++etiquetas);
         int r = visit(ops.get(0));
@@ -369,50 +498,69 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
 
     @Override
     public Integer visitSimpleExpression(CMinusParser.SimpleExpressionContext ctx) {
+        if (ctx.relop() == null) return visit(ctx.additiveExpression(0));
+        Integer c = plegar(ctx);
+        if (c != null) return cargarConstante(ctx, c);
         int a = visit(ctx.additiveExpression(0));
-        if (ctx.relop() == null) return a;
+        boolean apilado = apilarSiLleno(a);
         int b = visit(ctx.additiveExpression(1));
-        String ta = t(a), tb = t(b);
+        // Si el izquierdo se apiló, se recupera en t6 y el resultado va a t(a) (== t(b)).
+        String ta = t(a), tb = t(b), izq = apilado ? desapilar() : ta;
         switch (ctx.relop().getText()) {
-            case "<":  ins("slt", ta + ", " + ta + ", " + tb); break;
-            case ">":  ins("slt", ta + ", " + tb + ", " + ta); break;
-            case "<=": ins("slt", ta + ", " + tb + ", " + ta); ins("xori", ta + ", " + ta + ", 1"); break;
-            case ">=": ins("slt", ta + ", " + ta + ", " + tb); ins("xori", ta + ", " + ta + ", 1"); break;
-            case "==": ins("sub", ta + ", " + ta + ", " + tb); ins("seqz", ta + ", " + ta); break;
-            default:   ins("sub", ta + ", " + ta + ", " + tb); ins("snez", ta + ", " + ta); break;
+            case "<":  ins("slt", ta + ", " + izq + ", " + tb); break;
+            case ">":  ins("slt", ta + ", " + tb + ", " + izq); break;
+            case "<=": ins("slt", ta + ", " + tb + ", " + izq); ins("xori", ta + ", " + ta + ", 1"); break;
+            case ">=": ins("slt", ta + ", " + izq + ", " + tb); ins("xori", ta + ", " + ta + ", 1"); break;
+            case "==": ins("sub", ta + ", " + izq + ", " + tb); ins("seqz", ta + ", " + ta); break;
+            default:   ins("sub", ta + ", " + izq + ", " + tb); ins("snez", ta + ", " + ta); break;
         }
-        liberar();
+        if (!apilado) liberar();
         return a;
     }
 
     @Override
     public Integer visitAdditiveExpression(CMinusParser.AdditiveExpressionContext ctx) {
+        if (ctx.term().size() == 1) return visit(ctx.term(0));
+        Integer c = plegar(ctx);
+        if (c != null) return cargarConstante(ctx, c);
         int a = visit(ctx.term(0));
         for (int i = 1; i < ctx.term().size(); i++) {
             String op = ctx.getChild(2 * i - 1).getText();
-            int b = visit(ctx.term(i));
-            ins(op.equals("+") ? "add" : "sub", t(a) + ", " + t(a) + ", " + t(b));
-            liberar();
+            operar(op.equals("+") ? "add" : "sub", a, ctx.term(i));
         }
         return a;
     }
 
     @Override
     public Integer visitTerm(CMinusParser.TermContext ctx) {
+        if (ctx.unaryExpression().size() == 1) return visit(ctx.unaryExpression(0));
+        Integer c = plegar(ctx);
+        if (c != null) return cargarConstante(ctx, c);
         int a = visit(ctx.unaryExpression(0));
         for (int i = 1; i < ctx.unaryExpression().size(); i++) {
             String op = ctx.getChild(2 * i - 1).getText();
-            int b = visit(ctx.unaryExpression(i));
-            String ins = op.equals("*") ? "mul" : op.equals("/") ? "div" : "rem";
-            ins(ins, t(a) + ", " + t(a) + ", " + t(b));
-            liberar();
+            operar(op.equals("*") ? "mul" : op.equals("/") ? "div" : "rem", a, ctx.unaryExpression(i));
         }
         return a;
+    }
+
+    /**
+     * t(a) = t(a) op derecho. Si al evaluar el derecho no quedaría ningún
+     * temporal libre, el izquierdo pasa por la pila (ver apilarSiLleno).
+     */
+    private void operar(String instr, int a, ParserRuleContext derecho) {
+        boolean apilado = apilarSiLleno(a);
+        int b = visit(derecho);
+        String izq = apilado ? desapilar() : t(a);
+        ins(instr, t(a) + ", " + izq + ", " + t(b));
+        if (!apilado) liberar();
     }
 
     @Override
     public Integer visitUnaryExpression(CMinusParser.UnaryExpressionContext ctx) {
         if (ctx.factor() != null) return visit(ctx.factor());
+        Integer c = plegar(ctx);
+        if (c != null) return cargarConstante(ctx, c);
         int r = visit(ctx.unaryExpression());
         if (ctx.op.getText().equals("-")) ins("neg", t(r) + ", " + t(r));
         else ins("seqz", t(r) + ", " + t(r));      // !x  es 1 si x == 0
@@ -471,28 +619,135 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
     /** Deja en un temporal la dirección de v[E], comprobando que E no es negativo. */
     private int direccionElemento(CMinusParser.VarContext v) {
         usaArrays = true;
+        Integer indice = plegarExpresion(v.expression());
+        if (indice != null && indice < 0) {
+            // Índice constante negativo: se sabe al compilar que el programa acaba en error_indice
+            ins("j", "error_indice");
+        }
         int r = visit(v.expression());
-        ins("bltz", t(r) + ", error_indice");
+        if (indice == null) ins("bltz", t(r) + ", error_indice");   // constante >= 0: no hace falta
         ins("slli", t(r) + ", " + t(r) + ", 2");
-        int b = nuevo(v);
-        direccionBase(sem.simbolos.get(v), b);
-        ins("add", t(r) + ", " + t(b) + ", " + t(r));
-        liberar();
+        direccionBase(sem.simbolos.get(v), AUX);
+        ins("add", t(r) + ", " + AUX + ", " + t(r));
         return r;
     }
 
-    /** Dirección del primer elemento de un array (global, local o parámetro). */
-    private void direccionBase(Simbolo s, int r) {
+    /** Dirección del primer elemento de un array (global, local o parámetro) en el registro reg. */
+    private void direccionBase(Simbolo s, String reg) {
         if (s.global) {
-            ins("la", t(r) + ", " + nombre(s.nombre));
+            ins("la", reg + ", " + nombre(s.nombre));
         } else if (s.categoria == Simbolo.Categoria.PARAMETRO) {
-            ins("lw", t(r) + ", " + s.desplazamiento + "(s0)");   // guarda la dirección
+            ins("lw", reg + ", " + s.desplazamiento + "(s0)");   // guarda la dirección
         } else if (cabeEn12(s.desplazamiento)) {
-            ins("addi", t(r) + ", s0, " + s.desplazamiento);
+            ins("addi", reg + ", s0, " + s.desplazamiento);
         } else {
-            ins("li", t(r) + ", " + s.desplazamiento);
-            ins("add", t(r) + ", s0, " + t(r));
+            ins("li", reg + ", " + s.desplazamiento);
+            ins("add", reg + ", s0, " + reg);
         }
+    }
+
+    // ------------------------------------------------------------------
+    // Optimización: plegado de constantes
+    // ------------------------------------------------------------------
+
+    /** Carga en un temporal nuevo el valor ya calculado de una expresión constante. */
+    private int cargarConstante(ParserRuleContext ctx, int valor) {
+        int r = nuevo(ctx);
+        out.append(String.format("        %-7s %-15s# plegado: %s%n", "li", t(r) + ", " + valor, fuente(ctx)));
+        return r;
+    }
+
+    /** Valor de la expresión si se puede plegar (y las optimizaciones están activas); si no, null. */
+    private Integer plegar(ParserRuleContext ctx) {
+        return optimizar ? constante(ctx) : null;
+    }
+
+    private Integer plegarExpresion(CMinusParser.ExpressionContext e) {
+        return optimizar ? constante(e) : null;
+    }
+
+    /**
+     * Calcula al compilar el valor de una expresión formada solo por
+     * constantes (números, caracteres, true/false) y operadores. Devuelve
+     * null si depende de alguna variable o llamada, o si al calcularla
+     * habría una división entre cero (ese error se deja para la ejecución).
+     * La aritmética de int en Java es la misma que la de RV32IM (32 bits en
+     * complemento a 2, división truncada hacia cero), así que el resultado
+     * coincide con el que daría el programa.
+     */
+    private static Integer constante(ParserRuleContext ctx) {
+        if (ctx instanceof CMinusParser.ExpressionContext e) {
+            return e.var() != null ? null : constante(e.logicalOrExpression());
+        }
+        if (ctx instanceof CMinusParser.LogicalOrExpressionContext o) {
+            boolean cierto = false;
+            for (var op : o.logicalAndExpression()) {
+                Integer v = constante(op);
+                if (v == null) return null;
+                cierto |= v != 0;
+            }
+            return o.logicalAndExpression().size() == 1 ? constante(o.logicalAndExpression(0)) : (cierto ? 1 : 0);
+        }
+        if (ctx instanceof CMinusParser.LogicalAndExpressionContext y) {
+            boolean cierto = true;
+            for (var op : y.simpleExpression()) {
+                Integer v = constante(op);
+                if (v == null) return null;
+                cierto &= v != 0;
+            }
+            return y.simpleExpression().size() == 1 ? constante(y.simpleExpression(0)) : (cierto ? 1 : 0);
+        }
+        if (ctx instanceof CMinusParser.SimpleExpressionContext s) {
+            Integer a = constante(s.additiveExpression(0));
+            if (a == null || s.relop() == null) return a;
+            Integer b = constante(s.additiveExpression(1));
+            if (b == null) return null;
+            boolean r = switch (s.relop().getText()) {
+                case "<" -> a < b;
+                case ">" -> a > b;
+                case "<=" -> a <= b;
+                case ">=" -> a >= b;
+                case "==" -> a.intValue() == b.intValue();
+                default -> a.intValue() != b.intValue();
+            };
+            return r ? 1 : 0;
+        }
+        if (ctx instanceof CMinusParser.AdditiveExpressionContext ad) {
+            Integer acc = constante(ad.term(0));
+            for (int i = 1; acc != null && i < ad.term().size(); i++) {
+                Integer b = constante(ad.term(i));
+                if (b == null) return null;
+                acc = ad.getChild(2 * i - 1).getText().equals("+") ? acc + b : acc - b;
+            }
+            return acc;
+        }
+        if (ctx instanceof CMinusParser.TermContext te) {
+            Integer acc = constante(te.unaryExpression(0));
+            for (int i = 1; acc != null && i < te.unaryExpression().size(); i++) {
+                Integer b = constante(te.unaryExpression(i));
+                if (b == null) return null;
+                String op = te.getChild(2 * i - 1).getText();
+                if (op.equals("*")) { acc = acc * b; continue; }
+                if (b == 0) return null;                     // división entre cero: no se pliega
+                acc = op.equals("/") ? acc / b : acc % b;
+            }
+            return acc;
+        }
+        if (ctx instanceof CMinusParser.UnaryExpressionContext u) {
+            if (u.factor() != null) return constante(u.factor());
+            Integer v = constante(u.unaryExpression());
+            if (v == null) return null;
+            return u.op.getText().equals("-") ? -v : (v == 0 ? 1 : 0);
+        }
+        if (ctx instanceof CMinusParser.FactorContext f) {
+            if (f.expression() != null) return constante(f.expression());
+            if (f.NUM() != null) return (int) Long.parseLong(f.NUM().getText());
+            if (f.CHAR_LITERAL() != null) return codigoCaracter(f.CHAR_LITERAL().getText());
+            if (f.TRUE() != null) return 1;
+            if (f.FALSE() != null) return 0;
+            return null;                                     // variable o llamada
+        }
+        return null;
     }
 
     @Override
@@ -512,10 +767,9 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
             liberar();
             return -1;
         }
-        if (f.predefinida) {
-            throw new LimiteExcedido(ctx.getStart().getLine(),
-                "input() no está implementada en la generación de código (Ripes no tiene lectura de enteros)");
-        }
+        // input() es una llamada normal (sin argumentos) a la rutina 'input'
+        // que se añade al final del programa (ver rutinaInput).
+        if (f.predefinida) usaInput = true;
 
         int vivos = ocupados;       // temporales que hay que conservar durante la llamada
         int n = args.size();
@@ -529,7 +783,7 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
             if (f.parametros.get(i).esArray) {
                 CMinusParser.VarContext v = AnalizadorSemantico.varDesnuda(args.get(i));
                 r = nuevo(ctx);
-                direccionBase(sem.simbolos.get(v), r);
+                direccionBase(sem.simbolos.get(v), t(r));
             } else {
                 r = visit(args.get(i));
             }

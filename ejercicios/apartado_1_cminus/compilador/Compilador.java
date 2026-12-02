@@ -16,26 +16,32 @@ import org.antlr.v4.runtime.Recognizer;
  * Compilador de C- a RISC-V (PL2).
  *
  * Uso:
- *   java Compilador [-tabla] fichero.c [salida.s]
- *   java Compilador [-tabla] carpeta [carpeta_salida]   (compila todos los .c)
+ *   java Compilador [-tabla] [-O0] fichero.c [salida.s]
+ *   java Compilador [-tabla] [-O0] carpeta [carpeta_salida]   (compila todos los .c)
  *
  * Fases: análisis léxico y sintáctico (ANTLR) -> análisis semántico con
  * tabla de símbolos -> generación de código. Si alguna fase encuentra
  * errores se muestran todos y no se genera el .s.
  * Con -tabla se muestra el contenido de cada ámbito al cerrarlo.
+ * Con -O0 se desactivan las optimizaciones (plegado de constantes y
+ * mirilla), para comparar el código antes y después.
  */
 public class Compilador {
+
+    /** Optimizaciones activas (por defecto sí; -O0 las desactiva). */
+    private static boolean optimizar = true;
 
     public static void main(String[] args) throws IOException {
         boolean tabla = false;
         List<String> resto = new ArrayList<>();
         for (String a : args) {
             if (a.equals("-tabla")) tabla = true;
+            else if (a.equals("-O0")) optimizar = false;
             else resto.add(a);
         }
         if (resto.isEmpty() || resto.size() > 2) {
-            System.out.println("Uso: java Compilador [-tabla] fichero.c [salida.s]");
-            System.out.println("     java Compilador [-tabla] carpeta [carpeta_salida]");
+            System.out.println("Uso: java Compilador [-tabla] [-O0] fichero.c [salida.s]");
+            System.out.println("     java Compilador [-tabla] [-O0] carpeta [carpeta_salida]");
             System.exit(2);
         }
         Path entrada = Path.of(resto.get(0));
@@ -110,7 +116,8 @@ public class Compilador {
         String codigo = null;
         if (!errores.hay()) {
             try {
-                codigo = new GeneradorRiscV(sem, arbol).generar();
+                codigo = new GeneradorRiscV(sem, arbol, optimizar).generar();
+                if (optimizar) codigo = new Mirilla().optimizar(codigo);
             } catch (GeneradorRiscV.LimiteExcedido e) {
                 errores.limite(e.linea, e.getMessage());
             }
