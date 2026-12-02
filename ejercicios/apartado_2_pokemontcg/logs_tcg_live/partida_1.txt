@@ -1,0 +1,207 @@
+Setup
+SergiW_ chose tails for the opening coin flip.
+Zerefps won the coin toss.
+Zerefps decided to go first.
+SergiW_ drew 7 cards for the opening hand.
+- 7 drawn cards.
+Zerefps drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Lillie's Clefairy ex, Poké Pad, Deino, Basic Psychic Energy, Night Stretcher, Latios, Steven's Metagross ex
+SergiW_ played Riolu to the Active Spot.
+SergiW_ played Meowth ex to the Bench.
+SergiW_ played Solrock to the Bench.
+Zerefps played Deino to the Active Spot.
+Zerefps played Latios to the Bench.
+Zerefps played Lillie's Clefairy ex to the Bench.
+
+Zerefps's Turn
+Zerefps drew Steven's Beldum.
+Zerefps played Steven's Beldum to the Bench.
+Zerefps attached Basic Psychic Energy to Deino in the Active Spot.
+Zerefps played Poké Pad.
+- Zerefps drew Steven's Metang.
+- Zerefps shuffled their deck.
+Zerefps ended their turn.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ played Premium Power Pro.
+SergiW_ played Fighting Gong.
+- SergiW_ drew Basic Fighting Energy.
+- SergiW_ shuffled their deck.
+SergiW_ attached Basic Fighting Energy to Riolu in the Active Spot.
+SergiW_'s Riolu used Accelerating Stab on Zerefps’s Deino for 60 damage.
+- Damage breakdown:
+   • Base damage: 30 damage
+   • (Item) Premium Power Pro: 30 damage
+   • Total damage: 60 damage
+
+
+Zerefps's Turn
+Zerefps drew Prism Energy.
+Zerefps evolved Steven's Beldum to Steven's Metang on the Bench.
+Zerefps attached Prism Energy to Steven's Metang on the Bench.
+Zerefps retreated Deino to the Bench.
+- Basic Psychic Energy was discarded from Zerefps's Deino.
+Zerefps's Lillie's Clefairy ex is now in the Active Spot.
+Zerefps played Night Stretcher.
+- Zerefps moved Zerefps's Basic Psychic Energy to their hand.
+Zerefps ended their turn.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ played Judge.
+- SergiW_ shuffled 3 cards into their deck.
+- Zerefps shuffled 2 cards into their deck.
+   • Steven's Metagross ex, Basic Psychic Energy
+- SergiW_ drew 4 cards.
+- Zerefps drew 4 cards.
+   • Mega Latias ex, Ultra Ball, Steven's Beldum, Buddy-Buddy Poffin
+SergiW_ played Ultra Ball.
+- SergiW_ discarded 2 cards.
+   • Fighting Gong, Solrock
+- SergiW_ drew Mega Lucario ex.
+- SergiW_ shuffled their deck.
+SergiW_ evolved Riolu to Mega Lucario ex in the Active Spot.
+SergiW_'s Mega Lucario ex used Aura Jab on Zerefps’s Lillie's Clefairy ex for 130 damage.
+
+Zerefps's Turn
+Zerefps drew Mew ex.
+Zerefps played Ultra Ball.
+- Zerefps discarded 2 cards.
+   • Steven's Beldum, Buddy-Buddy Poffin
+- Zerefps drew Steven's Metagross ex.
+- Zerefps shuffled their deck.
+Zerefps played Mega Latias ex to the Bench.
+Zerefps played Mew ex to the Bench.
+Zerefps evolved Steven's Metang to Steven's Metagross ex on the Bench.
+Zerefps's Steven's Metagross ex used X-Boot.
+- Zerefps attached Basic Psychic Energy to Lillie's Clefairy ex in the Active Spot.
+- Zerefps attached Basic Metal Energy to Steven's Metagross ex on the Bench.
+- Zerefps shuffled their deck.
+Zerefps ended their turn.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_'s Mega Lucario ex used Aura Jab on Zerefps’s Lillie's Clefairy ex for 130 damage.
+Zerefps's Lillie's Clefairy ex was Knocked Out!
+Basic Psychic Energy was discarded from Zerefps's Lillie's Clefairy ex.
+SergiW_ took 2 Prize cards.
+A card was added to SergiW_'s hand.
+A card was added to SergiW_'s hand.
+Zerefps's Steven's Metagross ex is now in the Active Spot.
+
+Zerefps's Turn
+Zerefps drew Lillie's Determination.
+Zerefps played Lillie's Determination.
+- Zerefps drew 8 cards.
+   • Steven's Beldum, Boss's Orders, Buddy-Buddy Poffin, Poké Pad, Rare Candy, Steven's Metang, Scramble Switch, Mew ex
+Zerefps played Buddy-Buddy Poffin.
+- Zerefps drew Deino and played it to the Bench.
+- Zerefps shuffled their deck.
+Zerefps's Steven's Metagross ex used X-Boot.
+- Zerefps attached Basic Psychic Energy to Mew ex on the Bench.
+- Zerefps attached Basic Metal Energy to Steven's Metagross ex in the Active Spot.
+- Zerefps shuffled their deck.
+Zerefps played Poké Pad.
+- Zerefps drew Zweilous.
+- Zerefps shuffled their deck.
+Zerefps's Steven's Metagross ex used Metal Stomp on SergiW_’s Mega Lucario ex for 200 damage.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ played Hilda.
+- SergiW_ drew 2 cards.
+   • Mega Lucario ex, Basic Fighting Energy
+- SergiW_ shuffled their deck.
+SergiW_ attached Basic Fighting Energy to Mega Lucario ex in the Active Spot.
+SergiW_ played Premium Power Pro.
+SergiW_'s Mega Lucario ex used Mega Brave on Zerefps’s Steven's Metagross ex for 300 damage.
+- Damage breakdown:
+   • Base damage: 270 damage
+   • (Item) Premium Power Pro: 30 damage
+   • Total damage: 300 damage
+
+
+Zerefps's Turn
+Zerefps drew Basic Psychic Energy.
+Zerefps evolved Deino to Zweilous on the Bench.
+Zerefps's Steven's Metagross ex used Metal Stomp on SergiW_’s Mega Lucario ex for 200 damage.
+SergiW_'s Mega Lucario ex was Knocked Out!
+- 3 cards were discarded from SergiW_'s Mega Lucario ex.
+   • Basic Fighting Energy, Basic Fighting Energy, Riolu
+Zerefps took 3 Prize cards.
+Black Belt's Training was added to Zerefps's hand.
+Fezandipiti ex was added to Zerefps's hand.
+Lillie's Determination was added to Zerefps's hand.
+SergiW_'s Meowth ex is now in the Active Spot.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ played Night Stretcher.
+- SergiW_ moved SergiW_'s Basic Fighting Energy to their hand.
+SergiW_ attached Basic Fighting Energy to Meowth ex in the Active Spot.
+SergiW_ retreated Meowth ex to the Bench.
+- Basic Fighting Energy was discarded from SergiW_'s Meowth ex.
+SergiW_'s Solrock is now in the Active Spot.
+SergiW_ played Lillie's Determination.
+- SergiW_ shuffled 3 cards into their deck.
+- SergiW_ drew 6 cards.
+SergiW_ played Gravity Mountain to the Stadium spot.
+SergiW_ played Switch.
+- SergiW_'s Meowth ex was switched with SergiW_'s Solrock to become the Active Pokémon.
+SergiW_'s Meowth ex is now in the Active Spot.
+SergiW_ played Riolu to the Bench.
+SergiW_ played Premium Power Pro.
+SergiW_ ended their turn.
+
+Zerefps's Turn
+Zerefps drew Genesect ex.
+Zerefps played Scramble Switch.
+- Zerefps's Mew ex was switched with Zerefps's Steven's Metagross ex to become the Active Pokémon.
+- Zerefps attached Prism Energy to Mew ex in the Active Spot.
+- Zerefps attached Basic Metal Energy to Mew ex in the Active Spot.
+- Zerefps attached Basic Metal Energy to Mew ex in the Active Spot.
+Zerefps's Mew ex is now in the Active Spot.
+Zerefps's Mew ex used Metal Stomp on SergiW_’s Meowth ex for 200 damage.
+SergiW_'s Meowth ex was Knocked Out!
+Zerefps took 2 Prize cards.
+Steven's Metagross ex was added to Zerefps's hand.
+Basic Psychic Energy was added to Zerefps's hand.
+SergiW_'s Solrock is now in the Active Spot.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ played Judge.
+- SergiW_ shuffled 2 cards into their deck.
+- Zerefps shuffled 12 cards into their deck.
+   • Steven's Beldum, Boss's Orders, Rare Candy, Steven's Metang, Mew ex, Basic Psychic Energy, Black Belt's Training, Fezandipiti ex, Lillie's Determination, Genesect ex, Steven's Metagross ex, Basic Psychic Energy
+- SergiW_ drew 4 cards.
+- Zerefps drew 4 cards.
+   • Boss's Orders, Basic Metal Energy, Lillie's Determination, Hilda
+SergiW_ played Lunatone to the Bench.
+SergiW_ attached Basic Fighting Energy to Solrock in the Active Spot.
+SergiW_ attached Air Balloon to Solrock in the Active Spot.
+SergiW_'s Solrock used Cosmic Beam on Zerefps’s Mew ex for 70 damage.
+
+Zerefps's Turn
+Zerefps drew Ultra Ball.
+Zerefps played Ultra Ball.
+- Zerefps discarded 2 cards.
+   • Boss's Orders, Hilda
+- Zerefps drew Hydreigon ex.
+- Zerefps shuffled their deck.
+Zerefps played Lillie's Determination.
+- Zerefps shuffled 2 cards into their deck.
+   • Basic Metal Energy, Hydreigon ex
+- Zerefps drew 6 cards.
+   • Rare Candy, Genesect ex, Prism Energy, Lillie's Determination, Basic Psychic Energy, Energy Recycler
+Zerefps played Energy Recycler.
+- Zerefps shuffled Basic Psychic Energy into their deck.
+Zerefps's Mew ex used Metal Stomp on SergiW_’s Solrock for 200 damage.
+SergiW_'s Solrock was Knocked Out!
+- 2 cards were discarded from SergiW_'s Solrock.
+   • Basic Fighting Energy, Air Balloon
+Zerefps took a Prize card.
+Dawn was added to Zerefps's hand.
+

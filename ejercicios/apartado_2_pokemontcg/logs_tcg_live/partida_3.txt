@@ -1,0 +1,376 @@
+Setup
+Zeredev chose heads for the opening coin flip.
+Zeredev won the coin toss.
+Zeredev decided to go first.
+Zeredev drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • N's Zekrom, Boss's Orders, N's Darmanitan, Basic Darkness Energy, Lillie's Determination, N's Zorua, N's Zoroark ex
+Dieggoo10 drew 7 cards for the opening hand.
+- 7 drawn cards.
+Zeredev played N's Zorua to the Active Spot.
+Zeredev played N's Zekrom to the Bench.
+Dieggoo10 played Fezandipiti ex to the Active Spot.
+
+Zeredev's Turn
+Zeredev drew Buddy-Buddy Poffin.
+Zeredev attached Basic Darkness Energy to N's Zorua in the Active Spot.
+Zeredev played Buddy-Buddy Poffin.
+- Zeredev drew 2 cards and played them to the Bench.
+   • N's Zorua, N's Zorua
+- Zeredev shuffled their deck.
+Zeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Forest of Vitality to the Stadium spot.
+Dieggoo10 played Lillie's Determination.
+- Dieggoo10 shuffled 5 cards into their deck.
+- Dieggoo10 drew 8 cards.
+Dieggoo10 played Bulbasaur to the Bench.
+Dieggoo10 played Ultra Ball.
+- Dieggoo10 discarded 2 cards.
+   • Wally's Compassion, Judge
+- Dieggoo10 drew Mega Venusaur ex.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Chikorita to the Bench.
+Dieggoo10 attached Basic Grass Energy to Fezandipiti ex in the Active Spot.
+Dieggoo10 retreated Fezandipiti ex to the Bench.
+- Basic Grass Energy was discarded from Dieggoo10's Fezandipiti ex.
+Dieggoo10's Bulbasaur is now in the Active Spot.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew Poké Pad.
+Zeredev evolved N's Zorua to N's Zoroark ex in the Active Spot.
+Zeredev's N's Zoroark ex used Trade.
+- Zeredev discarded Boss's Orders.
+- Zeredev drew 2 cards.
+   • N's PP Up, N's Zoroark ex
+Zeredev played Poké Pad.
+- Zeredev drew N's Darumaka.
+- Zeredev shuffled their deck.
+Zeredev played N's Darumaka to the Bench.
+Zeredev evolved N's Zorua to N's Zoroark ex on the Bench.
+Zeredev played Lillie's Determination.
+- Zeredev shuffled 2 cards into their deck.
+   • N's Darmanitan, N's PP Up
+- Zeredev drew 8 cards.
+   • Basic Darkness Energy, Buddy-Buddy Poffin, Night Stretcher, N's Zorua, Basic Darkness Energy, Basic Darkness Energy, Poké Pad, N's Darmanitan
+Zeredev attached Basic Darkness Energy to N's Zoroark ex in the Active Spot.
+Zeredev's N's Zoroark ex used Night Joker on Dieggoo10’s Bulbasaur for 250 damage.
+- Zeredev chose Rampaging Thunder
+Dieggoo10's Bulbasaur was Knocked Out!
+Zeredev took a Prize card.
+Redeemable Ticket was added to Zeredev's hand.
+Dieggoo10's Fezandipiti ex is now in the Active Spot.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Grand Tree to the Stadium spot.
+- Dieggoo10 discarded Forest of Vitality.
+Dieggoo10 played Night Stretcher.
+- Dieggoo10 moved Dieggoo10's Basic Grass Energy to their hand.
+Dieggoo10's Fezandipiti ex used Flip the Script.
+- Dieggoo10 drew 3 cards.
+Dieggoo10 played Bulbasaur to the Bench.
+Dieggoo10 played Grand Tree.
+- Dieggoo10 evolved Chikorita to Bayleef on the Bench.
+- Dieggoo10 evolved Bayleef to Meganium on the Bench.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 attached Basic Grass Energy to Meganium on the Bench.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew Binding Mochi.
+Zeredev evolved N's Darumaka to N's Darmanitan on the Bench.
+Zeredev attached Basic Darkness Energy to N's Zoroark ex on the Bench.
+Zeredev played Poké Pad.
+- Zeredev drew N's Reshiram.
+- Zeredev shuffled their deck.
+Zeredev played N's Reshiram to the Bench.
+Zeredev retreated N's Zoroark ex to the Bench.
+- 2 cards were discarded from Zeredev's N's Zoroark ex.
+   • Basic Darkness Energy, Basic Darkness Energy
+Zeredev's N's Zoroark ex is now in the Active Spot.
+Zeredev's N's Zoroark ex used Trade.
+- Zeredev discarded N's Zorua.
+- Zeredev drew 2 cards.
+   • Meowth ex, Hero's Cape
+Zeredev played Night Stretcher.
+- Zeredev moved Zeredev's Basic Darkness Energy to their hand.
+Zeredev attached Binding Mochi to N's Zoroark ex in the Active Spot.
+Zeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Grand Tree.
+- Dieggoo10 evolved Bulbasaur to Ivysaur on the Bench.
+- Dieggoo10 evolved Ivysaur to Mega Venusaur ex on the Bench.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Fezandipiti ex in the Active Spot.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex on the Bench.
+Dieggoo10 played Forest of Vitality to the Stadium spot.
+- Dieggoo10 discarded Grand Tree.
+Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex on the Bench.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Fezandipiti ex in the Active Spot.
+- Dieggoo10 attached Basic Grass Energy to Fezandipiti ex in the Active Spot.
+Dieggoo10's Fezandipiti ex used Cruel Arrow on Zeredev’s N's Zoroark ex for 100 damage.
+
+Zeredev's Turn
+Zeredev drew N's PP Up.
+Zeredev played N's PP Up.
+- Zeredev attached Basic Darkness Energy to N's Zoroark ex on the Bench.
+Zeredev attached Basic Darkness Energy to N's Zoroark ex in the Active Spot.
+Zeredev attached Hero's Cape to N's Zoroark ex on the Bench.
+Zeredev played Redeemable Ticket.
+- Zeredev shuffled their Prize cards.
+- Zeredev put 5 cards on the bottom of their deck.
+- Zeredev moved Zeredev's 5 cards to the Prize cards.
+Zeredev's N's Zoroark ex used Trade.
+- Zeredev discarded Meowth ex.
+- Zeredev drew 2 cards.
+   • N's PP Up, N's Castle
+Zeredev played N's Castle to the Stadium spot.
+- Dieggoo10 discarded Forest of Vitality.
+Zeredev's N's Zoroark ex used Night Joker on Dieggoo10’s Fezandipiti ex for 250 damage.
+- Zeredev chose Rampaging Thunder
+Dieggoo10's Fezandipiti ex was Knocked Out!
+- 2 cards were discarded from Dieggoo10's Fezandipiti ex.
+   • Basic Grass Energy, Basic Grass Energy
+Zeredev took 2 Prize cards.
+Team Rocket's Petrel was added to Zeredev's hand.
+N's Castle was added to Zeredev's hand.
+Dieggoo10's Mega Venusaur ex is now in the Active Spot.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+Dieggoo10 played Judge.
+- Dieggoo10 shuffled 2 cards into their deck.
+- Zeredev shuffled 5 cards into their deck.
+   • Basic Darkness Energy, Buddy-Buddy Poffin, N's PP Up, Team Rocket's Petrel, N's Castle
+- Dieggoo10 drew 4 cards.
+- Zeredev drew 4 cards.
+   • N's PP Up, N's Darumaka, Judge, Basic Darkness Energy
+Dieggoo10 played Teal Mask Ogerpon ex to the Bench.
+Dieggoo10 played Teal Mask Ogerpon ex to the Bench.
+Dieggoo10's Teal Mask Ogerpon ex used Teal Dance.
+- Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- Dieggoo10 drew a card.
+Dieggoo10 played Teal Mask Ogerpon ex to the Bench.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+Dieggoo10's Mega Venusaur ex used Jungle Dump on Zeredev’s N's Zoroark ex for 480 damage. Zeredev's N's Zoroark ex took 240 more damage because of Grass Weakness.
+- Damage breakdown:
+   • Base damage: 240 damage
+   • Weakness to Grass: 240 damage
+   • Total damage: 480 damage
+
+Zeredev's N's Zoroark ex was Knocked Out!
+- 4 cards were discarded from Zeredev's N's Zoroark ex.
+   • Basic Darkness Energy, Basic Darkness Energy, N's Zorua, Binding Mochi
+Dieggoo10 took 2 Prize cards.
+A card was added to Dieggoo10's hand.
+A card was added to Dieggoo10's hand.
+Zeredev's N's Zorua is now in the Active Spot.
+
+Zeredev's Turn
+Zeredev drew N's Darmanitan.
+Zeredev played N's PP Up.
+- Zeredev attached Basic Darkness Energy to N's Zoroark ex on the Bench.
+Zeredev played N's Darumaka to the Bench.
+Zeredev's N's Zoroark ex used Trade.
+- Zeredev discarded N's Darmanitan.
+- Zeredev drew 2 cards.
+   • Judge, N's PP Up
+Zeredev played N's PP Up.
+- Zeredev attached Basic Darkness Energy to N's Darumaka on the Bench.
+Zeredev attached Basic Darkness Energy to N's Darumaka on the Bench.
+Zeredev retreated N's Zorua to the Bench.
+Zeredev's N's Darumaka is now in the Active Spot.
+Zeredev's N's Darumaka used Rolling Tackle on Dieggoo10’s Mega Venusaur ex for 40 damage. Dieggoo10's Mega Venusaur ex took 20 more damage because of Fire Weakness.
+- Damage breakdown:
+   • Base damage: 20 damage
+   • Weakness to Fire: 20 damage
+   • Total damage: 40 damage
+
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Bug Catching Set.
+- Dieggoo10 drew 2 cards.
+   • Basic Grass Energy, Teal Mask Ogerpon ex
+- Dieggoo10 shuffled their deck.
+Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+Dieggoo10 retreated Mega Venusaur ex to the Bench.
+- 2 cards were discarded from Dieggoo10's Mega Venusaur ex.
+   • Basic Grass Energy, Basic Grass Energy
+Dieggoo10's Teal Mask Ogerpon ex is now in the Active Spot.
+Dieggoo10 played Boss's Orders.
+- Zeredev's N's Zorua was switched with Zeredev's N's Darumaka to become the Active Pokémon.
+Zeredev's N's Zorua is now in the Active Spot.
+Dieggoo10 played Ultra Ball.
+- Dieggoo10 discarded 2 cards.
+   • Team Rocket's Petrel, Teal Mask Ogerpon ex
+- Dieggoo10 drew Mega Venusaur ex.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex in the Active Spot.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex on the Bench.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex in the Active Spot.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew Janine's Secret Art.
+Zeredev played Judge.
+- Zeredev shuffled 2 cards into their deck.
+   • Judge, Janine's Secret Art
+- Dieggoo10 shuffled a card into their deck.
+- Zeredev drew 4 cards.
+   • Pecharunt ex, Powerglass, N's PP Up, Fezandipiti ex
+- Dieggoo10 drew 4 cards.
+Zeredev attached Powerglass to N's Darmanitan on the Bench.
+Zeredev's N's Zoroark ex used Trade.
+- Zeredev discarded Fezandipiti ex.
+- Zeredev drew 2 cards.
+   • N's Castle, Ultra Ball
+Zeredev played Ultra Ball.
+- Zeredev discarded 2 cards.
+   • N's Castle, Pecharunt ex
+- Zeredev drew N's Zoroark ex.
+- Zeredev shuffled their deck.
+Zeredev retreated N's Zorua to the Bench.
+Zeredev's N's Darumaka is now in the Active Spot.
+Zeredev's N's Darumaka used Rolling Tackle on Dieggoo10’s Teal Mask Ogerpon ex for 40 damage. Dieggoo10's Teal Mask Ogerpon ex took 20 more damage because of Fire Weakness.
+- Damage breakdown:
+   • Base damage: 20 damage
+   • Weakness to Fire: 20 damage
+   • Total damage: 40 damage
+
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Bug Catching Set.
+- Dieggoo10 drew 2 cards.
+   • Basic Grass Energy, Basic Grass Energy
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Colress's Tenacity.
+- Dieggoo10 drew 2 cards.
+   • Forest of Vitality, Basic Grass Energy
+- Dieggoo10 shuffled their deck.
+Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex in the Active Spot.
+Dieggoo10 played Forest of Vitality to the Stadium spot.
+- Zeredev discarded N's Castle.
+Dieggoo10's Teal Mask Ogerpon ex used Myriad Leaf Shower on Zeredev’s N's Darumaka for 210 damage.
+- Damage breakdown:
+   • Base damage: 30 damage
+   • 6 attached Energy: 180 damage
+   • Total damage: 210 damage
+
+Zeredev's N's Darumaka was Knocked Out!
+- 2 cards were discarded from Zeredev's N's Darumaka.
+   • Basic Darkness Energy, Basic Darkness Energy
+Dieggoo10 took a Prize card.
+A card was added to Dieggoo10's hand.
+Zeredev's N's Zoroark ex is now in the Active Spot.
+
+Zeredev's Turn
+Zeredev drew Lillie's Determination.
+Zeredev played N's PP Up.
+- Zeredev attached Basic Darkness Energy to N's Darmanitan on the Bench.
+Zeredev's N's Zoroark ex used Trade.
+- Zeredev discarded N's Zoroark ex.
+- Zeredev drew 2 cards.
+   • Energy Recycler, Judge
+Zeredev played Energy Recycler.
+- Zeredev shuffled Basic Darkness Energy into their deck.
+Zeredev played Lillie's Determination.
+- Zeredev shuffled Judge into their deck.
+- Zeredev drew 6 cards.
+   • Buddy-Buddy Poffin, Basic Darkness Energy, Lillie's Determination, Basic Darkness Energy, Buddy-Buddy Poffin, Janine's Secret Art
+Zeredev attached Basic Darkness Energy to N's Darmanitan on the Bench.
+Zeredev's N's Zoroark ex used Night Joker on Dieggoo10’s Teal Mask Ogerpon ex for 170 damage.
+- Zeredev chose Virtuous Flame
+Dieggoo10's Teal Mask Ogerpon ex was Knocked Out!
+- 2 cards were discarded from Dieggoo10's Teal Mask Ogerpon ex.
+   • Basic Grass Energy, Basic Grass Energy
+Zeredev took 2 Prize cards.
+Air Balloon was added to Zeredev's hand.
+Lillie's Determination was added to Zeredev's hand.
+Dieggoo10's Mega Venusaur ex is now in the Active Spot.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+Dieggoo10 played Dawn.
+- Dieggoo10 drew 3 cards.
+   • Meowth ex, Bayleef, Mega Venusaur ex
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Meowth ex to the Bench.
+Dieggoo10's Meowth ex used Last-Ditch Catch.
+- Dieggoo10 drew Lana's Aid.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Teal Mask Ogerpon ex used Teal Dance.
+- Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- Dieggoo10 drew a card.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+Dieggoo10's Mega Venusaur ex used Jungle Dump on Zeredev’s N's Zoroark ex for 480 damage. Zeredev's N's Zoroark ex took 240 more damage because of Grass Weakness.
+- Damage breakdown:
+   • Base damage: 240 damage
+   • Weakness to Grass: 240 damage
+   • Total damage: 480 damage
+
+- Dieggoo10's Mega Venusaur ex healed 30 damage.
+Zeredev's N's Zoroark ex was Knocked Out!
+- 4 cards were discarded from Zeredev's N's Zoroark ex.
+   • Basic Darkness Energy, Basic Darkness Energy, N's Zorua, Hero's Cape
+Dieggoo10 took 2 Prize cards.
+A card was added to Dieggoo10's hand.
+A card was added to Dieggoo10's hand.
+Zeredev's N's Darmanitan is now in the Active Spot.
+
+Zeredev's Turn
+Zeredev drew N's Zoroark ex.
+Zeredev evolved N's Zorua to N's Zoroark ex on the Bench.
+Zeredev attached Basic Darkness Energy to N's Zoroark ex on the Bench.
+Zeredev played Janine's Secret Art.
+- Zeredev attached Basic Darkness Energy to N's Zoroark ex on the Bench.
+- Zeredev shuffled their deck.
+Zeredev played Buddy-Buddy Poffin.
+- Zeredev shuffled their deck.
+Zeredev played Buddy-Buddy Poffin.
+- Zeredev shuffled their deck.
+Zeredev attached Air Balloon to N's Zoroark ex on the Bench.
+Zeredev's N's Darmanitan used Back Draft on Dieggoo10’s Mega Venusaur ex for 360 damage. Dieggoo10's Mega Venusaur ex took 180 more damage because of Fire Weakness.
+- Damage breakdown:
+   • 6 attached Energy: 180 damage
+   • Weakness to Fire: 180 damage
+
+Powerglass was activated.
+- Zeredev attached Basic Darkness Energy to N's Darmanitan in the Active Spot.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+Dieggoo10's Teal Mask Ogerpon ex used Teal Dance.
+- Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- Dieggoo10 drew a card.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+Dieggoo10 played Bulbasaur to the Bench.
+Dieggoo10 evolved Bulbasaur to Ivysaur on the Bench.
+Dieggoo10's Mega Venusaur ex used Jungle Dump on Zeredev’s N's Darmanitan for 240 damage.
+- Dieggoo10's Mega Venusaur ex healed 30 damage.
+Zeredev's N's Darmanitan was Knocked Out!
+- 5 cards were discarded from Zeredev's N's Darmanitan.
+   • Basic Darkness Energy, Basic Darkness Energy, Basic Darkness Energy, N's Darumaka, Powerglass
+Dieggoo10 took a Prize card.
+A card was added to Dieggoo10's hand.
+Opponent took all of their Prize cards. Dieggoo10 wins.
+

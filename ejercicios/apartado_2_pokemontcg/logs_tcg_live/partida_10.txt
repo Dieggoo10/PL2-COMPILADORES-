@@ -1,0 +1,406 @@
+Setup
+Zeredev chose tails for the opening coin flip.
+Dieggoo10 won the coin toss.
+Dieggoo10 decided to go first.
+Zeredev drew 7 cards for the opening hand.
+- 7 drawn cards.
+Dieggoo10 drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Ultra Ball, Basic Grass Energy, Forest of Vitality, Bug Catching Set, Ivysaur, Meganium, Chikorita
+Zeredev played Mega Skarmory ex to the Active Spot.
+Zeredev played Meowth ex to the Bench.
+Dieggoo10 played Chikorita to the Active Spot.
+
+Dieggoo10's Turn
+Dieggoo10 drew Ivysaur.
+Dieggoo10 played Bug Catching Set.
+- Dieggoo10 drew 2 cards.
+   • Basic Grass Energy, Basic Grass Energy
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Forest of Vitality to the Stadium spot.
+Dieggoo10 played Ultra Ball.
+- Dieggoo10 discarded 2 cards.
+   • Ivysaur, Meganium
+- Dieggoo10 drew Bulbasaur.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Bulbasaur to the Bench.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew a card.
+Zeredev played Poké Pad.
+- Zeredev drew Frillish.
+- Zeredev shuffled their deck.
+Zeredev played Ultra Ball.
+- Zeredev discarded 2 cards.
+   • Steven's Metang, Steven's Metagross ex
+- Zeredev drew Genesect ex.
+- Zeredev shuffled their deck.
+Zeredev played Genesect ex to the Bench.
+Zeredev's Genesect ex used Metallic Signal.
+- Zeredev drew 2 cards.
+   • Steven's Metang, Steven's Metagross ex
+- Zeredev shuffled their deck.
+Zeredev played Frillish to the Bench.
+Zeredev played Ultra Ball.
+- Zeredev discarded 2 cards.
+   • Steven's Metagross ex, Steven's Metang
+- Zeredev drew Jellicent ex.
+- Zeredev shuffled their deck.
+Zeredev played Lillie's Determination.
+- Zeredev shuffled a card into their deck.
+- Zeredev drew 8 cards.
+Zeredev played Steven's Beldum to the Bench.
+Zeredev played Poké Pad.
+- Zeredev drew Steven's Beldum.
+- Zeredev shuffled their deck.
+Zeredev played Night Stretcher.
+- Zeredev moved Zeredev's Steven's Metang to their hand.
+Zeredev played Ultra Ball.
+- Zeredev discarded 2 cards.
+   • Steven's Beldum, Rare Candy
+- Zeredev drew Fezandipiti ex.
+- Zeredev shuffled their deck.
+Zeredev played Fezandipiti ex to the Bench.
+Zeredev attached Basic Metal Energy to Mega Skarmory ex in the Active Spot.
+Zeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew Ivysaur.
+Dieggoo10 evolved Bulbasaur to Ivysaur on the Bench.
+Dieggoo10 attached Basic Grass Energy to Chikorita in the Active Spot.
+Dieggoo10's Chikorita used Razor Leaf on Zeredev’s Mega Skarmory ex for 20 damage.
+
+Zeredev's Turn
+Zeredev drew a card.
+Zeredev attached Basic Psychic Energy to Mega Skarmory ex in the Active Spot.
+Zeredev evolved Frillish to Jellicent ex on the Bench.
+Zeredev evolved Steven's Beldum to Steven's Metang on the Bench.
+Zeredev played Lillie's Determination.
+- Zeredev drew 8 cards.
+Zeredev's Genesect ex used Metallic Signal.
+- Zeredev shuffled their deck.
+Zeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew Basic Grass Energy.
+Dieggoo10 retreated Chikorita to the Bench.
+- Basic Grass Energy was discarded from Dieggoo10's Chikorita.
+Dieggoo10's Ivysaur is now in the Active Spot.
+Dieggoo10 attached Basic Grass Energy to Ivysaur in the Active Spot.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew a card.
+Zeredev played Boss's Orders.
+- Dieggoo10's Chikorita was switched with Dieggoo10's Ivysaur to become the Active Pokémon.
+Dieggoo10's Chikorita is now in the Active Spot.
+Zeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew Dawn.
+Dieggoo10 played Dawn.
+- Dieggoo10 drew 3 cards.
+   • Fezandipiti ex, Bayleef, Mega Venusaur ex
+- Dieggoo10 shuffled their deck.
+Dieggoo10 evolved Ivysaur to Mega Venusaur ex on the Bench.
+Dieggoo10 played Fezandipiti ex to the Bench.
+Dieggoo10 evolved Chikorita to Bayleef in the Active Spot.
+Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex on the Bench.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew a card.
+Zeredev played Team Rocket's Petrel.
+- Zeredev drew Energy Recycler.
+- Zeredev shuffled their deck.
+Zeredev attached Basic Psychic Energy to Jellicent ex on the Bench.
+Zeredev's Genesect ex used Metallic Signal.
+- Zeredev shuffled their deck.
+Zeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew Lillie's Determination.
+Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex on the Bench.
+Dieggoo10 played Lillie's Determination.
+- Dieggoo10 shuffled Ivysaur into their deck.
+- Dieggoo10 drew 8 cards.
+   • Mega Venusaur ex, Basic Grass Energy, Basic Grass Energy, Meganium, Mega Venusaur ex, Meowth ex, Teal Mask Ogerpon ex, Bug Catching Set
+Dieggoo10 played Teal Mask Ogerpon ex to the Bench.
+Dieggoo10 played Meowth ex to the Bench.
+Dieggoo10's Meowth ex used Last-Ditch Catch.
+- Dieggoo10 drew Lana's Aid.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 evolved Bayleef to Meganium in the Active Spot.
+Dieggoo10 played Bug Catching Set.
+- Dieggoo10 drew 2 cards.
+   • Basic Grass Energy, Teal Mask Ogerpon ex
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Teal Mask Ogerpon ex used Teal Dance.
+- Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- Dieggoo10 drew Boss's Orders.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Meganium in the Active Spot.
+Dieggoo10 played Teal Mask Ogerpon ex to the Bench.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Meganium in the Active Spot.
+Dieggoo10's Meganium used Solar Beam on Zeredev’s Mega Skarmory ex for 140 damage.
+
+Zeredev's Turn
+Zeredev drew a card.
+Zeredev attached Basic Metal Energy to Mega Skarmory ex in the Active Spot.
+Zeredev's Mega Skarmory ex used Sonic Ripper on Dieggoo10’s Meganium for 220 damage.
+- Zeredev shuffled 3 cards into their deck.
+   • Basic Metal Energy, Basic Psychic Energy, Basic Metal Energy
+Dieggoo10's Meganium was Knocked Out!
+- 4 cards were discarded from Dieggoo10's Meganium.
+   • Basic Grass Energy, Basic Grass Energy, Bayleef, Chikorita
+Zeredev took a Prize card.
+A card was added to Zeredev's hand.
+Dieggoo10's Mega Venusaur ex is now in the Active Spot.
+
+Dieggoo10's Turn
+Dieggoo10 drew Grand Tree.
+Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+Dieggoo10's Teal Mask Ogerpon ex used Teal Dance.
+- Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- Dieggoo10 drew Boss's Orders.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+Dieggoo10's Mega Venusaur ex used Jungle Dump on Zeredev’s Mega Skarmory ex for 240 damage.
+Zeredev's Mega Skarmory ex was Knocked Out!
+Dieggoo10 took 3 Prize cards.
+Forest of Vitality was added to Dieggoo10's hand.
+Colress's Tenacity was added to Dieggoo10's hand.
+Ultra Ball was added to Dieggoo10's hand.
+Zeredev's Steven's Metang is now in the Active Spot.
+
+Zeredev's Turn
+Zeredev drew a card.
+Zeredev attached Basic Psychic Energy to Jellicent ex on the Bench.
+Zeredev's Fezandipiti ex used Flip the Script.
+- Zeredev drew 3 cards.
+Zeredev played Full Metal Lab to the Stadium spot.
+- Dieggoo10 discarded Forest of Vitality.
+Zeredev evolved Steven's Metang to Steven's Metagross ex in the Active Spot.
+Zeredev's Steven's Metagross ex used X-Boot.
+- Zeredev attached Basic Psychic Energy to Jellicent ex on the Bench.
+- Zeredev attached Basic Metal Energy to Genesect ex on the Bench.
+- Zeredev shuffled their deck.
+Zeredev played Frillish to the Bench.
+Zeredev played Dawn.
+- Zeredev drew Mega Mawile ex.
+- Zeredev shuffled their deck.
+Zeredev's Genesect ex used Metallic Signal.
+- Zeredev shuffled their deck.
+Zeredev played Switch.
+- Zeredev's Frillish was switched with Zeredev's Steven's Metagross ex to become the Active Pokémon.
+Zeredev's Frillish is now in the Active Spot.
+Zeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew Teal Mask Ogerpon ex.
+Dieggoo10 played Lana's Aid.
+- Dieggoo10 moved Dieggoo10's 3 cards to their hand.
+   • Basic Grass Energy, Basic Grass Energy, Meganium
+Dieggoo10 played Grand Tree to the Stadium spot.
+- Zeredev discarded Full Metal Lab.
+Dieggoo10 played Teal Mask Ogerpon ex to the Bench.
+Dieggoo10 played Ultra Ball.
+- Dieggoo10 discarded 2 cards.
+   • Forest of Vitality, Boss's Orders
+- Dieggoo10 drew Bulbasaur.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Mega Venusaur ex used Jungle Dump on Zeredev’s Frillish for 240 damage.
+Zeredev's Frillish was Knocked Out!
+Dieggoo10 took a Prize card.
+Basic Grass Energy was added to Dieggoo10's hand.
+Zeredev's Genesect ex is now in the Active Spot.
+
+Zeredev's Turn
+Zeredev drew a card.
+Zeredev's Steven's Metagross ex used X-Boot.
+- Zeredev attached Basic Psychic Energy to Genesect ex in the Active Spot.
+- Zeredev attached Basic Metal Energy to Genesect ex in the Active Spot.
+- Zeredev shuffled their deck.
+Zeredev's Fezandipiti ex used Flip the Script.
+- Zeredev drew 3 cards.
+Zeredev played Full Metal Lab to the Stadium spot.
+- Dieggoo10 discarded Grand Tree.
+Zeredev played Unfair Stamp.
+- Zeredev shuffled 10 cards into their deck.
+- Dieggoo10 shuffled 9 cards into their deck.
+   • Mega Venusaur ex, Mega Venusaur ex, Boss's Orders, Colress's Tenacity, Basic Grass Energy, Basic Grass Energy, Meganium, Bulbasaur, Basic Grass Energy
+- Zeredev drew 5 cards.
+- Dieggoo10 drew 2 cards.
+   • Bug Catching Set, Basic Grass Energy
+Zeredev's Genesect ex used Metallic Signal.
+- Zeredev shuffled their deck.
+Zeredev played Poké Pad.
+- Zeredev drew Steven's Beldum.
+- Zeredev shuffled their deck.
+Zeredev played Ultra Ball.
+- Zeredev discarded 2 cards.
+   • Energy Recycler, Jellicent ex
+- Zeredev drew Mega Mawile ex.
+- Zeredev shuffled their deck.
+Zeredev played Steven's Beldum to the Bench.
+Zeredev's Genesect ex used Protect Charge on Dieggoo10’s Mega Venusaur ex for 150 damage.
+
+Dieggoo10's Turn
+Dieggoo10 drew Basic Grass Energy.
+Dieggoo10 played Bug Catching Set.
+- Dieggoo10 drew 2 cards.
+   • Meganium, Basic Grass Energy
+- Dieggoo10 shuffled their deck.
+Dieggoo10 attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+Dieggoo10's Mega Venusaur ex used Jungle Dump on Zeredev’s Genesect ex for 150 damage. Zeredev's Genesect ex took -30 less damage because of Grass Resistance.
+- Damage breakdown:
+   • Base damage: 240 damage
+   • (Stadium) Full Metal Lab: -30 damage
+   • (Attack) Protect Charge: -30 damage
+   • Resistance to Grass: -30 damage
+   • Total damage: 150 damage
+
+- Dieggoo10's Mega Venusaur ex healed 30 damage.
+
+Zeredev's Turn
+Zeredev drew a card.
+Zeredev retreated Genesect ex to the Bench.
+- 2 cards were discarded from Zeredev's Genesect ex.
+   • Basic Metal Energy, Basic Psychic Energy
+Zeredev's Steven's Beldum is now in the Active Spot.
+Zeredev attached Basic Psychic Energy to Steven's Metagross ex on the Bench.
+Zeredev's Steven's Metagross ex used X-Boot.
+- Zeredev attached Basic Psychic Energy to Steven's Metagross ex on the Bench.
+- Zeredev attached Basic Metal Energy to Steven's Metagross ex on the Bench.
+- Zeredev shuffled their deck.
+Zeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew Mega Venusaur ex.
+Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+Dieggoo10's Mega Venusaur ex used Jungle Dump on Zeredev’s Steven's Beldum for 180 damage. Zeredev's Steven's Beldum took -30 less damage because of Grass Resistance.
+- Damage breakdown:
+   • Base damage: 240 damage
+   • (Stadium) Full Metal Lab: -30 damage
+   • Resistance to Grass: -30 damage
+   • Total damage: 180 damage
+
+- Dieggoo10's Mega Venusaur ex healed 30 damage.
+Zeredev's Steven's Beldum was Knocked Out!
+Dieggoo10 took a Prize card.
+Lillie's Determination was added to Dieggoo10's hand.
+Zeredev's Jellicent ex is now in the Active Spot.
+
+Zeredev's Turn
+Zeredev drew a card.
+Zeredev's Fezandipiti ex used Flip the Script.
+- Zeredev drew 3 cards.
+Zeredev attached Basic Metal Energy to Jellicent ex in the Active Spot.
+Zeredev's Jellicent ex used Power Press on Dieggoo10’s Mega Venusaur ex for 160 damage.
+- Damage breakdown:
+   • Base damage: 80 damage
+   • Damage: 80 damage
+   • Total damage: 160 damage
+
+
+Dieggoo10's Turn
+Dieggoo10 drew Forest of Vitality.
+Dieggoo10 played Forest of Vitality to the Stadium spot.
+- Zeredev discarded Full Metal Lab.
+Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+Dieggoo10 played Lillie's Determination.
+- Dieggoo10 shuffled 2 cards into their deck.
+   • Meganium, Mega Venusaur ex
+- Dieggoo10 drew 6 cards.
+   • Lillie's Determination, Judge, Basic Grass Energy, Bug Catching Set, Bulbasaur, Colress's Tenacity
+Dieggoo10's Mega Venusaur ex used Jungle Dump on Zeredev’s Jellicent ex for 240 damage.
+- Dieggoo10's Mega Venusaur ex healed 30 damage.
+
+Zeredev's Turn
+Zeredev drew a card.
+Zeredev retreated Jellicent ex to the Bench.
+- 3 cards were discarded from Zeredev's Jellicent ex.
+   • Basic Psychic Energy, Basic Psychic Energy, Basic Metal Energy
+Zeredev's Steven's Metagross ex is now in the Active Spot.
+Zeredev's Steven's Metagross ex used X-Boot.
+- Zeredev attached Basic Metal Energy to Genesect ex on the Bench.
+- Zeredev shuffled their deck.
+Zeredev played Mega Mawile ex to the Bench.
+Zeredev's Steven's Metagross ex used Metal Stomp on Dieggoo10’s Mega Venusaur ex for 200 damage.
+Dieggoo10's Mega Venusaur ex was Knocked Out!
+- 7 cards were discarded from Dieggoo10's Mega Venusaur ex.
+   • Basic Grass Energy, Basic Grass Energy, Basic Grass Energy, Basic Grass Energy, Basic Grass Energy, Ivysaur, Bulbasaur
+Zeredev took 3 Prize cards.
+A card was added to Zeredev's hand.
+A card was added to Zeredev's hand.
+A card was added to Zeredev's hand.
+Dieggoo10's Teal Mask Ogerpon ex is now in the Active Spot.
+
+Dieggoo10's Turn
+Dieggoo10 drew Meganium.
+Dieggoo10 played Bulbasaur to the Bench.
+Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex in the Active Spot.
+Dieggoo10 played Bug Catching Set.
+- Dieggoo10 drew 2 cards.
+   • Ivysaur, Mega Venusaur ex
+- Dieggoo10 shuffled their deck.
+Dieggoo10 evolved Bulbasaur to Ivysaur on the Bench.
+Dieggoo10 evolved Ivysaur to Mega Venusaur ex on the Bench.
+Dieggoo10 played Colress's Tenacity.
+- Dieggoo10 drew 2 cards.
+   • Forest of Vitality, Basic Grass Energy
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Teal Mask Ogerpon ex used Teal Dance.
+- Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex in the Active Spot.
+- Dieggoo10 drew Ultra Ball.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+- Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex in the Active Spot.
+Dieggoo10's Fezandipiti ex used Flip the Script.
+- Dieggoo10 drew 3 cards.
+   • Mega Venusaur ex, Teal Mask Ogerpon ex, Night Stretcher
+Dieggoo10 played Ultra Ball.
+- Dieggoo10 discarded 2 cards.
+   • Meganium, Teal Mask Ogerpon ex
+- Dieggoo10 drew Chikorita.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Night Stretcher.
+- Dieggoo10 moved Dieggoo10's Basic Grass Energy to their hand.
+Dieggoo10's Mega Venusaur ex used Solar Transfer.
+Dieggoo10's Teal Mask Ogerpon ex used Myriad Leaf Shower on Zeredev’s Steven's Metagross ex for 210 damage. Zeredev's Steven's Metagross ex took -30 less damage because of Grass Resistance.
+- Damage breakdown:
+   • Base damage: 30 damage
+   • 7 attached Energy: 210 damage
+   • Resistance to Grass: -30 damage
+   • Total damage: 210 damage
+
+
+Zeredev's Turn
+Zeredev drew a card.
+Zeredev didn't take an action in time.
+
+Dieggoo10's Turn
+Dieggoo10 drew Lillie's Determination.
+Dieggoo10 attached Basic Grass Energy to Teal Mask Ogerpon ex in the Active Spot.
+Dieggoo10 played Judge.
+- Dieggoo10 shuffled 5 cards into their deck.
+   • Lillie's Determination, Forest of Vitality, Mega Venusaur ex, Chikorita, Lillie's Determination
+- Zeredev shuffled 9 cards into their deck.
+- Dieggoo10 drew 4 cards.
+   • Dawn, Mega Venusaur ex, Lillie's Determination, Lillie's Determination
+- Zeredev drew 4 cards.
+Dieggoo10's Teal Mask Ogerpon ex used Myriad Leaf Shower on Zeredev’s Steven's Metagross ex for 240 damage. Zeredev's Steven's Metagross ex took -30 less damage because of Grass Resistance.
+- Damage breakdown:
+   • Base damage: 30 damage
+   • 8 attached Energy: 240 damage
+   • Resistance to Grass: -30 damage
+   • Total damage: 240 damage
+
+Zeredev's Steven's Metagross ex was Knocked Out!
+- 5 cards were discarded from Zeredev's Steven's Metagross ex.
+   • Basic Psychic Energy, Basic Psychic Energy, Basic Metal Energy, Steven's Metang, Steven's Beldum
+Dieggoo10 took a Prize card.
+Judge was added to Dieggoo10's hand.
+All Prize cards taken. Dieggoo10 wins.

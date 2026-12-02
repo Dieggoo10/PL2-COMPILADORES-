@@ -1,0 +1,233 @@
+Setup
+Zeredev chose tails for the opening coin flip.
+Dieggoo10 won the coin toss.
+Dieggoo10 decided to go first.
+Zeredev drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Basic Fighting Energy, Basic Fighting Energy, Basic Fighting Energy, Fezandipiti ex, Fighting Gong, Team Rocket's Petrel, Mega Lucario ex
+Dieggoo10 drew 7 cards for the opening hand.
+- 7 drawn cards.
+Zeredev played Fezandipiti ex to the Active Spot.
+Dieggoo10 played N's Darumaka to the Active Spot.
+Dieggoo10 played N's Zorua to the Bench.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 attached Basic Darkness Energy to N's Zorua on the Bench.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew Riolu.
+Zeredev played Riolu to the Bench.
+Zeredev attached Basic Fighting Energy to Fezandipiti ex in the Active Spot.
+Zeredev played Team Rocket's Petrel.
+- Zeredev drew Boss's Orders.
+- Zeredev shuffled their deck.
+Zeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 evolved N's Darumaka to N's Darmanitan in the Active Spot.
+Dieggoo10 evolved N's Zorua to N's Zoroark ex on the Bench.
+Dieggoo10 played Team Rocket's Petrel.
+- Dieggoo10 drew Night Stretcher.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's N's Zoroark ex used Trade.
+- Dieggoo10 discarded Ultra Ball.
+- Dieggoo10 drew 2 cards.
+Dieggoo10 played Fezandipiti ex to the Bench.
+Dieggoo10 attached Powerglass to N's Darmanitan in the Active Spot.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew Basic Fighting Energy.
+Zeredev attached Basic Fighting Energy to Riolu on the Bench.
+Zeredev evolved Riolu to Mega Lucario ex on the Bench.
+Zeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Buddy-Buddy Poffin.
+- Dieggoo10 drew 2 cards and played them to the Bench.
+   • N's Zorua, N's Zorua
+- Dieggoo10 shuffled their deck.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew Salvatore.
+Zeredev retreated Fezandipiti ex to the Bench.
+- Basic Fighting Energy was discarded from Zeredev's Fezandipiti ex.
+Zeredev's Mega Lucario ex is now in the Active Spot.
+Zeredev attached Basic Fighting Energy to Mega Lucario ex in the Active Spot.
+Zeredev played Boss's Orders.
+- Dieggoo10's N's Zoroark ex was switched with Dieggoo10's N's Darmanitan to become the Active Pokémon.
+Dieggoo10's N's Zoroark ex is now in the Active Spot.
+Zeredev played Fighting Gong.
+- Zeredev drew Basic Fighting Energy.
+- Zeredev shuffled their deck.
+Zeredev's Mega Lucario ex used Aura Jab on Dieggoo10’s N's Zoroark ex for 130 damage.
+- Zeredev attached Basic Fighting Energy to Fezandipiti ex on the Bench.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10's N's Zoroark ex used Trade.
+- Dieggoo10 discarded N's PP Up.
+- Dieggoo10 drew 2 cards.
+Dieggoo10 played N's Reshiram to the Bench.
+Dieggoo10 attached Basic Darkness Energy to N's Zoroark ex in the Active Spot.
+Dieggoo10's N's Zoroark ex used Night Joker on Zeredev’s Mega Lucario ex for 260 damage.
+- Damage breakdown:
+   • 13 damage counters: 260 damage
+
+- Dieggoo10 chose Powerful Rage
+
+Zeredev's Turn
+Zeredev drew Mega Lucario ex.
+Zeredev attached Basic Fighting Energy to Fezandipiti ex on the Bench.
+Zeredev's Mega Lucario ex used Mega Brave on Dieggoo10’s N's Zoroark ex for 270 damage.
+Dieggoo10's N's Zoroark ex was Knocked Out!
+- 3 cards were discarded from Dieggoo10's N's Zoroark ex.
+   • Basic Darkness Energy, Basic Darkness Energy, N's Zorua
+Zeredev took 2 Prize cards.
+Hariyama was added to Zeredev's hand.
+Lillie's Determination was added to Zeredev's hand.
+Dieggoo10's N's Darmanitan is now in the Active Spot.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Night Stretcher.
+- Dieggoo10 moved Dieggoo10's Basic Darkness Energy to their hand.
+Dieggoo10 attached Basic Darkness Energy to N's Zorua on the Bench.
+Dieggoo10 played N's PP Up.
+- Dieggoo10 attached Basic Darkness Energy to N's Zorua on the Bench.
+Dieggoo10's Fezandipiti ex used Flip the Script.
+- Dieggoo10 drew 3 cards.
+Zeredev's Fezandipiti ex was switched with Zeredev's Mega Lucario ex to become the Active Pokémon.
+Zeredev's Fezandipiti ex is now in the Active Spot.
+Dieggoo10 attached Binding Mochi to N's Zorua on the Bench.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew Boss's Orders.
+Zeredev attached Basic Fighting Energy to Fezandipiti ex in the Active Spot.
+Zeredev played Lillie's Determination.
+- Zeredev shuffled 4 cards into their deck.
+   • Salvatore, Mega Lucario ex, Hariyama, Boss's Orders
+- Zeredev drew 6 cards.
+   • Lillie's Determination, Hariyama, Premium Power Pro, Maximum Belt, Gravity Mountain, Premium Power Pro
+Zeredev attached Maximum Belt to Fezandipiti ex in the Active Spot.
+Zeredev played Gravity Mountain to the Stadium spot.
+Zeredev played Premium Power Pro.
+Zeredev played Premium Power Pro.
+Zeredev's Fezandipiti ex used Cruel Arrow.
+- Dieggoo10's N's Zorua took 100 damage.
+Dieggoo10's N's Zorua was Knocked Out!
+- 3 cards were discarded from Dieggoo10's N's Zorua.
+   • Basic Darkness Energy, Basic Darkness Energy, Binding Mochi
+Zeredev took a Prize card.
+Makuhita was added to Zeredev's hand.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played N's Zekrom to the Bench.
+Dieggoo10 played Energy Recycler.
+- Dieggoo10 shuffled 2 cards into their deck.
+   • Basic Darkness Energy, Basic Darkness Energy
+Dieggoo10 played Lillie's Determination.
+- Dieggoo10 shuffled a card into their deck.
+- Dieggoo10 drew 8 cards.
+Dieggoo10 played Meowth ex to the Bench.
+Dieggoo10's Meowth ex used Last-Ditch Catch.
+- Dieggoo10 drew Judge.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Poké Pad.
+- Dieggoo10 drew N's Zorua.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Fezandipiti ex used Flip the Script.
+- Dieggoo10 drew 3 cards.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew Lillie's Determination.
+Zeredev played Makuhita to the Bench.
+Zeredev played Lillie's Determination.
+- Zeredev shuffled 2 cards into their deck.
+   • Lillie's Determination, Hariyama
+- Zeredev drew 6 cards.
+   • Solrock, Lunatone, Hilda, Meowth ex, Air Balloon, Solrock
+Zeredev played Meowth ex to the Bench.
+Zeredev attached Air Balloon to Meowth ex on the Bench.
+Zeredev played Solrock to the Bench.
+Zeredev played Lunatone to the Bench.
+Zeredev's Fezandipiti ex used Cruel Arrow.
+- Dieggoo10's N's Zorua took 100 damage.
+Dieggoo10's N's Zorua was Knocked Out!
+Zeredev took a Prize card.
+Basic Fighting Energy was added to Zeredev's hand.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played N's Castle to the Stadium spot.
+- Zeredev discarded Gravity Mountain.
+Dieggoo10 attached Basic Darkness Energy to N's Darmanitan in the Active Spot.
+Dieggoo10 played N's Zorua to the Bench.
+Dieggoo10 played Judge.
+- Dieggoo10 shuffled 8 cards into their deck.
+- Zeredev shuffled 3 cards into their deck.
+   • Solrock, Hilda, Basic Fighting Energy
+- Dieggoo10 drew 4 cards.
+- Zeredev drew 4 cards.
+   • Poké Pad, Ultra Ball, Gravity Mountain, Okidogi
+Dieggoo10 played Poké Pad.
+- Dieggoo10 drew N's Darumaka.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Fezandipiti ex used Flip the Script.
+- Dieggoo10 drew 3 cards.
+Dieggoo10 ended their turn.
+
+Zeredev's Turn
+Zeredev drew Lillie's Determination.
+Zeredev played Gravity Mountain to the Stadium spot.
+- Dieggoo10 discarded N's Castle.
+Zeredev's Fezandipiti ex used Cruel Arrow.
+- Dieggoo10's N's Zorua took 100 damage.
+Dieggoo10's N's Zorua was Knocked Out!
+Zeredev took a Prize card.
+Premium Power Pro was added to Zeredev's hand.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 attached Basic Darkness Energy to N's Darmanitan in the Active Spot.
+Dieggoo10 played Redeemable Ticket.
+- Dieggoo10 shuffled their Prize cards.
+- Dieggoo10 put 6 cards on the bottom of their deck.
+- Dieggoo10 moved Dieggoo10's 6 cards to the Prize cards.
+Dieggoo10 played N's Castle to the Stadium spot.
+- Zeredev discarded Gravity Mountain.
+Dieggoo10 retreated N's Darmanitan to the Bench.
+Dieggoo10's Fezandipiti ex is now in the Active Spot.
+Dieggoo10 attached Hero's Cape to N's Zekrom on the Bench.
+Dieggoo10 played Janine's Secret Art.
+- Dieggoo10 attached Basic Darkness Energy to Fezandipiti ex in the Active Spot.
+- Dieggoo10 shuffled their deck.
+- Dieggoo10's Fezandipiti ex is now Poisoned.
+Dieggoo10 played N's Darumaka to the Bench.
+Dieggoo10's Fezandipiti ex used Flip the Script.
+- Dieggoo10 drew 3 cards.
+Dieggoo10 played Night Stretcher.
+- Dieggoo10 moved Dieggoo10's N's Zorua to their hand.
+Dieggoo10 ended their turn.
+
+Pokémon Checkup
+1 damage counter was placed on Dieggoo10's Fezandipiti ex for the Special Condition Poisoned.
+
+Zeredev's Turn
+Zeredev drew Riolu.
+Zeredev played Premium Power Pro.
+Zeredev's Fezandipiti ex used Cruel Arrow.
+- Dieggoo10's N's Darumaka took 100 damage.
+Dieggoo10's N's Darumaka was Knocked Out!
+Zeredev took a Prize card.
+Ultra Ball was added to Zeredev's hand.
+All Prize cards taken. Zeredev wins.
+

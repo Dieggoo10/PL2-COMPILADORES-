@@ -1,0 +1,70 @@
+Setup
+SergiW_ chose heads for the opening coin flip.
+SergiW_ won the coin toss.
+SergiW_ decided to go first.
+SergiW_ drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Dusknoir, Boss's Orders, Dusknoir, Poké Pad, Dreepy, Judge, Hilda
+Dieggoo10 drew 7 cards for the opening hand.
+- 7 drawn cards.
+SergiW_ played Dreepy to the Active Spot.
+Dieggoo10 played Meowth ex to the Active Spot.
+
+SergiW_'s Turn
+SergiW_ drew Team Rocket's Petrel.
+SergiW_ played Poké Pad.
+- SergiW_ drew Dusclops.
+- SergiW_ shuffled their deck.
+SergiW_ ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Poké Pad.
+- Dieggoo10 drew Riolu.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Riolu to the Bench.
+Dieggoo10 attached Basic Fighting Energy to Riolu on the Bench.
+Dieggoo10 played Switch.
+- Dieggoo10's Riolu was switched with Dieggoo10's Meowth ex to become the Active Pokémon.
+Dieggoo10's Riolu is now in the Active Spot.
+Dieggoo10 played Fighting Gong.
+- Dieggoo10 drew Basic Fighting Energy.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Fighting Gong.
+- Dieggoo10 drew Basic Fighting Energy.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Premium Power Pro.
+Dieggoo10 attached Air Balloon to Riolu in the Active Spot.
+Dieggoo10's Riolu used Accelerating Stab on SergiW_’s Dreepy for 60 damage.
+- Damage breakdown:
+   • Base damage: 30 damage
+   • (Item) Premium Power Pro: 30 damage
+   • Total damage: 60 damage
+
+
+SergiW_'s Turn
+SergiW_ drew Basic Fire Energy.
+Dieggoo10's Meowth ex was switched with Dieggoo10's Riolu to become the Active Pokémon.
+Dieggoo10's Meowth ex is now in the Active Spot.
+SergiW_ attached Basic Fire Energy to Dreepy in the Active Spot.
+SergiW_ ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Premium Power Pro.
+Dieggoo10 attached Basic Fighting Energy to Meowth ex in the Active Spot.
+Dieggoo10 retreated Meowth ex to the Bench.
+- Basic Fighting Energy was discarded from Dieggoo10's Meowth ex.
+Dieggoo10's Riolu is now in the Active Spot.
+Dieggoo10's Riolu used Accelerating Stab on SergiW_’s Dreepy for 60 damage.
+- Damage breakdown:
+   • Base damage: 30 damage
+   • (Item) Premium Power Pro: 30 damage
+   • Total damage: 60 damage
+
+SergiW_'s Dreepy was Knocked Out!
+Basic Fire Energy was discarded from SergiW_'s Dreepy.
+Dieggoo10 took a Prize card.
+A card was added to Dieggoo10's hand.
+Knocked Out with no Benched Pokémon. Dieggoo10 wins.
+

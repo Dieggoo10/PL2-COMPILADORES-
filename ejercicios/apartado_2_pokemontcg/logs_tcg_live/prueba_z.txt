@@ -1,0 +1,256 @@
+Setup
+GiorgioArmani chose heads for the opening coin flip.
+GiorgioArmani won the coin toss.
+GiorgioArmani decided to go first.
+GiorgioArmani drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Makuhita, Basic Fighting Energy, Judge, Boss's Orders, Air Balloon, Premium Power Pro, Lunatone
+Zerefps drew 7 cards for the opening hand.
+- 7 drawn cards.
+GiorgioArmani played Lunatone to the Active Spot.
+Zerefps played Steven's Beldum to the Active Spot.
+
+GiorgioArmani's Turn
+GiorgioArmani drew Gravity Mountain.
+GiorgioArmani attached Basic Fighting Energy to Lunatone in the Active Spot.
+GiorgioArmani attached Air Balloon to Lunatone in the Active Spot.
+GiorgioArmani played Premium Power Pro.
+GiorgioArmani played Makuhita to the Bench.
+GiorgioArmani played Gravity Mountain to the Stadium spot.
+GiorgioArmani retreated Lunatone to the Bench.
+GiorgioArmani's Makuhita is now in the Active Spot.
+GiorgioArmani ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Ultra Ball.
+- Zerefps discarded 2 cards.
+   • Buddy-Buddy Poffin, Basic Metal Energy
+- Zerefps drew Mega Latias ex.
+- Zerefps shuffled their deck.
+Zerefps played Mega Latias ex to the Bench.
+Zerefps played Lillie's Determination.
+- Zerefps shuffled 3 cards into their deck.
+- Zerefps drew 8 cards.
+Zerefps played Ultra Ball.
+- Zerefps discarded 2 cards.
+   • Poké Pad, Basic Darkness Energy
+- Zerefps drew Steven's Metang.
+- Zerefps shuffled their deck.
+Zerefps played Lillie's Clefairy ex to the Bench.
+Zerefps attached Prism Energy to Mega Latias ex on the Bench.
+Zerefps played Buddy-Buddy Poffin.
+- Zerefps drew 2 cards and played them to the Bench.
+   • Steven's Beldum, Deino
+- Zerefps shuffled their deck.
+Zerefps ended their turn.
+
+GiorgioArmani's Turn
+GiorgioArmani drew Ultra Ball.
+GiorgioArmani played Judge.
+- GiorgioArmani shuffled 2 cards into their deck.
+   • Boss's Orders, Ultra Ball
+- Zerefps shuffled 3 cards into their deck.
+- GiorgioArmani drew 4 cards.
+   • Mega Lucario ex, Mega Lucario ex, Gravity Mountain, Lunatone
+- Zerefps drew 4 cards.
+GiorgioArmani played Lunatone to the Bench.
+GiorgioArmani ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Mew ex to the Bench.
+Zerefps played Dawn.
+- Zerefps drew 3 cards.
+   • Latios, Steven's Metang, Hydreigon ex
+- Zerefps shuffled their deck.
+Zerefps evolved Steven's Beldum to Steven's Metang in the Active Spot.
+Zerefps ended their turn.
+
+GiorgioArmani's Turn
+GiorgioArmani drew Ultra Ball.
+GiorgioArmani played Ultra Ball.
+- GiorgioArmani discarded 2 cards.
+   • Gravity Mountain, Mega Lucario ex
+- GiorgioArmani drew Mega Lucario ex.
+- GiorgioArmani shuffled their deck.
+GiorgioArmani ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Night Stretcher.
+- Zerefps moved Zerefps's Basic Metal Energy to their hand.
+Zerefps attached Basic Metal Energy to Steven's Metang in the Active Spot.
+Zerefps played Lillie's Determination.
+- Zerefps shuffled 4 cards into their deck.
+- Zerefps drew 8 cards.
+Zerefps played Rare Candy.
+- Zerefps evolved Deino to Hydreigon ex on the Bench.
+Zerefps played Ultra Ball.
+- Zerefps discarded 2 cards.
+   • Basic Psychic Energy, Basic Metal Energy
+- Zerefps drew Steven's Metagross ex.
+- Zerefps shuffled their deck.
+Zerefps evolved Steven's Metang to Steven's Metagross ex in the Active Spot.
+Zerefps's Steven's Metagross ex used X-Boot.
+- Zerefps attached Basic Psychic Energy to Steven's Metagross ex in the Active Spot.
+- Zerefps attached Basic Metal Energy to Steven's Metagross ex in the Active Spot.
+- Zerefps shuffled their deck.
+Zerefps's Steven's Metagross ex used Metal Stomp on MaarcooossZ’s Makuhita for 200 damage.
+GiorgioArmani's Makuhita was Knocked Out!
+Zerefps took a Prize card.
+A card was added to Zerefps's hand.
+GiorgioArmani's Lunatone is now in the Active Spot.
+
+GiorgioArmani's Turn
+GiorgioArmani drew Lillie's Determination.
+GiorgioArmani played Lillie's Determination.
+- GiorgioArmani shuffled 2 cards into their deck.
+   • Mega Lucario ex, Mega Lucario ex
+- GiorgioArmani drew 8 cards.
+   • Riolu, Poké Pad, Ultra Ball, Solrock, Maximum Belt, Hariyama, Basic Fighting Energy, Fighting Gong
+GiorgioArmani retreated Lunatone to the Bench.
+GiorgioArmani's Lunatone is now in the Active Spot.
+GiorgioArmani attached Maximum Belt to Lunatone in the Active Spot.
+GiorgioArmani attached Basic Fighting Energy to Lunatone in the Active Spot.
+GiorgioArmani played Riolu to the Bench.
+GiorgioArmani played Poké Pad.
+- GiorgioArmani drew Hariyama.
+- GiorgioArmani shuffled their deck.
+GiorgioArmani played Fighting Gong.
+- GiorgioArmani drew Basic Fighting Energy.
+- GiorgioArmani shuffled their deck.
+GiorgioArmani played Ultra Ball.
+- GiorgioArmani discarded 2 cards.
+   • Solrock, Hariyama
+- GiorgioArmani drew Mega Lucario ex.
+- GiorgioArmani shuffled their deck.
+GiorgioArmani ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps's Steven's Metagross ex used Metal Stomp on MaarcooossZ’s Lunatone for 200 damage.
+GiorgioArmani's Lunatone was Knocked Out!
+- 2 cards were discarded from GiorgioArmani's Lunatone.
+   • Basic Fighting Energy, Maximum Belt
+Zerefps took a Prize card.
+A card was added to Zerefps's hand.
+GiorgioArmani's Riolu is now in the Active Spot.
+
+GiorgioArmani's Turn
+GiorgioArmani drew Fighting Gong.
+GiorgioArmani evolved Riolu to Mega Lucario ex in the Active Spot.
+GiorgioArmani attached Basic Fighting Energy to Mega Lucario ex in the Active Spot.
+GiorgioArmani played Fighting Gong.
+- GiorgioArmani drew Basic Fighting Energy.
+- GiorgioArmani shuffled their deck.
+GiorgioArmani's Mega Lucario ex used Aura Jab on illojuanillo’s Steven's Metagross ex for 130 damage.
+- GiorgioArmani attached Basic Fighting Energy to Lunatone on the Bench.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Team Rocket's Petrel.
+- Zerefps drew Scramble Switch.
+- Zerefps shuffled their deck.
+Zerefps played Scramble Switch.
+- Zerefps's Hydreigon ex was switched with Zerefps's Steven's Metagross ex to become the Active Pokémon.
+Zerefps's Hydreigon ex is now in the Active Spot.
+Zerefps's Steven's Metagross ex used X-Boot.
+- Zerefps attached Basic Psychic Energy to Steven's Metagross ex on the Bench.
+- Zerefps shuffled their deck.
+Zerefps ended their turn.
+
+GiorgioArmani's Turn
+GiorgioArmani drew Riolu.
+GiorgioArmani attached Basic Fighting Energy to Mega Lucario ex in the Active Spot.
+GiorgioArmani played Riolu to the Bench.
+GiorgioArmani's Mega Lucario ex used Mega Brave on illojuanillo’s Hydreigon ex for 270 damage.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Dawn.
+- Zerefps drew 3 cards.
+   • Mew ex, Zweilous, Steven's Metagross ex
+- Zerefps shuffled their deck.
+Zerefps's Steven's Metagross ex used X-Boot.
+- Zerefps attached Basic Psychic Energy to Steven's Metagross ex on the Bench.
+- Zerefps shuffled their deck.
+Zerefps ended their turn.
+
+GiorgioArmani's Turn
+GiorgioArmani drew Basic Fighting Energy.
+GiorgioArmani attached Basic Fighting Energy to Mega Lucario ex in the Active Spot.
+GiorgioArmani's Mega Lucario ex used Aura Jab on illojuanillo’s Hydreigon ex for 130 damage.
+Zerefps's Hydreigon ex was Knocked Out!
+Deino was discarded from Zerefps's Hydreigon ex.
+GiorgioArmani took 2 Prize cards.
+Riolu was added to GiorgioArmani's hand.
+Basic Fighting Energy was added to GiorgioArmani's hand.
+Zerefps's Steven's Metagross ex is now in the Active Spot.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps attached Prism Energy to Steven's Metagross ex in the Active Spot.
+Zerefps played Latios to the Bench.
+Zerefps played Black Belt's Training.
+Zerefps's Steven's Metagross ex used Metal Stomp on MaarcooossZ’s Mega Lucario ex for 240 damage.
+- Damage breakdown:
+   • Base damage: 200 damage
+   • (Supporter) Black Belt's Training: 40 damage
+   • Total damage: 240 damage
+
+
+GiorgioArmani's Turn
+GiorgioArmani drew Fighting Gong.
+GiorgioArmani attached Basic Fighting Energy to Mega Lucario ex in the Active Spot.
+GiorgioArmani's Mega Lucario ex used Mega Brave on illojuanillo’s Steven's Metagross ex for 270 damage.
+Zerefps's Steven's Metagross ex was Knocked Out!
+- 8 cards were discarded from Zerefps's Steven's Metagross ex.
+   • Basic Metal Energy, Basic Psychic Energy, Basic Metal Energy, Basic Psychic Energy, Basic Psychic Energy, Prism Energy, Steven's Metang, Steven's Beldum
+GiorgioArmani took 2 Prize cards.
+Lillie's Determination was added to GiorgioArmani's hand.
+Switch was added to GiorgioArmani's hand.
+Zerefps's Mega Latias ex is now in the Active Spot.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Mew ex to the Bench.
+Zerefps's Mega Latias ex used Strafe on MaarcooossZ’s Mega Lucario ex for 40 damage.
+
+GiorgioArmani's Turn
+GiorgioArmani drew Fezandipiti ex.
+GiorgioArmani played Fezandipiti ex to the Bench.
+GiorgioArmani's Mega Lucario ex used Aura Jab on illojuanillo’s Mega Latias ex for 130 damage.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps's Mega Latias ex used Strafe on MaarcooossZ’s Mega Lucario ex for 40 damage.
+- Zerefps's Mew ex was switched with Zerefps's Mega Latias ex to become the Active Pokémon.
+Zerefps's Mew ex is now in the Active Spot.
+
+GiorgioArmani's Turn
+GiorgioArmani drew Judge.
+GiorgioArmani played Judge.
+- GiorgioArmani shuffled 5 cards into their deck.
+   • Hariyama, Riolu, Fighting Gong, Lillie's Determination, Switch
+- Zerefps shuffled 8 cards into their deck.
+- GiorgioArmani drew 4 cards.
+   • Ultra Ball, Hariyama, Riolu, Okidogi
+- Zerefps drew 4 cards.
+GiorgioArmani played Ultra Ball.
+- GiorgioArmani discarded 2 cards.
+   • Riolu, Okidogi
+- GiorgioArmani drew Mega Lucario ex.
+- GiorgioArmani shuffled their deck.
+GiorgioArmani's Mega Lucario ex used Mega Brave on illojuanillo’s Mew ex for 240 damage. Zerefps's Mew ex took -30 less damage because of Fighting Resistance.
+- Damage breakdown:
+   • Base damage: 270 damage
+   • Resistance to Fighting: -30 damage
+   • Total damage: 240 damage
+
+Zerefps's Mew ex was Knocked Out!
+GiorgioArmani took 2 Prize cards.
+Solrock was added to GiorgioArmani's hand.
+Riolu was added to GiorgioArmani's hand.
+All Prize cards taken. GiorgioArmani wins.
+

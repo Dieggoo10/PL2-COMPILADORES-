@@ -1,0 +1,239 @@
+Setup
+SergiW_ chose tails for the opening coin flip.
+Zeredev won the coin toss.
+Zeredev decided to go second.
+SergiW_ drew 7 cards for the opening hand.
+- 7 drawn cards.
+Zeredev drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Air Balloon, N's Zoroark ex, N's PP Up, Basic Darkness Energy, N's Zorua, Ultra Ball, Poké Pad
+SergiW_ played Mega Mawile ex to the Active Spot.
+SergiW_ played Fezandipiti ex to the Bench.
+SergiW_ played Mega Skarmory ex to the Bench.
+SergiW_ played Frillish to the Bench.
+SergiW_ played Frillish to the Bench.
+Zeredev played N's Zorua to the Active Spot.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ attached Basic Metal Energy to Mega Mawile ex in the Active Spot.
+SergiW_ ended their turn.
+
+Zeredev's Turn
+Zeredev drew Night Stretcher.
+Zeredev attached Air Balloon to N's Zorua in the Active Spot.
+Zeredev attached Basic Darkness Energy to N's Zorua in the Active Spot.
+Zeredev played Poké Pad.
+- Zeredev drew N's Zekrom.
+- Zeredev shuffled their deck.
+Zeredev played N's Zekrom to the Bench.
+Zeredev played Ultra Ball.
+- Zeredev discarded 2 cards.
+   • Night Stretcher, N's PP Up
+- Zeredev drew Fezandipiti ex.
+- Zeredev shuffled their deck.
+Zeredev played Fezandipiti ex to the Bench.
+Zeredev's N's Zorua used Scratch on SergiW_’s Mega Mawile ex for 20 damage.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ attached Basic Psychic Energy to Mega Mawile ex in the Active Spot.
+SergiW_ ended their turn.
+
+Zeredev's Turn
+Zeredev drew N's Zoroark ex.
+Zeredev evolved N's Zorua to N's Zoroark ex in the Active Spot.
+Zeredev's N's Zoroark ex used Trade.
+- Zeredev discarded N's Zoroark ex.
+- Zeredev drew 2 cards.
+   • Cyrano, Binding Mochi
+Zeredev attached Binding Mochi to Fezandipiti ex on the Bench.
+Zeredev played Cyrano.
+- Zeredev drew 3 cards.
+   • Pecharunt ex, Meowth ex, N's Zoroark ex
+- Zeredev shuffled their deck.
+Zeredev played Pecharunt ex to the Bench.
+Zeredev played Meowth ex to the Bench.
+Zeredev's Pecharunt ex used Subjugating Chains.
+- Zeredev's Fezandipiti ex was switched with Zeredev's N's Zoroark ex to become the Active Pokémon.
+- Zeredev's Fezandipiti ex is now Poisoned.
+Zeredev's Fezandipiti ex is now in the Active Spot.
+Zeredev ended their turn.
+
+Pokémon Checkup
+1 damage counter was placed on Zeredev's Fezandipiti ex for the Special Condition Poisoned.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ played Full Metal Lab to the Stadium spot.
+SergiW_ ended their turn.
+
+Pokémon Checkup
+1 damage counter was placed on Zeredev's Fezandipiti ex for the Special Condition Poisoned.
+
+Zeredev's Turn
+Zeredev drew Boss's Orders.
+Zeredev's N's Zoroark ex used Trade.
+- Zeredev discarded N's Zoroark ex.
+- Zeredev drew 2 cards.
+   • Buddy-Buddy Poffin, Energy Recycler
+Zeredev played Boss's Orders.
+- SergiW_'s Fezandipiti ex was switched with SergiW_'s Mega Mawile ex to become the Active Pokémon.
+SergiW_'s Fezandipiti ex is now in the Active Spot.
+Zeredev played Buddy-Buddy Poffin.
+- Zeredev drew N's Zorua and played it to the Bench.
+- Zeredev shuffled their deck.
+Zeredev's Pecharunt ex used Subjugating Chains.
+- Zeredev's N's Zoroark ex was switched with Zeredev's Fezandipiti ex to become the Active Pokémon.
+- Zeredev's N's Zoroark ex is now Poisoned.
+Zeredev's N's Zoroark ex is now in the Active Spot.
+Zeredev didn't take an action in time.
+
+Pokémon Checkup
+1 damage counter was placed on Zeredev's N's Zoroark ex for the Special Condition Poisoned.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ played Boss's Orders.
+- Zeredev's N's Zorua was switched with Zeredev's N's Zoroark ex to become the Active Pokémon.
+Zeredev's N's Zorua is now in the Active Spot.
+SergiW_ ended their turn.
+
+Zeredev's Turn
+Zeredev drew N's Zorua.
+Zeredev's N's Zoroark ex used Trade.
+- Zeredev discarded N's Zorua.
+- Zeredev drew 2 cards.
+   • Lillie's Determination, Cyrano
+Zeredev played Lillie's Determination.
+- Zeredev shuffled 2 cards into their deck.
+   • Energy Recycler, Cyrano
+- Zeredev drew 8 cards.
+   • N's Zoroark ex, Redeemable Ticket, Boss's Orders, N's Darmanitan, Hero's Cape, Buddy-Buddy Poffin, Basic Darkness Energy, Basic Darkness Energy
+Zeredev attached Basic Darkness Energy to N's Zoroark ex on the Bench.
+Zeredev attached Hero's Cape to Meowth ex on the Bench.
+Zeredev played Redeemable Ticket.
+- Zeredev shuffled their Prize cards.
+- Zeredev put 6 cards on the bottom of their deck.
+- Zeredev moved Zeredev's 6 cards to the Prize cards.
+Zeredev evolved N's Zorua to N's Zoroark ex in the Active Spot.
+Zeredev's N's Zoroark ex used Trade.
+- Zeredev discarded Buddy-Buddy Poffin.
+- Zeredev drew 2 cards.
+   • Basic Darkness Energy, Basic Darkness Energy
+Zeredev ended their turn.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ attached Basic Psychic Energy to Fezandipiti ex in the Active Spot.
+SergiW_ ended their turn.
+
+Zeredev's Turn
+Zeredev drew N's PP Up.
+Zeredev attached Basic Darkness Energy to N's Zoroark ex in the Active Spot.
+Zeredev played Boss's Orders.
+- SergiW_'s Frillish was switched with SergiW_'s Fezandipiti ex to become the Active Pokémon.
+SergiW_'s Frillish is now in the Active Spot.
+Zeredev's N's Zoroark ex used Trade.
+- Zeredev discarded N's PP Up.
+- Zeredev drew 2 cards.
+   • Cyrano, Basic Darkness Energy
+Zeredev ended their turn.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ ended their turn.
+
+Zeredev's Turn
+Zeredev drew Basic Darkness Energy.
+Zeredev attached Basic Darkness Energy to N's Zoroark ex in the Active Spot.
+Zeredev's N's Zoroark ex used Night Joker on SergiW_’s Frillish for 140 damage. SergiW_'s Frillish took 70 more damage because of Darkness Weakness.
+- Damage breakdown:
+   • Base damage: 70 damage
+   • Weakness to Darkness: 70 damage
+   • Total damage: 140 damage
+
+- Zeredev chose Shred
+SergiW_'s Frillish was Knocked Out!
+Zeredev took a Prize card.
+N's PP Up was added to Zeredev's hand.
+SergiW_'s Mega Mawile ex is now in the Active Spot.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ played Dawn.
+- SergiW_ drew 3 cards.
+   • Genesect ex, Jellicent ex, Steven's Metagross ex
+- SergiW_ shuffled their deck.
+SergiW_ evolved Frillish to Jellicent ex on the Bench.
+SergiW_ played Genesect ex to the Bench.
+SergiW_ played Steven's Beldum to the Bench.
+SergiW_ ended their turn.
+
+Zeredev's Turn
+Zeredev drew N's Castle.
+Zeredev played N's Castle to the Stadium spot.
+- SergiW_ discarded Full Metal Lab.
+Zeredev attached Basic Darkness Energy to Fezandipiti ex on the Bench.
+Zeredev's N's Zoroark ex used Night Joker on SergiW_’s Mega Mawile ex for 250 damage.
+- Zeredev chose Rampaging Thunder
+SergiW_'s Mega Mawile ex was Knocked Out!
+- 2 cards were discarded from SergiW_'s Mega Mawile ex.
+   • Basic Metal Energy, Basic Psychic Energy
+Zeredev took 3 Prize cards.
+Team Rocket's Petrel was added to Zeredev's hand.
+Janine's Secret Art was added to Zeredev's hand.
+Ultra Ball was added to Zeredev's hand.
+SergiW_'s Jellicent ex is now in the Active Spot.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ played Rare Candy.
+- SergiW_ evolved Steven's Beldum to Steven's Metagross ex on the Bench.
+SergiW_'s Steven's Metagross ex used X-Boot.
+- SergiW_ attached Basic Psychic Energy to Jellicent ex in the Active Spot.
+- SergiW_ attached Basic Metal Energy to Steven's Metagross ex on the Bench.
+- SergiW_ shuffled their deck.
+SergiW_'s Genesect ex used Metallic Signal.
+- SergiW_ drew 2 cards.
+   • Steven's Metang, Steven's Metagross ex
+- SergiW_ shuffled their deck.
+SergiW_'s Fezandipiti ex used Flip the Script.
+- SergiW_ drew 3 cards.
+SergiW_ played Ultra Ball.
+- SergiW_ discarded 2 cards.
+   • Steven's Metang, Steven's Metang
+- SergiW_ drew Steven's Metagross ex.
+- SergiW_ shuffled their deck.
+SergiW_ played Lillie's Determination.
+- SergiW_ shuffled 4 cards into their deck.
+- SergiW_ drew 8 cards.
+SergiW_ attached Basic Psychic Energy to Jellicent ex in the Active Spot.
+SergiW_ played Buddy-Buddy Poffin.
+- SergiW_ drew Steven's Beldum and played it to the Bench.
+- SergiW_ shuffled their deck.
+SergiW_ played Full Metal Lab to the Stadium spot.
+- Zeredev discarded N's Castle.
+SergiW_'s Jellicent ex used Power Press on Zeredev’s N's Zoroark ex for 80 damage.
+
+Zeredev's Turn
+Zeredev drew N's Reshiram.
+Zeredev retreated N's Zoroark ex to the Bench.
+- 2 cards were discarded from Zeredev's N's Zoroark ex.
+   • Basic Darkness Energy, Basic Darkness Energy
+Zeredev's N's Zoroark ex is now in the Active Spot.
+Zeredev's N's Zoroark ex used Night Joker on SergiW_’s Jellicent ex for 500 damage. SergiW_'s Jellicent ex took 250 more damage because of Darkness Weakness.
+- Damage breakdown:
+   • Base damage: 250 damage
+   • Weakness to Darkness: 250 damage
+   • Total damage: 500 damage
+
+- Zeredev chose Rampaging Thunder
+SergiW_'s Jellicent ex was Knocked Out!
+- 3 cards were discarded from SergiW_'s Jellicent ex.
+   • Basic Psychic Energy, Basic Psychic Energy, Frillish
+Zeredev took 2 Prize cards.
+Buddy-Buddy Poffin was added to Zeredev's hand.
+Judge was added to Zeredev's hand.
+All Prize cards taken. Zeredev wins.
+

@@ -1,0 +1,366 @@
+Setup
+Zeredev chose tails for the opening coin flip.
+Zerefps won the coin toss.
+Zerefps decided to go first.
+Zeredev drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Basic Fighting Energy, Premium Power Pro, Hilda, Hariyama, Ultra Ball, Mega Lucario ex, Basic Fighting Energy
+Zerefps drew 7 cards for the opening hand.
+- 7 drawn cards.
+Zeredev took a mulligan.
+- Cards revealed from Mulligan 1
+   • Basic Fighting Energy, Premium Power Pro, Hilda, Hariyama, Ultra Ball, Mega Lucario ex, Basic Fighting Energy
+Zerefps drew 1 more card because Zeredev took at least 1 mulligan.
+- Zerefps drew a card.
+Zeredev played Riolu to the Active Spot.
+Zeredev played Meowth ex to the Bench.
+Zerefps played Fezandipiti ex to the Active Spot.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Bug Catching Set.
+- Zerefps drew 2 cards.
+   • Teal Mask Ogerpon ex, Meganium
+- Zerefps shuffled their deck.
+Zerefps played Teal Mask Ogerpon ex to the Bench.
+Zerefps attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+Zerefps's Teal Mask Ogerpon ex used Teal Dance.
+- Zerefps attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- Zerefps drew a card.
+Zerefps played Meowth ex to the Bench.
+Zerefps's Meowth ex used Last-Ditch Catch.
+- Zerefps drew Colress's Tenacity.
+- Zerefps shuffled their deck.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Ultra Ball.
+Zeredev attached Maximum Belt to Riolu in the Active Spot.
+Zeredev attached Basic Fighting Energy to Riolu in the Active Spot.
+Zeredev's Riolu used Accelerating Stab on Zerefps’s Fezandipiti ex for 160 damage. Zerefps's Fezandipiti ex took 80 more damage because of Fighting Weakness.
+- Damage breakdown:
+   • Base damage: 30 damage
+   • (Pokémon Tool) Maximum Belt: 50 damage
+   • Weakness to Fighting: 80 damage
+   • Total damage: 160 damage
+
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps attached Basic Grass Energy to Fezandipiti ex in the Active Spot.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Riolu.
+Zeredev played Riolu to the Bench.
+Zeredev attached Basic Fighting Energy to Riolu in the Active Spot.
+Zeredev played Ultra Ball.
+- Zeredev discarded 2 cards.
+   • Switch, Judge
+- Zeredev drew Mega Lucario ex.
+- Zeredev shuffled their deck.
+Zeredev evolved Riolu to Mega Lucario ex in the Active Spot.
+Zeredev's Mega Lucario ex used Aura Jab on Zerefps’s Fezandipiti ex for 360 damage. Zerefps's Fezandipiti ex took 180 more damage because of Fighting Weakness.
+- Damage breakdown:
+   • Base damage: 130 damage
+   • (Pokémon Tool) Maximum Belt: 50 damage
+   • Weakness to Fighting: 180 damage
+   • Total damage: 360 damage
+
+Zerefps's Fezandipiti ex was Knocked Out!
+Basic Grass Energy was discarded from Zerefps's Fezandipiti ex.
+Zeredev took 2 Prize cards.
+Basic Fighting Energy was added to Zeredev's hand.
+Premium Power Pro was added to Zeredev's hand.
+Zerefps's Teal Mask Ogerpon ex is now in the Active Spot.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Bulbasaur to the Bench.
+Zerefps played Lillie's Determination.
+- Zerefps shuffled 6 cards into their deck.
+- Zerefps drew 8 cards.
+Zerefps played Chikorita to the Bench.
+Zerefps attached Basic Grass Energy to Chikorita on the Bench.
+Zerefps played Ultra Ball.
+- Zerefps discarded 2 cards.
+   • Bulbasaur, Teal Mask Ogerpon ex
+- Zerefps drew Ivysaur.
+- Zerefps shuffled their deck.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Night Stretcher.
+Zeredev played Premium Power Pro.
+Zeredev attached Basic Fighting Energy to Riolu on the Bench.
+Zeredev ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps evolved Bulbasaur to Ivysaur on the Bench.
+Zerefps attached Basic Grass Energy to Ivysaur on the Bench.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Salvatore.
+Zeredev played Salvatore.
+- Zeredev evolved Riolu to Mega Lucario ex on the Bench.
+- Zeredev shuffled their deck.
+Zeredev ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps evolved Ivysaur to Mega Venusaur ex on the Bench.
+Zerefps's Mega Venusaur ex used Solar Transfer.
+- Zerefps attached Basic Grass Energy to Mega Venusaur ex on the Bench.
+Zerefps played Judge.
+- Zerefps shuffled 2 cards into their deck.
+- Zeredev shuffled Night Stretcher into their deck.
+- Zerefps drew 4 cards.
+- Zeredev drew 4 cards.
+   • Basic Fighting Energy, Air Balloon, Makuhita, Switch
+Zerefps played Forest of Vitality to the Stadium spot.
+Zerefps played Chikorita to the Bench.
+Zerefps played Bulbasaur to the Bench.
+Zerefps evolved Bulbasaur to Ivysaur on the Bench.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Mega Lucario ex.
+Zeredev played Makuhita to the Bench.
+Zeredev attached Air Balloon to Mega Lucario ex on the Bench.
+Zeredev attached Basic Fighting Energy to Mega Lucario ex on the Bench.
+Zeredev retreated Mega Lucario ex to the Bench.
+- 2 cards were discarded from Zeredev's Mega Lucario ex.
+   • Basic Fighting Energy, Basic Fighting Energy
+Zeredev's Mega Lucario ex is now in the Active Spot.
+Zeredev played Switch.
+- Zeredev's Makuhita was switched with Zeredev's Mega Lucario ex to become the Active Pokémon.
+Zeredev's Makuhita is now in the Active Spot.
+Zeredev ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps's Mega Venusaur ex used Solar Transfer.
+- Zerefps attached Basic Grass Energy to Mega Venusaur ex on the Bench.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Solrock.
+Zeredev played Solrock to the Bench.
+Zeredev ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps retreated Teal Mask Ogerpon ex to the Bench.
+- Basic Grass Energy was discarded from Zerefps's Teal Mask Ogerpon ex.
+Zerefps's Mega Venusaur ex is now in the Active Spot.
+Zerefps's Mega Venusaur ex used Solar Transfer.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Night Stretcher.
+Zeredev played Night Stretcher.
+- Zeredev moved Zeredev's Basic Fighting Energy to their hand.
+Zeredev attached Basic Fighting Energy to Makuhita in the Active Spot.
+Zeredev's Makuhita used Corkscrew Punch on Zerefps’s Mega Venusaur ex for 10 damage.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Boss's Orders.
+- Zeredev's Solrock was switched with Zeredev's Makuhita to become the Active Pokémon.
+Zeredev's Solrock is now in the Active Spot.
+Zerefps evolved Ivysaur to Mega Venusaur ex on the Bench.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Gravity Mountain.
+Zeredev played Gravity Mountain to the Stadium spot.
+- Zerefps discarded Forest of Vitality.
+Zeredev ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+Zerefps's Mega Venusaur ex used Jungle Dump on Zeredev’s Solrock for 480 damage. Zeredev's Solrock took 240 more damage because of Grass Weakness.
+- Damage breakdown:
+   • Base damage: 240 damage
+   • Weakness to Grass: 240 damage
+   • Total damage: 480 damage
+
+- Zerefps's Mega Venusaur ex healed 30 damage.
+Zeredev's Solrock was Knocked Out!
+Zerefps took a Prize card.
+A card was added to Zerefps's hand.
+Zeredev's Mega Lucario ex is now in the Active Spot.
+
+Zeredev's Turn
+Zeredev drew Solrock.
+Zeredev played Solrock to the Bench.
+Zeredev's Mega Lucario ex used Mega Brave on Zerefps’s Mega Venusaur ex for 270 damage.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Grand Tree to the Stadium spot.
+- Zeredev discarded Gravity Mountain.
+Zerefps played Bug Catching Set.
+- Zerefps drew 2 cards.
+   • Bayleef, Basic Grass Energy
+- Zerefps shuffled their deck.
+Zerefps evolved Chikorita to Bayleef on the Bench.
+Zerefps attached Basic Grass Energy to Bayleef on the Bench.
+Zerefps played Grand Tree.
+- Zerefps shuffled their deck.
+Zerefps's Mega Venusaur ex used Jungle Dump on Zeredev’s Mega Lucario ex for 240 damage.
+- Zerefps's Mega Venusaur ex healed 30 damage.
+
+Zeredev's Turn
+Zeredev drew Team Rocket's Petrel.
+Zeredev played Team Rocket's Petrel.
+- Zeredev drew Fighting Gong.
+- Zeredev shuffled their deck.
+Zeredev played Fighting Gong.
+- Zeredev drew Lunatone.
+- Zeredev shuffled their deck.
+Zeredev played Lunatone to the Bench.
+Zeredev retreated Mega Lucario ex to the Bench.
+Zeredev's Solrock is now in the Active Spot.
+Zeredev played Grand Tree.
+- Zeredev evolved Makuhita to Hariyama on the Bench.
+- Zeredev shuffled their deck.
+Zeredev ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Grand Tree.
+- Zerefps shuffled their deck.
+Zerefps played Lillie's Determination.
+- Zerefps shuffled a card into their deck.
+- Zerefps drew 6 cards.
+Zerefps played Bug Catching Set.
+- Zerefps drew 2 cards.
+   • Basic Grass Energy, Basic Grass Energy
+- Zerefps shuffled their deck.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Okidogi.
+Zeredev ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Dawn.
+- Zerefps drew 3 cards.
+   • Teal Mask Ogerpon ex, Ivysaur, Meganium
+- Zerefps shuffled their deck.
+Zerefps's Teal Mask Ogerpon ex used Teal Dance.
+- Zerefps attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- Zerefps drew a card.
+Zerefps played Ultra Ball.
+- Zerefps discarded 2 cards.
+   • Meganium, Ivysaur
+- Zerefps drew Meganium.
+- Zerefps shuffled their deck.
+Zerefps evolved Bayleef to Meganium on the Bench.
+Zerefps played Poké Pad.
+- Zerefps shuffled their deck.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Poké Pad.
+Zeredev played Poké Pad.
+- Zeredev drew Riolu.
+- Zeredev shuffled their deck.
+Zeredev ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps attached Basic Grass Energy to Meganium on the Bench.
+Zerefps's Teal Mask Ogerpon ex used Teal Dance.
+- Zerefps attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- Zerefps drew a card.
+Zerefps played Lana's Aid.
+- Zerefps moved Zerefps's 3 cards to their hand.
+   • Meganium, Basic Grass Energy, Basic Grass Energy
+Zerefps played Grand Tree.
+- Zerefps shuffled their deck.
+Zerefps played Forest of Vitality to the Stadium spot.
+- Zerefps discarded Grand Tree.
+Zerefps's Mega Venusaur ex used Jungle Dump on Zeredev’s Solrock for 480 damage. Zeredev's Solrock took 240 more damage because of Grass Weakness.
+- Damage breakdown:
+   • Base damage: 240 damage
+   • Weakness to Grass: 240 damage
+   • Total damage: 480 damage
+
+- Zerefps's Mega Venusaur ex healed 30 damage.
+Zeredev's Solrock was Knocked Out!
+Zerefps took a Prize card.
+A card was added to Zerefps's hand.
+Zeredev's Mega Lucario ex is now in the Active Spot.
+
+Zeredev's Turn
+Zeredev drew Boss's Orders.
+Zeredev's Mega Lucario ex used Mega Brave on Zerefps’s Mega Venusaur ex for 270 damage.
+Zerefps's Mega Venusaur ex was Knocked Out!
+- 6 cards were discarded from Zerefps's Mega Venusaur ex.
+   • Basic Grass Energy, Basic Grass Energy, Basic Grass Energy, Basic Grass Energy, Ivysaur, Bulbasaur
+Zeredev took 3 Prize cards.
+Basic Fighting Energy was added to Zeredev's hand.
+Boss's Orders was added to Zeredev's hand.
+Lillie's Determination was added to Zeredev's hand.
+Zerefps's Teal Mask Ogerpon ex is now in the Active Spot.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps attached Basic Grass Energy to Teal Mask Ogerpon ex in the Active Spot.
+Zerefps's Teal Mask Ogerpon ex used Myriad Leaf Shower on Zeredev’s Mega Lucario ex for 270 damage.
+- Damage breakdown:
+   • Base damage: 30 damage
+   • 8 attached Energy: 240 damage
+   • Total damage: 270 damage
+
+Zeredev's Mega Lucario ex was Knocked Out!
+- 4 cards were discarded from Zeredev's Mega Lucario ex.
+   • Basic Fighting Energy, Basic Fighting Energy, Riolu, Air Balloon
+Zerefps took 3 Prize cards.
+A card was added to Zerefps's hand.
+A card was added to Zerefps's hand.
+A card was added to Zerefps's hand.
+Zeredev's Hariyama is now in the Active Spot.
+
+Zeredev's Turn
+Zeredev drew Tarragon.
+Zeredev attached Basic Fighting Energy to Hariyama in the Active Spot.
+Zeredev played Okidogi to the Bench.
+Zeredev played Riolu to the Bench.
+Zeredev played Lillie's Determination.
+- Zeredev shuffled 4 cards into their deck.
+   • Mega Lucario ex, Boss's Orders, Boss's Orders, Tarragon
+- Zeredev drew 6 cards.
+   • Fighting Gong, Tarragon, Fezandipiti ex, Premium Power Pro, Riolu, Ultra Ball
+Zeredev played Premium Power Pro.
+Zeredev played Fighting Gong.
+- Zeredev drew Basic Fighting Energy.
+- Zeredev shuffled their deck.
+Zeredev played Ultra Ball.
+- Zeredev discarded 2 cards.
+   • Riolu, Fezandipiti ex
+- Zeredev drew Lunatone.
+- Zeredev shuffled their deck.
+Zeredev ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps's Teal Mask Ogerpon ex used Myriad Leaf Shower on Zeredev’s Hariyama for 270 damage.
+- Damage breakdown:
+   • Base damage: 30 damage
+   • 8 attached Energy: 240 damage
+   • Total damage: 270 damage
+
+Zeredev's Hariyama was Knocked Out!
+- 3 cards were discarded from Zeredev's Hariyama.
+   • Basic Fighting Energy, Basic Fighting Energy, Makuhita
+Zerefps took a Prize card.
+A card was added to Zerefps's hand.
+Opponent took all of their Prize cards. Zerefps wins.
+

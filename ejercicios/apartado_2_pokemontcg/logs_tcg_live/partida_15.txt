@@ -1,0 +1,193 @@
+Setup
+Zeredev chose tails for the opening coin flip.
+Zerefps won the coin toss.
+Zerefps decided to go second.
+Zeredev drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Basic Psychic Energy, Rare Candy, Dusknoir, Fezandipiti ex, Basic Fire Energy, Boss's Orders, Lillie's Determination
+Zerefps drew 7 cards for the opening hand.
+- 7 drawn cards.
+Zeredev played Fezandipiti ex to the Active Spot.
+Zerefps played Mega Latias ex to the Active Spot.
+
+Zeredev's Turn
+Zeredev drew Judge.
+Zeredev attached Basic Fire Energy to Fezandipiti ex in the Active Spot.
+Zeredev didn't take an action in time.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Energy Search.
+Zeredev attached Basic Psychic Energy to Fezandipiti ex in the Active Spot.
+Zeredev played Energy Search.
+- Zeredev drew Basic Fire Energy.
+- Zeredev shuffled their deck.
+Zeredev ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps attached Basic Metal Energy to Mega Latias ex in the Active Spot.
+Zerefps played Lillie's Determination.
+- Zerefps shuffled 6 cards into their deck.
+- Zerefps drew 8 cards.
+Zerefps played Latios to the Bench.
+Zerefps played Poké Pad.
+- Zerefps drew Deino.
+- Zerefps shuffled their deck.
+Zerefps played Deino to the Bench.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Jamming Tower.
+Zeredev attached Basic Fire Energy to Fezandipiti ex in the Active Spot.
+Zeredev played Jamming Tower to the Stadium spot.
+Zeredev played Judge.
+- Zeredev shuffled 4 cards into their deck.
+   • Rare Candy, Dusknoir, Boss's Orders, Lillie's Determination
+- Zerefps shuffled 6 cards into their deck.
+- Zeredev drew 4 cards.
+   • Basic Fire Energy, Poké Pad, Basic Psychic Energy, Drakloak
+- Zerefps drew 4 cards.
+Zeredev didn't take an action in time.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Lillie's Determination.
+- Zerefps shuffled 4 cards into their deck.
+- Zerefps drew 8 cards.
+Zerefps played Poké Pad.
+- Zerefps drew Steven's Beldum.
+- Zerefps shuffled their deck.
+Zerefps played Steven's Beldum to the Bench.
+Zerefps played Mew ex to the Bench.
+Zerefps played Ultra Ball.
+- Zerefps discarded 2 cards.
+   • Energy Recycler, Rare Candy
+- Zerefps drew Zweilous.
+- Zerefps shuffled their deck.
+Zerefps evolved Deino to Zweilous on the Bench.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Night Stretcher.
+Zeredev attached Basic Fire Energy to Fezandipiti ex in the Active Spot.
+Zeredev played Poké Pad.
+- Zeredev drew Dreepy.
+- Zeredev shuffled their deck.
+Zeredev played Dreepy to the Bench.
+Zeredev didn't take an action in time.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps didn't take an action in time.
+
+Zeredev's Turn
+Zeredev drew Basic Psychic Energy.
+Zeredev evolved Dreepy to Drakloak on the Bench.
+Zeredev attached Basic Psychic Energy to Drakloak on the Bench.
+Zeredev's Drakloak used Recon Directive.
+- Zeredev drew Ultra Ball.
+Zeredev played Ultra Ball.
+- Zeredev discarded 2 cards.
+   • Basic Psychic Energy, Night Stretcher
+- Zeredev drew Dragapult ex.
+- Zeredev shuffled their deck.
+Zeredev didn't take an action in time.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps evolved Zweilous to Hydreigon ex on the Bench.
+Zerefps played Fezandipiti ex to the Bench.
+Zerefps played Lillie's Determination.
+- Zerefps shuffled 2 cards into their deck.
+- Zerefps drew 8 cards.
+Zerefps evolved Steven's Beldum to Steven's Metang on the Bench.
+Zerefps attached Basic Psychic Energy to Mew ex on the Bench.
+Zerefps's Mega Latias ex used Strafe on Zeredev’s Fezandipiti ex for 40 damage.
+- Zerefps's Steven's Metang was switched with Zerefps's Mega Latias ex to become the Active Pokémon.
+Zerefps's Steven's Metang is now in the Active Spot.
+
+Zeredev's Turn
+Zeredev drew Buddy-Buddy Poffin.
+Zeredev played Buddy-Buddy Poffin.
+- Zeredev drew 2 cards and played them to the Bench.
+   • Dreepy, Dreepy
+- Zeredev shuffled their deck.
+Zeredev evolved Drakloak to Dragapult ex on the Bench.
+Zeredev's Fezandipiti ex used Cruel Arrow.
+Zerefps’s Hydreigon ex's Tera effect was used.
+- Damage to Hydreigon ex was prevented.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps played Hilda.
+- Zerefps drew 2 cards.
+   • Steven's Metagross ex, Basic Darkness Energy
+- Zerefps shuffled their deck.
+Zerefps evolved Steven's Metang to Steven's Metagross ex in the Active Spot.
+Zerefps attached Basic Darkness Energy to Mega Latias ex on the Bench.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Night Stretcher.
+Zeredev played Night Stretcher.
+- Zeredev moved Zeredev's Basic Psychic Energy to their hand.
+Zeredev attached Basic Psychic Energy to Dreepy on the Bench.
+Zeredev's Fezandipiti ex used Cruel Arrow.
+- Zerefps's Mega Latias ex took 100 damage.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps's Steven's Metagross ex used X-Boot.
+- Zerefps attached Basic Psychic Energy to Steven's Metagross ex in the Active Spot.
+- Zerefps attached Basic Metal Energy to Steven's Metagross ex in the Active Spot.
+- Zerefps shuffled their deck.
+Zerefps attached Basic Metal Energy to Steven's Metagross ex in the Active Spot.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Buddy-Buddy Poffin.
+Zeredev played Buddy-Buddy Poffin.
+- Zeredev shuffled their deck.
+Zeredev's Fezandipiti ex used Cruel Arrow on Zerefps’s Steven's Metagross ex for 100 damage.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps ended their turn.
+
+Zeredev's Turn
+Zeredev drew Dragapult ex.
+Zeredev's Fezandipiti ex used Cruel Arrow.
+- Zerefps's Fezandipiti ex took 100 damage.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps's Steven's Metagross ex used X-Boot.
+- Zerefps attached Basic Psychic Energy to Mew ex on the Bench.
+- Zerefps attached Basic Metal Energy to Steven's Metagross ex in the Active Spot.
+- Zerefps shuffled their deck.
+Zerefps retreated Steven's Metagross ex to the Bench.
+- 3 cards were discarded from Zerefps's Steven's Metagross ex.
+   • Basic Metal Energy, Basic Metal Energy, Basic Metal Energy
+Zerefps's Mew ex is now in the Active Spot.
+Zerefps's Mew ex used Strafe on Zeredev’s Fezandipiti ex for 40 damage.
+
+Zeredev's Turn
+Zeredev drew Dragapult ex.
+Zeredev's Fezandipiti ex used Cruel Arrow.
+- Zerefps's Steven's Metagross ex took 100 damage.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps attached Prism Energy to Hydreigon ex on the Bench.
+Zerefps's Mew ex used Teleportation Burst on Zeredev’s Fezandipiti ex for 30 damage.
+
+Zeredev's Turn
+Zeredev drew Rare Candy.
+Zeredev played Rare Candy.
+- Zeredev evolved Dreepy to Dragapult ex on the Bench.
+You conceded. Zerefps wins.
+

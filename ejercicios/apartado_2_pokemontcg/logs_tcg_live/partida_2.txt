@@ -1,0 +1,265 @@
+Setup
+áZeredev chose tails for the opening coin flip.
+áZeredev won the coin toss.
+áZeredev decided to go first.
+áZeredev drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Dawn, Drakloak, Switch, Drakloak, Dreepy, Dreepy, Lillie's Determination
+Dieggoo10 drew 7 cards for the opening hand.
+- 7 drawn cards.
+áZeredev played Dreepy to the Active Spot.
+áZeredev played Dreepy to the Bench.
+Dieggoo10 played Frillish to the Active Spot.
+
+áZeredev's Turn
+áZeredev drew Lillie's Determination.
+áZeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 attached Basic Psychic Energy to Frillish in the Active Spot.
+Dieggoo10 played Lillie's Determination.
+- Dieggoo10 shuffled 5 cards into their deck.
+- Dieggoo10 drew 8 cards.
+Dieggoo10 played Buddy-Buddy Poffin.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Ultra Ball.
+- Dieggoo10 discarded 2 cards.
+   • Jellicent ex, Steven's Metang
+- Dieggoo10 drew Steven's Metagross ex.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 ended their turn.
+
+ááZeredev's Turn
+áZeredev drew Judge.
+áZeredev evolved Dreepy to Drakloak on the Bench.
+áZeredev evolved Dreepy to Drakloak in the Active Spot.
+áZeredev's Drakloak used Recon Directive.
+- áZeredev drew Basic Psychic Energy.
+áZeredev attached Basic Psychic Energy to Drakloak in the Active Spot.
+áZeredev played Dawn.
+- áZeredev drew 3 cards.
+   • Duskull, Dusclops, Dragapult ex
+- áZeredev shuffled their deck.
+áZeredev played Duskull to the Bench.
+áZeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Night Stretcher.
+- Dieggoo10 moved Dieggoo10's Jellicent ex to their hand.
+Dieggoo10 evolved Frillish to Jellicent ex in the Active Spot.
+Dieggoo10 attached Basic Metal Energy to Jellicent ex in the Active Spot.
+Dieggoo10's Jellicent ex used Power Press on áZeredev’s Drakloak for 80 damage.
+
+áZeredev's Turn
+áZeredev drew Rare Candy.
+áZeredev evolved Drakloak to Dragapult ex on the Bench.
+áZeredev evolved Duskull to Dusclops on the Bench.
+áZeredev played Lillie's Determination.
+- áZeredev shuffled 4 cards into their deck.
+   • Switch, Lillie's Determination, Judge, Rare Candy
+- áZeredev drew 8 cards.
+   • Ultra Ball, Dreepy, Lillie's Determination, Dreepy, Rare Candy, Lillie's Determination, Ultra Ball, Jamming Tower
+áZeredev played Jamming Tower to the Stadium spot.
+áZeredev's Dusclops used Cursed Blast.
+- áZeredev put 5 damage counters on áZeredev's Jellicent ex.
+áZeredev's Dusclops was Knocked Out!
+Duskull was discarded from áZeredev's Dusclops.
+Dieggoo10 took a Prize card.
+A card was added to Dieggoo10's hand.
+áZeredev played Dreepy to the Bench.
+áZeredev's Drakloak used Recon Directive.
+- áZeredev drew Meowth ex.
+áZeredev played Meowth ex to the Bench.
+áZeredev's Meowth ex used Last-Ditch Catch.
+- áZeredev drew Crispin.
+- áZeredev shuffled their deck.
+áZeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 attached Basic Metal Energy to Jellicent ex in the Active Spot.
+Dieggoo10's Jellicent ex used Power Press on áZeredev’s Drakloak for 80 damage.
+áZeredev's Drakloak was Knocked Out!
+- 2 cards were discarded from áZeredev's Drakloak.
+   • Basic Psychic Energy, Dreepy
+Dieggoo10 took a Prize card.
+A card was added to Dieggoo10's hand.
+áZeredev's Dreepy is now in the Active Spot.
+
+áZeredev's Turn
+áZeredev drew Energy Search.
+áZeredev played Crispin.
+- áZeredev drew Basic Psychic Energy.
+- áZeredev attached Basic Fire Energy to Dragapult ex on the Bench.
+- áZeredev shuffled their deck.
+áZeredev attached Basic Psychic Energy to Dragapult ex on the Bench.
+áZeredev played Dreepy to the Bench.
+áZeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Boss's Orders.
+- áZeredev's Dragapult ex was switched with áZeredev's Dreepy to become the Active Pokémon.
+áZeredev's Dragapult ex is now in the Active Spot.
+Dieggoo10 attached Basic Metal Energy to Jellicent ex in the Active Spot.
+Dieggoo10's Jellicent ex used Power Press on áZeredev’s Dragapult ex for 160 damage.
+- Damage breakdown:
+   • Base damage: 80 damage
+   • Damage: 80 damage
+   • Total damage: 160 damage
+
+
+áZeredev's Turn
+áZeredev drew Dusknoir.
+áZeredev played Lillie's Determination.
+- áZeredev shuffled 6 cards into their deck.
+   • Ultra Ball, Rare Candy, Lillie's Determination, Ultra Ball, Energy Search, Dusknoir
+- áZeredev drew 8 cards.
+   • Fezandipiti ex, Lillie's Determination, Poké Pad, Jamming Tower, Poké Pad, Ultra Ball, Buddy-Buddy Poffin, Ultra Ball
+áZeredev played Fezandipiti ex to the Bench.
+áZeredev's Dragapult ex used Phantom Dive on Dieggoo10’s Jellicent ex for 200 damage.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Team Rocket's Petrel.
+- Dieggoo10 drew Unfair Stamp.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Jellicent ex used Power Press on áZeredev’s Dragapult ex for 160 damage.
+- Damage breakdown:
+   • Base damage: 80 damage
+   • Damage: 80 damage
+   • Total damage: 160 damage
+
+áZeredev's Dragapult ex was Knocked Out!
+- 4 cards were discarded from áZeredev's Dragapult ex.
+   • Basic Fire Energy, Basic Psychic Energy, Drakloak, Dreepy
+Dieggoo10 took 2 Prize cards.
+A card was added to Dieggoo10's hand.
+A card was added to Dieggoo10's hand.
+áZeredev's Dreepy is now in the Active Spot.
+
+áZeredev's Turn
+áZeredev drew Dragapult ex.
+áZeredev's Fezandipiti ex used Flip the Script.
+- áZeredev drew 3 cards.
+   • Team Rocket's Petrel, Judge, Rare Candy
+áZeredev played Judge.
+- áZeredev shuffled 10 cards into their deck.
+   • Lillie's Determination, Poké Pad, Jamming Tower, Poké Pad, Ultra Ball, Buddy-Buddy Poffin, Ultra Ball, Dragapult ex, Team Rocket's Petrel, Rare Candy
+- Dieggoo10 shuffled 8 cards into their deck.
+- áZeredev drew 4 cards.
+   • Hilda, Poké Pad, Duskull, Buddy-Buddy Poffin
+- Dieggoo10 drew 4 cards.
+áZeredev played Duskull to the Bench.
+áZeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Mega Skarmory ex to the Bench.
+Dieggoo10 played Dawn.
+- Dieggoo10 drew 3 cards.
+   • Meowth ex, Jellicent ex, Steven's Metagross ex
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Buddy-Buddy Poffin.
+- Dieggoo10 drew 2 cards and played them to the Bench.
+   • Steven's Beldum, Steven's Beldum
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Meowth ex to the Bench.
+Dieggoo10's Meowth ex used Last-Ditch Catch.
+- Dieggoo10 drew Team Rocket's Petrel.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 attached Basic Metal Energy to Jellicent ex in the Active Spot.
+Dieggoo10's Jellicent ex used Power Press on áZeredev’s Dreepy for 160 damage.
+- Damage breakdown:
+   • Base damage: 80 damage
+   • Damage: 80 damage
+   • Total damage: 160 damage
+
+áZeredev's Dreepy was Knocked Out!
+Dieggoo10 took a Prize card.
+A card was added to Dieggoo10's hand.
+áZeredev's Fezandipiti ex is now in the Active Spot.
+
+áZeredev's Turn
+áZeredev drew Night Stretcher.
+áZeredev played Hilda.
+- áZeredev drew 2 cards.
+   • Drakloak, Neo Upper Energy
+- áZeredev shuffled their deck.
+áZeredev attached Neo Upper Energy to Fezandipiti ex in the Active Spot.
+áZeredev evolved Dreepy to Drakloak on the Bench.
+áZeredev's Drakloak used Recon Directive.
+- áZeredev drew Basic Psychic Energy.
+áZeredev's Fezandipiti ex used Flip the Script.
+- áZeredev drew 3 cards.
+   • Lillie's Determination, Energy Search, Buddy-Buddy Poffin
+áZeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Rare Candy.
+- Dieggoo10 evolved Steven's Beldum to Steven's Metagross ex on the Bench.
+Dieggoo10's Steven's Metagross ex used X-Boot.
+- Dieggoo10 attached Basic Psychic Energy to Steven's Metagross ex on the Bench.
+- Dieggoo10 attached Basic Metal Energy to Steven's Metagross ex on the Bench.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Team Rocket's Petrel.
+- Dieggoo10 drew Lillie's Determination.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Genesect ex to the Bench.
+Dieggoo10's Genesect ex used Metallic Signal.
+- Dieggoo10 drew 2 cards.
+   • Steven's Metagross ex, Steven's Metagross ex
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Rare Candy.
+- Dieggoo10 evolved Steven's Beldum to Steven's Metagross ex on the Bench.
+Dieggoo10's Steven's Metagross ex used X-Boot.
+- Dieggoo10 attached Basic Psychic Energy to Jellicent ex in the Active Spot.
+- Dieggoo10 attached Basic Metal Energy to Jellicent ex in the Active Spot.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Jellicent ex used Power Press on áZeredev’s Fezandipiti ex for 160 damage.
+- Damage breakdown:
+   • Base damage: 80 damage
+   • Damage: 80 damage
+   • Total damage: 160 damage
+
+
+áZeredev's Turn
+áZeredev drew Poké Pad.
+áZeredev attached Basic Psychic Energy to Fezandipiti ex in the Active Spot.
+áZeredev retreated Fezandipiti ex to the Bench.
+- Basic Psychic Energy was discarded from áZeredev's Fezandipiti ex.
+áZeredev's Meowth ex is now in the Active Spot.
+áZeredev played Lillie's Determination.
+- áZeredev shuffled 6 cards into their deck.
+   • Poké Pad, Buddy-Buddy Poffin, Night Stretcher, Energy Search, Buddy-Buddy Poffin, Poké Pad
+- áZeredev drew 8 cards.
+   • Energy Search, Rare Candy, Ultra Ball, Rare Candy, Dusknoir, Poké Pad, Night Stretcher, Drakloak
+áZeredev's Drakloak used Recon Directive.
+- áZeredev drew Boss's Orders.
+áZeredev ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Lillie's Determination.
+- Dieggoo10 shuffled 3 cards into their deck.
+- Dieggoo10 drew 6 cards.
+Dieggoo10 played Night Stretcher.
+- Dieggoo10 moved Dieggoo10's Steven's Metang to their hand.
+Dieggoo10 played Switch.
+- Dieggoo10's Steven's Metagross ex was switched with Dieggoo10's Jellicent ex to become the Active Pokémon.
+Dieggoo10's Steven's Metagross ex is now in the Active Spot.
+Dieggoo10 played Poké Pad.
+- Dieggoo10 drew Steven's Metang.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Steven's Metagross ex used X-Boot.
+- Dieggoo10 attached Basic Psychic Energy to Steven's Metagross ex in the Active Spot.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Steven's Metagross ex used Metal Stomp on áZeredev’s Meowth ex for 200 damage.
+áZeredev's Meowth ex was Knocked Out!
+Dieggoo10 took a Prize card.
+A card was added to Dieggoo10's hand.
+Opponent took all of their Prize cards. Dieggoo10 wins.
+

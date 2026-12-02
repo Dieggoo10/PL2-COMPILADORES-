@@ -1,0 +1,285 @@
+Setup
+Dieggoo10 chose tails for the opening coin flip.
+Dieggoo10 won the coin toss.
+Dieggoo10 decided to go first.
+Dieggoo10 drew 7 cards for the opening hand.
+- 7 drawn cards.
+SergiW_ drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Ultra Ball, Forest of Vitality, Night Stretcher, Boss's Orders, Basic Grass Energy, Colress's Tenacity, Lillie's Determination
+SergiW_ took a mulligan.
+- Cards revealed from Mulligan 1
+   • Ultra Ball, Forest of Vitality, Night Stretcher, Boss's Orders, Basic Grass Energy, Colress's Tenacity, Lillie's Determination
+Dieggoo10 drew 1 more card because SergiW_ took at least 1 mulligan.
+- Dieggoo10 drew a card.
+Dieggoo10 played Mew ex to the Active Spot.
+Dieggoo10 played Steven's Beldum to the Bench.
+SergiW_ played Teal Mask Ogerpon ex to the Active Spot.
+SergiW_ played Bulbasaur to the Bench.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 attached Prism Energy to Mew ex in the Active Spot.
+Dieggoo10 played Poké Pad.
+- Dieggoo10 drew Latios.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Latios to the Bench.
+Dieggoo10 played Buddy-Buddy Poffin.
+- Dieggoo10 drew 2 cards and played them to the Bench.
+   • Steven's Beldum, Deino
+- Dieggoo10 shuffled their deck.
+Dieggoo10 retreated Mew ex to the Bench.
+Dieggoo10's Steven's Beldum is now in the Active Spot.
+Dieggoo10 ended their turn.
+
+SergiW_'s Turn
+SergiW_ drew Forest of Vitality.
+SergiW_ played Boss's Orders.
+- Dieggoo10's Steven's Beldum was switched with Dieggoo10's Steven's Beldum to become the Active Pokémon.
+Dieggoo10's Steven's Beldum is now in the Active Spot.
+SergiW_ attached Basic Grass Energy to Teal Mask Ogerpon ex in the Active Spot.
+SergiW_ played Forest of Vitality to the Stadium spot.
+SergiW_ retreated Teal Mask Ogerpon ex to the Bench.
+- Basic Grass Energy was discarded from SergiW_'s Teal Mask Ogerpon ex.
+SergiW_'s Bulbasaur is now in the Active Spot.
+SergiW_ ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 evolved Deino to Zweilous on the Bench.
+Dieggoo10 played Team Rocket's Petrel.
+- Dieggoo10 drew Hilda.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Deino to the Bench.
+Dieggoo10 ended their turn.
+
+SergiW_'s Turn
+SergiW_ drew Lillie's Determination.
+SergiW_ played Lillie's Determination.
+- SergiW_ shuffled 3 cards into their deck.
+   • Wally's Compassion, Forest of Vitality, Mega Venusaur ex
+- SergiW_ drew 8 cards.
+   • Mega Venusaur ex, Basic Grass Energy, Bayleef, Bug Catching Set, Bulbasaur, Basic Grass Energy, Poké Pad, Wally's Compassion
+SergiW_ attached Basic Grass Energy to Bulbasaur in the Active Spot.
+SergiW_ played Bulbasaur to the Bench.
+SergiW_ played Bug Catching Set.
+- SergiW_ drew 2 cards.
+   • Ivysaur, Teal Mask Ogerpon ex
+- SergiW_ shuffled their deck.
+SergiW_ played Teal Mask Ogerpon ex to the Bench.
+SergiW_'s Bulbasaur used Bind Down on Dieggoo10’s Steven's Beldum for 0 damage. Dieggoo10's Steven's Beldum took -10 less damage because of Grass Resistance.
+- Damage breakdown:
+   • Base damage: 10 damage
+   • Resistance to Grass: -10 damage
+   • Total damage: 0 damage
+
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Hilda.
+- Dieggoo10 drew 2 cards.
+   • Steven's Metang, Basic Psychic Energy
+- Dieggoo10 shuffled their deck.
+Dieggoo10 evolved Steven's Beldum to Steven's Metang in the Active Spot.
+Dieggoo10 attached Basic Metal Energy to Steven's Metang in the Active Spot.
+Dieggoo10 ended their turn.
+
+SergiW_'s Turn
+SergiW_ drew Meganium.
+SergiW_ played Poké Pad.
+- SergiW_ drew Meganium.
+- SergiW_ shuffled their deck.
+SergiW_'s Teal Mask Ogerpon ex used Teal Dance.
+- SergiW_ attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- SergiW_ drew Team Rocket's Petrel.
+SergiW_ played Team Rocket's Petrel.
+- SergiW_ drew Lillie's Determination.
+- SergiW_ shuffled their deck.
+SergiW_ evolved Bulbasaur to Ivysaur in the Active Spot.
+SergiW_ evolved Ivysaur to Mega Venusaur ex in the Active Spot.
+SergiW_'s Mega Venusaur ex used Solar Transfer.
+- SergiW_ attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+- SergiW_ attached Basic Grass Energy to Teal Mask Ogerpon ex on the Bench.
+SergiW_'s Mega Venusaur ex used Solar Transfer.
+- SergiW_ attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+- SergiW_ attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+SergiW_ ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 evolved Steven's Metang to Steven's Metagross ex in the Active Spot.
+Dieggoo10's Steven's Metagross ex used X-Boot.
+- Dieggoo10 attached Basic Psychic Energy to Mew ex on the Bench.
+- Dieggoo10 attached Basic Metal Energy to Steven's Metagross ex in the Active Spot.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 attached Basic Psychic Energy to Mew ex on the Bench.
+Dieggoo10 played Dawn.
+- Dieggoo10 drew 3 cards.
+   • Fezandipiti ex, Steven's Metang, Hydreigon ex
+- Dieggoo10 shuffled their deck.
+Dieggoo10 evolved Steven's Beldum to Steven's Metang on the Bench.
+Dieggoo10 evolved Zweilous to Hydreigon ex on the Bench.
+Dieggoo10 ended their turn.
+
+SergiW_'s Turn
+SergiW_ drew Colress's Tenacity.
+SergiW_ played Colress's Tenacity.
+- SergiW_ drew 2 cards.
+   • Grand Tree, Basic Grass Energy
+- SergiW_ shuffled their deck.
+SergiW_ attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+SergiW_ played Grand Tree to the Stadium spot.
+- SergiW_ discarded Forest of Vitality.
+SergiW_ played Grand Tree.
+- SergiW_ evolved Bulbasaur to Ivysaur on the Bench.
+- SergiW_ evolved Ivysaur to Mega Venusaur ex on the Bench.
+- SergiW_ shuffled their deck.
+SergiW_ ended their turn.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Boss's Orders.
+- SergiW_'s Teal Mask Ogerpon ex was switched with SergiW_'s Mega Venusaur ex to become the Active Pokémon.
+SergiW_'s Teal Mask Ogerpon ex is now in the Active Spot.
+Dieggoo10 played Grand Tree.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Steven's Metagross ex used X-Boot.
+- Dieggoo10 attached Basic Psychic Energy to Mew ex on the Bench.
+- Dieggoo10 attached Basic Metal Energy to Steven's Metagross ex in the Active Spot.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Steven's Metagross ex used Metal Stomp on SergiW_’s Teal Mask Ogerpon ex for 200 damage.
+
+SergiW_'s Turn
+SergiW_ drew Basic Grass Energy.
+SergiW_ didn't take an action in time.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10's Steven's Metagross ex used Metal Stomp on SergiW_’s Teal Mask Ogerpon ex for 200 damage.
+SergiW_'s Teal Mask Ogerpon ex was Knocked Out!
+Dieggoo10 took 2 Prize cards.
+A card was added to Dieggoo10's hand.
+A card was added to Dieggoo10's hand.
+SergiW_'s Mega Venusaur ex is now in the Active Spot.
+
+SergiW_'s Turn
+SergiW_ drew Ultra Ball.
+SergiW_ attached Basic Grass Energy to Mega Venusaur ex in the Active Spot.
+SergiW_'s Mega Venusaur ex used Jungle Dump on Dieggoo10’s Steven's Metagross ex for 210 damage. Dieggoo10's Steven's Metagross ex took -30 less damage because of Grass Resistance.
+- Damage breakdown:
+   • Base damage: 240 damage
+   • Resistance to Grass: -30 damage
+   • Total damage: 210 damage
+
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 evolved Steven's Metang to Steven's Metagross ex on the Bench.
+Dieggoo10's Steven's Metagross ex used X-Boot.
+- Dieggoo10 attached Basic Psychic Energy to Steven's Metagross ex on the Bench.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Grand Tree.
+- Dieggoo10 shuffled their deck.
+Dieggoo10's Steven's Metagross ex used Metal Stomp on SergiW_’s Mega Venusaur ex for 200 damage.
+
+SergiW_'s Turn
+SergiW_ drew Basic Grass Energy.
+SergiW_'s Mega Venusaur ex used Jungle Dump on Dieggoo10’s Steven's Metagross ex for 210 damage. Dieggoo10's Steven's Metagross ex took -30 less damage because of Grass Resistance.
+- Damage breakdown:
+   • Base damage: 240 damage
+   • Resistance to Grass: -30 damage
+   • Total damage: 210 damage
+
+- SergiW_'s Mega Venusaur ex healed 30 damage.
+Dieggoo10's Steven's Metagross ex was Knocked Out!
+- 5 cards were discarded from Dieggoo10's Steven's Metagross ex.
+   • Basic Metal Energy, Basic Metal Energy, Basic Metal Energy, Steven's Metang, Steven's Beldum
+SergiW_ took 2 Prize cards.
+Poké Pad was added to SergiW_'s hand.
+Basic Grass Energy was added to SergiW_'s hand.
+Dieggoo10's Steven's Metagross ex is now in the Active Spot.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10's Steven's Metagross ex used X-Boot.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Fezandipiti ex to the Bench.
+Dieggoo10's Fezandipiti ex used Flip the Script.
+- Dieggoo10 drew 3 cards.
+Dieggoo10 played Dawn.
+- Dieggoo10 drew 2 cards.
+   • Mega Latias ex, Hydreigon ex
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Ultra Ball.
+- Dieggoo10 discarded 2 cards.
+   • Meowth ex, Buddy-Buddy Poffin
+- Dieggoo10 drew Steven's Beldum.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Grand Tree.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Ultra Ball.
+- Dieggoo10 discarded 2 cards.
+   • Lillie's Determination, Lillie's Determination
+- Dieggoo10 drew Genesect ex.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 ended their turn.
+
+SergiW_'s Turn
+SergiW_ drew Judge.
+SergiW_'s Mega Venusaur ex used Jungle Dump on Dieggoo10’s Steven's Metagross ex for 210 damage. Dieggoo10's Steven's Metagross ex took -30 less damage because of Grass Resistance.
+- Damage breakdown:
+   • Base damage: 240 damage
+   • Resistance to Grass: -30 damage
+   • Total damage: 210 damage
+
+- SergiW_'s Mega Venusaur ex healed 30 damage.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 attached Basic Darkness Energy to Hydreigon ex on the Bench.
+Dieggoo10's Steven's Metagross ex used X-Boot.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Grand Tree.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 ended their turn.
+
+SergiW_'s Turn
+SergiW_ drew Bug Catching Set.
+SergiW_'s Mega Venusaur ex used Jungle Dump on Dieggoo10’s Steven's Metagross ex for 210 damage. Dieggoo10's Steven's Metagross ex took -30 less damage because of Grass Resistance.
+- Damage breakdown:
+   • Base damage: 240 damage
+   • Resistance to Grass: -30 damage
+   • Total damage: 210 damage
+
+- SergiW_'s Mega Venusaur ex healed 30 damage.
+Dieggoo10's Steven's Metagross ex was Knocked Out!
+- 3 cards were discarded from Dieggoo10's Steven's Metagross ex.
+   • Basic Psychic Energy, Steven's Metang, Steven's Beldum
+SergiW_ took 2 Prize cards.
+Meowth ex was added to SergiW_'s hand.
+Ivysaur was added to SergiW_'s hand.
+Dieggoo10's Mew ex is now in the Active Spot.
+
+Dieggoo10's Turn
+Dieggoo10 drew a card.
+Dieggoo10 played Genesect ex to the Bench.
+Dieggoo10's Genesect ex used Metallic Signal.
+- Dieggoo10 shuffled their deck.
+Dieggoo10 played Night Stretcher.
+- Dieggoo10 moved Dieggoo10's Basic Metal Energy to their hand.
+Dieggoo10's Mew ex used Crashing Headbutt on SergiW_’s Mega Venusaur ex for 200 damage.
+- SergiW_ discarded 3 cards.
+   • Chikorita, Ultra Ball, Bug Catching Set
+
+SergiW_'s Turn
+SergiW_ drew Forest of Vitality.
+SergiW_'s Mega Venusaur ex used Jungle Dump on Dieggoo10’s Mew ex for 240 damage.
+- SergiW_'s Mega Venusaur ex healed 30 damage.
+Dieggoo10's Mew ex was Knocked Out!
+- 4 cards were discarded from Dieggoo10's Mew ex.
+   • Prism Energy, Basic Psychic Energy, Basic Psychic Energy, Basic Psychic Energy
+SergiW_ took 2 Prize cards.
+Fezandipiti ex was added to SergiW_'s hand.
+Lana's Aid was added to SergiW_'s hand.
+All Prize cards taken. SergiW_ wins.
+

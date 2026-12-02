@@ -1,0 +1,38 @@
+Setup
+Zerefps chose heads for the opening coin flip.
+Zerefps won the coin toss.
+Zerefps decided to go second.
+Zerefps drew 7 cards for the opening hand.
+- 7 drawn cards.
+Zeredev drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Fighting Gong, Fighting Gong, Basic Fighting Energy, Basic Fighting Energy, Mega Lucario ex, Basic Fighting Energy, Basic Fighting Energy
+Zerefps took a mulligan.
+- Cards revealed from Mulligan 1
+   • Drakloak, Judge, Ultra Ball, Night Stretcher, Judge, Jamming Tower, Dragapult ex
+Zeredev took a mulligan.
+- Cards revealed from Mulligan 1
+   • Fighting Gong, Fighting Gong, Basic Fighting Energy, Basic Fighting Energy, Mega Lucario ex, Basic Fighting Energy, Basic Fighting Energy
+Zerefps played Dreepy to the Active Spot.
+Zerefps played Meowth ex to the Bench.
+Zeredev played Meowth ex to the Active Spot.
+Zeredev played Lunatone to the Bench.
+
+Zeredev's Turn
+Zeredev drew Switch.
+Zeredev attached Basic Fighting Energy to Meowth ex in the Active Spot.
+Zeredev played Fighting Gong.
+- Zeredev drew Riolu.
+- Zeredev shuffled their deck.
+Zeredev played Riolu to the Bench.
+Zeredev ended their turn.
+
+Zerefps's Turn
+Zerefps drew a card.
+Zerefps attached Basic Psychic Energy to Dreepy in the Active Spot.
+Zerefps's Dreepy used Petty Grudge on Zeredev’s Meowth ex for 10 damage.
+
+Zeredev's Turn
+Zeredev drew Boss's Orders.
+Opponent conceded. Zeredev wins.
+

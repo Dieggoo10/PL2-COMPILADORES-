@@ -1,0 +1,111 @@
+Setup
+SergiW_ chose tails for the opening coin flip.
+SergiW_ won the coin toss.
+SergiW_ decided to go first.
+SergiW_ drew 7 cards for the opening hand.
+- 7 drawn cards.
+Zeredev drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Ultra Ball, N's Zoroark ex, Lillie's Determination, Basic Darkness Energy, Poké Pad, Judge, Judge
+Zeredev took a mulligan.
+- Cards revealed from Mulligan 1
+   • Ultra Ball, N's Zoroark ex, Lillie's Determination, Basic Darkness Energy, Poké Pad, Judge, Judge
+SergiW_ drew 1 more card because Zeredev took at least 1 mulligan.
+- SergiW_ drew a card.
+SergiW_ played Mew ex to the Active Spot.
+Zeredev played N's Zorua to the Active Spot.
+Zeredev played N's Darumaka to the Bench.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ played Steven's Beldum to the Bench.
+SergiW_ attached Prism Energy to Mew ex in the Active Spot.
+SergiW_ played Ultra Ball.
+- SergiW_ discarded 2 cards.
+   • Boss's Orders, Rare Candy
+- SergiW_ drew Steven's Metagross ex.
+- SergiW_ shuffled their deck.
+SergiW_ ended their turn.
+
+Zeredev's Turn
+Zeredev drew N's Zoroark ex.
+Zeredev attached Basic Darkness Energy to N's Zorua in the Active Spot.
+Zeredev played Ultra Ball.
+- Zeredev discarded 2 cards.
+   • Judge, Buddy-Buddy Poffin
+- Zeredev drew N's Reshiram.
+- Zeredev shuffled their deck.
+Zeredev played N's Reshiram to the Bench.
+Zeredev's N's Zorua used Scratch on SergiW_’s Mew ex for 40 damage. SergiW_'s Mew ex took 20 more damage because of Darkness Weakness.
+- Damage breakdown:
+   • Base damage: 20 damage
+   • Weakness to Darkness: 20 damage
+   • Total damage: 40 damage
+
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_'s Mew ex used Teleportation Burst on Zeredev’s N's Zorua for 30 damage.
+- SergiW_'s Steven's Beldum was switched with SergiW_'s Mew ex to become the Active Pokémon.
+SergiW_'s Steven's Beldum is now in the Active Spot.
+
+Zeredev's Turn
+Zeredev drew Binding Mochi.
+Zeredev attached Binding Mochi to N's Zorua in the Active Spot.
+Zeredev evolved N's Darumaka to N's Darmanitan on the Bench.
+Zeredev's N's Zorua used Scratch on SergiW_’s Steven's Beldum for 20 damage.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_ played Ultra Ball.
+- SergiW_ discarded 2 cards.
+   • Lillie's Determination, Boss's Orders
+- SergiW_ drew Hydreigon ex.
+- SergiW_ shuffled their deck.
+SergiW_ ended their turn.
+
+Zeredev's Turn
+Zeredev drew Basic Darkness Energy.
+Zeredev evolved N's Zorua to N's Zoroark ex in the Active Spot.
+Zeredev attached Basic Darkness Energy to N's Zoroark ex in the Active Spot.
+Zeredev's N's Zoroark ex used Night Joker on SergiW_’s Steven's Beldum for 60 damage.
+- Damage breakdown:
+   • 3 damage counters: 60 damage
+
+- Zeredev chose Powerful Rage
+SergiW_'s Steven's Beldum was Knocked Out!
+Zeredev took a Prize card.
+Basic Darkness Energy was added to Zeredev's hand.
+SergiW_'s Mew ex is now in the Active Spot.
+
+SergiW_'s Turn
+SergiW_ drew a card.
+SergiW_'s Mew ex used Teleportation Burst on Zeredev’s N's Zoroark ex for 30 damage.
+
+Zeredev's Turn
+Zeredev drew Cyrano.
+Zeredev played Cyrano.
+- Zeredev drew 3 cards.
+   • Pecharunt ex, Meowth ex, Fezandipiti ex
+- Zeredev shuffled their deck.
+Zeredev played Fezandipiti ex to the Bench.
+Zeredev played Meowth ex to the Bench.
+Zeredev's Meowth ex used Last-Ditch Catch.
+- Zeredev drew Team Rocket's Petrel.
+- Zeredev shuffled their deck.
+Zeredev played Pecharunt ex to the Bench.
+Zeredev attached Basic Darkness Energy to N's Darmanitan on the Bench.
+Zeredev's N's Zoroark ex used Night Joker on SergiW_’s Mew ex for 340 damage. SergiW_'s Mew ex took 170 more damage because of Darkness Weakness.
+- Damage breakdown:
+   • Base damage: 170 damage
+   • Weakness to Darkness: 170 damage
+   • Total damage: 340 damage
+
+- Zeredev chose Virtuous Flame
+SergiW_'s Mew ex was Knocked Out!
+Prism Energy was discarded from SergiW_'s Mew ex.
+Zeredev took 2 Prize cards.
+Ultra Ball was added to Zeredev's hand.
+Cyrano was added to Zeredev's hand.
+No Benched Pokémon for backup. Zeredev wins.
+
