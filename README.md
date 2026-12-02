@@ -1,44 +1,56 @@
 # Compilador de C− a RISC-V (PL2, Apartado 1, segunda parte)
 
-Compilador en Java con ANTLR 4.13.2. Recibe un `.c` en C− y, si no hay errores, genera un `.s` para Ripes (RV32IM). Si hay errores los muestra todos con su línea y no genera código.
+Compilador en Java con ANTLR 4.13.2 (carpeta `ejercicios/apartado_1_cminus/compilador/`). Recibe un `.c` en C− y, si no hay errores, genera un `.s` para Ripes (RV32IM). Si hay errores los muestra todos con su línea y no genera código.
 
-Cubre los niveles **básico**, **medio** y **avanzado**: `for`, `%`, menos unario, `char`, `bool`, y `&&`, `||` y `!` en cortocircuito, con reglas de mezcla de tipos, y tres optimizaciones del Tema 10 que se activan con opciones.
+Cubre los niveles **básico**, **medio** y **avanzado**: `for`, `%`, menos unario, `char`, `bool`, `&&`, `||` y `!` en cortocircuito con reglas de mezcla de tipos, expresiones sin límite de temporales, `input()` y dos optimizaciones (plegado de constantes y mirilla), activas por defecto y desactivables con `-O0`.
 
-## Compilar y ejecutar en Windows
+## Compilar y ejecutar
 
-Hace falta un JDK (`java` y `javac` en el PATH). Desde esta carpeta:
+Hace falta un JDK (`java` y `javac` en el PATH).
+
+**Windows**, desde la carpeta `compilador\`:
 
 ```bat
-compilar.bat                          :: genera el parser con ANTLR (carpeta generado\) y compila (carpeta clases\)
-cminus.bat ..\pruebas_cminus\prueba02.c          :: deja prueba02.s al lado del .c
-cminus.bat ..\pruebas_cminus\prueba02.c salida.s :: o con el nombre que se quiera
-cminus.bat -tabla ..\pruebas_cminus\semantica01.c  :: además muestra la tabla de símbolos
-cminus.bat -O ..\pruebas_cminus\prueba02.c       :: con todas las optimizaciones
-probar.bat                            :: compila todas las baterías: salida\ sin optimizar, salida_O\ optimizado
+compilar.bat                                       :: genera el parser con ANTLR (generado\) y compila (clases\)
+cminus.bat ..\pruebas_cminus\prueba02.c            :: deja prueba02.s al lado del .c
+cminus.bat ..\pruebas_cminus\prueba02.c salida.s   :: o con el nombre que se quiera
+cminus.bat -tabla ..\pruebas_semanticas\semantica01.c  :: además muestra la tabla de símbolos
+cminus.bat -O0 ..\pruebas_cminus\prueba02.c        :: sin optimizaciones
+probar.bat                                         :: compila pruebas_cminus y pruebas_propias en salida\
 ```
 
-`cminus.bat carpeta [carpeta_salida]` compila todos los `.c` de una carpeta. El `.s` se abre en Ripes tal cual (Editor → Open, o pegar el texto), con un procesador que tenga la extensión **M**. En Linux/macOS: `sh compilar.sh` y `sh cminus.sh ...`.
+**macOS / Linux**, desde la carpeta `compilador/` (no hay scripts `.sh`, son los mismos comandos que hacen los `.bat`):
+
+```sh
+ANTLR=../../../bin/antlr-4.13.2-complete.jar
+java -jar $ANTLR -visitor -no-listener -o generado CMinus.g4
+mkdir -p clases && javac -encoding UTF-8 -cp $ANTLR -d clases generado/*.java *.java
+java -cp "clases:$ANTLR" Compilador [-tabla] [-O0] ../pruebas_cminus/prueba02.c [salida.s]
+```
+
+Si en lugar de un fichero se pasa una carpeta (`cminus.bat carpeta [carpeta_salida]`), se compilan todos sus `.c`. El `.s` se abre en Ripes tal cual (Editor → Open, o pegar el texto), con un procesador que tenga la extensión **M**.
 
 ## Ficheros
 
 | Fichero | Qué hace |
 |---|---|
-| `CMinus.g4` | La gramática de la PL1, sin cambios. |
-| `Compilador.java` | `main`: análisis léxico y sintáctico, semántico y generación; recoge y muestra los errores. |
+| `CMinus.g4` | La gramática de la PL1 (la misma que `gramaticas/CMinus.g4`, sin algunos comentarios). |
+| `Compilador.java` | `main`: análisis léxico y sintáctico, semántico, generación y mirilla; recoge y muestra los errores; opciones `-tabla` y `-O0`. |
 | `Tipo.java`, `Simbolo.java`, `TablaSimbolos.java` | Tabla de símbolos con ámbitos. |
 | `AnalizadorSemantico.java` | Visitor que construye la tabla, hace las comprobaciones y calcula el registro de activación. |
-| `GeneradorRiscV.java` | Visitor que genera el ensamblador directamente desde el árbol (con el plegado de constantes y la reducción de fuerza). |
+| `GeneradorRiscV.java` | Visitor que genera el ensamblador directamente desde el árbol, con el plegado de constantes, el paso de temporales a la pila y la rutina de `input()`. |
 | `Mirilla.java` | Optimización de mirilla sobre el ensamblador generado. |
 | `Errores.java` | Lista de errores con el formato `Error semántico (línea N): ...`. |
+| `compilar.bat`, `cminus.bat`, `probar.bat` | Scripts para Windows. |
 | `pruebas_propias/` | Programas propios (válidos y erróneos). |
 
 ## Diseño (resumen para la memoria)
 
-**Traducción directa desde el árbol con visitors**, sin código intermedio: C− es pequeño, cada construcción tiene un patrón fijo (los de `riscv/PATRONES.md`, iguales a los ejemplos hechos a mano) y así el código generado se parece al escrito a mano. El precio es que las optimizaciones (nivel avanzado) se harán sobre el árbol (plegado de constantes) o como mirilla sobre las instrucciones generadas, no sobre cuádruplas.
+**Traducción directa desde el árbol con visitors**, sin código intermedio: C− es pequeño, cada construcción tiene un patrón fijo (los mismos que los ejemplos hechos a mano de `riscv/`) y así el código generado se parece al escrito a mano. El precio es que las optimizaciones se hacen sobre el árbol (plegado de constantes) o como mirilla sobre las instrucciones generadas, no sobre cuádruplas.
 
 **Tabla de símbolos.** Pila de ámbitos; cada ámbito es una tabla hash `nombre → Simbolo`. Se abre el ámbito global (con `input` y `output` predefinidas), uno por función (parámetros y variables del principio del cuerpo juntos) y uno por cada bloque `{ }` anidado. La búsqueda va del ámbito interno al global (ocultación). Cada entrada guarda: nombre, categoría (variable, parámetro, función), tipo, si es array y su tamaño, línea de declaración, si es global o su desplazamiento respecto a `s0`, y en las funciones la lista de parámetros, las locales y el tamaño del marco. `-tabla` imprime cada ámbito al cerrarse.
 
-**Comprobaciones semánticas** (todas las del enunciado): declarar antes de usar (por eso `semantica09` se rechaza: C− no tiene prototipos), sin repetir nombre en el mismo ámbito, `input`/`output` no redeclarables, nada de variables ni parámetros `void`, la última declaración es `void main(void)`, número de argumentos, parámetro array solo recibe un array, solo se llama a funciones y una función no se usa como variable, `void` no devuelve valor ni se usa como valor, `int` siempre devuelve valor, array solo indexado (salvo como argumento array) y variable simple no indexada. Si hay errores léxicos o sintácticos no se hace el análisis semántico (el árbol estaría incompleto). Las mezclas de tipos están en la sección siguiente.
+**Comprobaciones semánticas** (todas las del enunciado): declarar antes de usar (por eso `semantica09` se rechaza: C− no tiene prototipos), sin repetir nombre en el mismo ámbito, `input`/`output` no redeclarables, nada de variables ni parámetros `void`, la última declaración es `void main(void)`, número de argumentos, parámetro array solo recibe un array, solo se llama a funciones y una función no se usa como variable, `void` no devuelve valor ni se usa como valor, `int` siempre devuelve valor, array solo indexado (salvo como argumento array) y variable simple no indexada. Si hay errores léxicos o sintácticos no se hace el análisis semántico (el árbol estaría incompleto). Las mezclas de tipos están en la sección del nivel avanzado.
 
 **Registro de activación** (igual para todas las funciones; `s0` es el puntero de marco):
 
@@ -53,13 +65,15 @@ direcciones altas
         | arrays locales         |   al final, para que los escalares queden cerca de s0
         | relleno hasta 16       |
         +------------------------+  <- sp tras el prólogo
-        | temporales guardados   |   solo durante una llamada
+        | temporales guardados   |   durante una llamada o al quedarse sin temporales
 direcciones bajas
 ```
 
 Tamaño = `8 + 4·(parámetros + escalares) + 4·(elementos de arrays locales)`, redondeado a 16. Cada función generada lleva en un comentario su marco y dónde está cada variable.
 
-**Expresiones y llamadas.** Cada subexpresión deja su valor en el siguiente temporal libre (`t0`…`t6`). En una llamada: argumentos de izquierda a derecha en temporales, copia a `a0`–`a7`, se guardan en la pila los temporales vivos, `call`, `mv tK, a0`, y se recuperan. Si los argumentos no caben en los temporales libres, se apilan según se calculan y se cargan en `a0`–`a7` desde la pila. Los índices negativos saltan a `error_indice` (llamada 93, código 1).
+**Expresiones y llamadas.** Cada subexpresión deja su valor en el siguiente temporal libre de `t0`…`t5`; `t6` se reserva como registro auxiliar (dirección de globales y de elementos de array, y operando recuperado de la pila). En una llamada: argumentos de izquierda a derecha en temporales, copia a `a0`–`a7`, se guardan en la pila los temporales vivos, `call`, `mv tK, a0`, y se recuperan. Si los argumentos no caben en los temporales libres, se apilan según se calculan y se cargan en `a0`–`a7` desde la pila. Los índices negativos saltan a `error_indice` (llamada 93, código 1).
+
+**Sin límite de temporales.** Antes de calcular el operando derecho de una operación binaria (o el valor de una asignación a un elemento de array), si ya no queda ningún temporal libre, el operando izquierdo se guarda en la pila (`addi sp, sp, -4 ; sw tK, 0(sp)`) y su temporal queda libre. Justo antes de operar se recupera en `t6` (`lw t6, 0(sp) ; addi sp, sp, 4`). Así cualquier expresión, por muy anidada que esté, se puede compilar con seis temporales.
 
 ## Nivel avanzado: `char`, `bool` y mezclas de tipos
 
@@ -80,84 +94,85 @@ Tamaño = `8 + 4·(parámetros + escalares) + 4·(elementos de arrays locales)`,
 | índice de un array | sí | error |
 | argumento de un parámetro array | el tipo de los elementos tiene que coincidir (`char[]` no vale para `int[]`) | ídem |
 
-En resumen, `int` y `char` forman un único grupo de tipos numéricos, como en C, y `bool` es un tipo aparte con el que no se puede hacer aritmética. La única concesión es que cualquier valor sirve como condición. `pruebas_propias/propia05_tipos.c` tiene las mezclas que se aceptan y `error03_tipos.c` las que se rechazan (10 errores).
+En resumen, `int` y `char` forman un único grupo de tipos numéricos, como en C, y `bool` es un tipo aparte con el que no se puede hacer aritmética. La única concesión es que cualquier valor sirve como condición.
+
+## Nivel avanzado: `input()`
+
+`int input(void)` lee un entero de la consola de Ripes. Es una llamada normal a una rutina `input` que solo se añade al final del `.s` si el programa usa `input()`:
+
+1. Lee una línea con la llamada 63 (`read`: `a0 = 0` entrada estándar, `a1` = buffer `_buffer_input`, `a2 = 16` bytes como máximo) y marca el final con un 0.
+2. Salta los espacios del principio y admite un `-`.
+3. Acumula dígitos (`valor = valor·10 + dígito`) hasta el primer carácter que no sea un dígito, y devuelve el valor en `a0`.
+
+Si la línea no empieza por un número, devuelve 0. Es una función hoja que solo usa `a0`–`a2`, `a7` y `t0`–`t3`, y los temporales vivos ya los guarda el llamador como en cualquier llamada. Sus etiquetas internas y el buffer empiezan por `_`, que no puede aparecer en un identificador de C−, así que no chocan con las del programa.
 
 ## Nivel avanzado: optimizaciones
 
-Se activan por separado para poder medir cada una: `-Oplegado`, `-Ofuerza`, `-Omirilla`, o todas a la vez con `-O`. Sin opciones el código sigue exactamente los patrones de `riscv/PATRONES.md`.
+Las dos están **activas por defecto**; `-O0` las desactiva para comparar.
 
-**1. Plegado de constantes y eliminación de ramas muertas** (`-Oplegado`, en el árbol). Si una subexpresión no tiene variables ni llamadas, se calcula al compilar y se genera un solo `li`. La aritmética de `int` en Java da la vuelta igual que la de RV32. Hay dos casos que no se pliegan o se pliegan con cuidado:
-- una división o un resto entre 0 no se pliegan, para que el programa se comporte igual que sin optimizar;
-- `&&` y `||` se pliegan respetando el cortocircuito: `0 && f()` vale 0 sin llamar a `f`.
-
-Si la condición de un `if` o de un bucle es constante, solo se genera la rama que se ejecuta. Un `while (0)` no genera nada y un `while (1)` no evalúa la condición.
+**1. Plegado de constantes** (en el árbol, `GeneradorRiscV.java`). Si una expresión no tiene variables ni llamadas, se calcula al compilar y se genera un solo `li`, con un comentario que indica la expresión original. Se aplica a todos los niveles de expresión (`||`, `&&`, comparaciones, `+ -`, `* / %`, unarios). La aritmética de `int` en Java da la vuelta igual que la de RV32. Una división o un resto entre 0 **no** se pliega, para que el programa se comporte igual que sin optimizar. Si el índice de un array es constante, no se genera la comprobación de índice negativo (y si es negativo, se salta directamente a `error_indice`).
 
 ```asm
-# prueba02:  a = 2 + 3 * 4;                    # prueba03:  if (0 == 1) output(9);
-# antes                 # después             # antes                    # después
-li   t0, 2              li  t0, 14            li   t0, 0                 # (nada)
-li   t1, 3              sw  t0, -12(s0)       li   t1, 1
-li   t2, 4                                    sub  t0, t0, t1
-mul  t1, t1, t2                               seqz t0, t0
-add  t0, t0, t1                               beqz t0, si_fin3
-sw   t0, -12(s0)                              li   t0, 9 ... (output)
-                                              si_fin3:
+# prueba02: a = 2 + 3 * 4;
+# -O0                    # optimizado
+li   t0, 2               li  t0, 14     # plegado: 2 + 3 * 4
+li   t1, 3
+li   t2, 4
+mul  t1, t1, t2
+add  t0, t0, t1
 ```
 
-**2. Reducción de fuerza e instrucciones con inmediato** (`-Ofuerza`, en el árbol). Cuando el operando derecho es una constante, se evita cargarla en un registro:
+**2. Mirilla** (`Mirilla.java`, sobre el ensamblador generado). Mira cada instrucción junto con la siguiente (sin etiquetas en medio, porque a una etiqueta se puede llegar desde otro sitio) y aplica estas reglas hasta que ninguna cambia nada:
 
-| Antes | Después |
-|---|---|
-| `x * 2^k`: `li t1, 8 ; mul t0, t0, t1` | `slli t0, t0, 3` |
-| `x + c` / `x - c`: `li t1, 1 ; add t0, t0, t1` | `addi t0, t0, 1` / `addi t0, t0, -1` |
-| `x < c`: `li t1, c ; slt t0, t0, t1` | `slti t0, t0, c` |
-| `x <= c`: `li t1, c ; slt t0, t1, t0 ; xori t0, t0, 1` | `slti t0, t0, c+1` |
-| `x == 0`: `li t1, 0 ; sub t0, t0, t1 ; seqz t0, t0` | `seqz t0, t0` |
-| `x / 1`, `x * 1`, `x + 0` | nada |
-
-Solo se usa el inmediato si cabe en 12 bits. Sin `-Oplegado` solo cuentan los literales escritos tal cual; con él, cualquier subexpresión constante.
-
-**3. Mirilla** (`-Omirilla`, en `Mirilla.java`, sobre el ensamblador generado). Mira instrucciones consecutivas sin etiquetas en medio y aplica estas reglas hasta que ninguna cambia nada:
-- **Cargas redundantes:** `sw tA, M ; lw tB, M` pasa a ser `sw tA, M ; mv tB, tA`, o desaparece la carga si A = B. Es muy frecuente: `x = ...;` seguido de una sentencia que lee `x`, o un parámetro que se guarda en el prólogo (`sw a0, -12(s0)`) y se lee justo después. Lo mismo con las globales (`la`/`sw` seguido de `la`/`lw` de la misma variable).
-- **Código inalcanzable:** se quita lo que hay detrás de un `j` o un `ret` hasta la siguiente etiqueta (por ejemplo, el `j si_finK` que queda tras un `return`).
-- **Saltos a la instrucción siguiente:** se quita `j L` cuando lo siguiente es `L:`.
-- **Movimientos inútiles:** se quita `mv tX, tX`.
+| Regla | Antes | Después |
+|---|---|---|
+| 1. Carga de lo que se acaba de guardar | `sw rA, X ; lw rB, X` | `sw rA, X ; mv rB, rA` (o nada si A = B) |
+| 2. Dos cargas seguidas de lo mismo | `lw rA, X ; lw rB, X` | `lw rA, X ; mv rB, rA` (si `rA` no es la base de `X`) |
+| 3. Guardar lo que se acaba de cargar | `lw rA, X ; sw rA, X` | `lw rA, X` |
+| 4. Movimiento inútil | `mv rA, rA` | (nada) |
+| 5. Salto a la instrucción siguiente | `j L` justo antes de `L:` | (nada) |
 
 ```asm
-# prueba06, factorial: prólogo y return        # antes                  # después
-sw   a0, -12(s0)                               lw  t0, -12(s0)          mv  t0, a0
-...                                            ...
-mv   a0, t0                                    j   factorial_fin        j   factorial_fin
-                                               j   si_fin1              # (quitado)
+# prueba06, factorial
+# -O0                                  # optimizado
+sw   a0, -12(s0)                       sw  a0, -12(s0)
+lw   t0, -12(s0)                       mv  t0, a0      # mirilla: el valor ya está en a0
+...
+j    factorial_fin                     # (quitado: factorial_fin: va justo después)
+factorial_fin:                         factorial_fin:
 ```
 
-**Efecto medido** (instrucciones ejecutadas). Las he contado con un simulador RV32IM que ensambla igual que Ripes, sin relajar `call` ni `la`. En la columna "estáticas" van las instrucciones del `.s`, sin optimizar → con `-O`. Todas las configuraciones dan exactamente la misma salida y el mismo código de salida en todos los programas.
+**Efecto medido.** Instrucciones ejecutadas, contadas con un simulador RV32IM propio que imita las llamadas al sistema de Ripes; "estáticas" son las instrucciones del `.s`. En todos los programas la salida y el código de salida son exactamente los mismos con y sin `-O0`.
 
-| Programa | sin opt. | plegado | fuerza | mirilla | todas (-O) | ahorro | estáticas |
-|---|---:|---:|---:|---:|---:|---:|---|
-| prueba01 (con `a = 0`) | 262 | 262 | 241 | 262 | 241 | 8 % | 41 → 39 |
-| prueba02 | 85 | 69 | 79 | 82 | 65 | 24 % | 84 → 64 |
-| prueba03 | 107 | 102 | 101 | 107 | 97 | 9 % | 79 → 65 |
-| prueba04 | 134 | 134 | 132 | 132 | 130 | 3 % | 97 → 94 |
-| prueba05 | 465 | 465 | 439 | 463 | 437 | 6 % | 126 → 121 |
-| prueba06 | 506 | 506 | 465 | 493 | 452 | 11 % | 112 → 104 |
-| prueba07 | 2083 | 2083 | 1943 | 2083 | 1943 | 7 % | 208 → 200 |
-| ampliacion01 | 320 | 318 | 260 | 320 | 258 | 19 % | 83 → 74 |
-| ampliacion02 | 91 | 87 | 88 | 90 | 83 | 9 % | 74 → 66 |
-| ampliacion03 | 173 | 173 | 163 | 167 | 157 | 9 % | 138 → 127 |
-| ampliacion04 | 286 | 286 | 260 | 284 | 258 | 10 % | 157 → 148 |
-| ampliacion05 | 92 | 92 | 86 | 90 | 84 | 9 % | 105 → 95 |
-| propia06_constantes | 3441 | 3413 | 2632 | 3040 | 2205 | 36 % | 181 → 120 |
+| Programa | ejecutadas `-O0` | ejecutadas optimizado | ahorro | estáticas |
+|---|---:|---:|---:|---|
+| prueba01 (con `a = 0`) | 261 | 261 | 0 % | 41 → 41 |
+| prueba02 | 84 | 65 | 23 % | 84 → 65 |
+| prueba03 | 103 | 100 | 3 % | 79 → 76 |
+| prueba04 | 122 | 120 | 2 % | 97 → 95 |
+| prueba05 | 450 | 447 | 1 % | 126 → 124 |
+| prueba06 | 488 | 475 | 3 % | 112 → 110 |
+| prueba07 | 2047 | 2039 | 0,4 % | 208 → 200 |
+| semantica01 | 61 | 59 | 3 % | 61 → 59 |
+| ampliacion01 | 319 | 317 | 1 % | 83 → 81 |
+| ampliacion02 | 88 | 83 | 6 % | 74 → 68 |
+| ampliacion03 | 164 | 161 | 2 % | 138 → 135 |
+| ampliacion04 | 281 | 279 | 1 % | 157 → 156 |
+| ampliacion05 | 86 | 84 | 2 % | 105 → 103 |
+| propia01_indice_negativo | 34 | 29 | 15 % | 53 → 48 |
+| propia02_llamadas_anidadas | 336 | 328 | 2 % | 228 → 226 |
+| propia03_arrays | 19248 | 19240 | 0,04 % | 173 → 165 |
+| propia04_bloques | 228 | 213 | 7 % | 133 → 115 |
 
-**Para la memoria hay que repetir alguna medida en Ripes.** Carga los dos `.s` (de `salida\` y de `salida_O\`), ejecuta y copia "Instructions retired" o "Cycles" del panel de estadísticas. Los ciclos dependen del procesador elegido (con el de un ciclo coinciden con las instrucciones). Es posible que los números de Ripes difieran en una o dos instrucciones de los míos si Ripes cuenta el `ecall` final de otra manera.
+**Para la memoria hay que repetir alguna medida en Ripes.** Compila el mismo programa con y sin `-O0`, carga los dos `.s`, ejecuta y copia "Instructions retired" o "Cycles" del panel de estadísticas. Los ciclos dependen del procesador elegido (con el de un ciclo coinciden con las instrucciones). Es posible que Ripes difiera en una o dos instrucciones si cuenta el `ecall` final de otra manera.
 
 ## Pruebas
 
-Verificado ensamblando con `llvm-mc` (RV32IM) y ejecutando en un simulador RV32IM con las llamadas al sistema de Ripes y la misma `sp` inicial. Todos terminan con código 0 y la `sp` como al principio, salvo `propia01`, que debe terminar con código 1. **Falta probarlos en Ripes y sacar las capturas.**
+Verificado ejecutando el código generado en un simulador RV32IM con las llamadas al sistema de Ripes. Todos terminan con código 0, salvo `propia01`, que debe terminar con código 1. Las salidas son las mismas con y sin `-O0`. **Falta probarlos en Ripes y sacar las capturas.**
 
 | Programa | Resultado | Salida |
 |---|---|---|
-| prueba01 | **Rechazado** (léxico, línea 5: `'\q'` no es un carácter válido) | con `a = 0;` da `0 1 1 2 3 5 8 13 21 34` |
+| prueba01 | **Rechazado** (léxico, línea 5: `'\q'` no es un carácter válido) | con `a = 0;` (versión del material) da `0 1 1 2 3 5 8 13 21 34` |
 | prueba02 | Aceptado | `14 20 12 2 41 14` |
 | prueba03 | Aceptado | `1 2 3 4` |
 | prueba04 | Aceptado | `49 9 2` |
@@ -186,17 +201,16 @@ Verificado ensamblando con `llvm-mc` (RV32IM) y ejecutando en un simulador RV32I
 | propia02_llamadas_anidadas | Aceptado (nombres `ra`/`sp`/`add`, 8 parámetros, llamadas en argumentos) | `7 19 36 95` |
 | propia03_arrays | Aceptado (array local de 1000, arrays como parámetro, `a = g[1] = b = 6`) | `1004 14 18 203` |
 | propia04_bloques | Aceptado (bloques anidados, división negativa) | `3 2 1 8 10 -1 -1` |
-| propia05_tipos | Aceptado (mezclas int/char, bool en condiciones, `while (1)` con `return`) | `67 68 1 0 1 0 7` |
-| propia06_constantes | Aceptado (expresiones constantes, ramas muertas, `* 8`, `/ 1`, `% 1`, `-2147483647 - 1`) | `6 222 1 39600 39501 1 0 0 -2147483648 7` |
 | error01_varios | Rechazado con 15 errores semánticos distintos | |
 | error02_main | Rechazado: `main` con parámetros | |
-| error03_tipos | Rechazado con 10 errores de mezcla de tipos | |
 
-Las salidas son las mismas sin optimizar y con `-O`.
+Además se ha probado (sin dejarlo en `pruebas_propias/`):
+- expresiones muy anidadas con arrays y llamadas, que obligan a pasar temporales a la pila;
+- `input()` con entradas `3`, `  -4` y `10`;
+- casos límite del plegado (división entre 0, índice constante negativo).
 
 ## Limitaciones conocidas
 
-- Una expresión que necesite más de 7 temporales a la vez (anidamiento muy profundo por la derecha) se rechaza con un mensaje. No pasa en ninguna prueba.
-- Como mucho 8 parámetros por función (los que caben en `a0`–`a7`).
-- `input()` pasa el análisis semántico pero no se genera código (opcional del nivel avanzado).
+- Como mucho 8 parámetros por función (los que caben en `a0`–`a7`); con más se da un error semántico.
+- `input()` lee como mucho 16 caracteres por línea y no avisa si lo escrito no es un número (devuelve lo que haya podido leer, o 0).
 - Nombres de variables o funciones que coinciden con un registro o una instrucción (`ra`, `sp`, `add`...) se emiten con `_` al final para no confundir al ensamblador.
