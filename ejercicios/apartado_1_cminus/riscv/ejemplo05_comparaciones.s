@@ -38,8 +38,8 @@
 #        X || Y :  X -> t0 ; snez t0, t0 ; bnez t0, Lfin ; Y -> t0 ;
 #                  snez t0, t0 ; Lfin:
 #     (snez normaliza cualquier valor distinto de 0 a 1).
-#   - Las etiquetas llevan un número para que sean únicas (y_fin1,
-#     o_fin2...). Como en C- los identificadores solo tienen letras, una
+#   - Las etiquetas llevan un número para que sean únicas
+#     (y_fin1, o_fin2...). Como en C- los identificadores solo tienen letras, una
 #     etiqueta con '_' nunca choca con el nombre de una variable o función.
 
         .data

@@ -21,8 +21,8 @@
 #     en .data y se les da valor con asignaciones dentro de main.
 #   - Una global se lee con  la tX, nombre  +  lw tY, 0(tX)
 #     y se escribe con       la tX, nombre  +  sw tY, 0(tX).
-#   - Las expresiones se evalúan en los temporales t0, t1, t2... (el
-#     resultado de cada subexpresión va al siguiente temporal libre).
+#   - Las expresiones se evalúan en los temporales t0, t1, t2...
+#     (el resultado de cada subexpresión va al siguiente temporal libre).
 #   - main lleva el mismo prólogo/epílogo que cualquier otra función
 #     (marco de 16 bytes: ra y s0), aunque aquí no haga falta.
 

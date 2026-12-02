@@ -29,8 +29,8 @@
 #     (call guarda en ra la dirección de vuelta). Si hubiera temporales
 #     con valores vivos, se guardarían antes en la pila (ver ejemplo 12).
 #   - Todas las funciones tienen el mismo prólogo y epílogo: guardan ra
-#     (porque pueden llamar a otras y call lo sobreescribe) y s0 (el
-#     llamado debe conservarlo). Por eso main sigue volviendo bien al
+#     (porque pueden llamar a otras y call lo sobreescribe) y s0
+#     (el llamado debe conservarlo). Por eso main sigue volviendo bien al
 #     arranque aunque haya llamado a incrementa.
 #   - Una función void termina en su etiqueta  <nombre>_fin : un
 #     "return;" se traduciría como  j <nombre>_fin .
