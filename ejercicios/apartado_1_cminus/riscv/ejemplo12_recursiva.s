@@ -30,11 +30,13 @@
 #     valor de n ya está en t0 cuando se llama a factorial, y la llamada
 #     puede pisar t0 (lo conserva el llamador). Por eso, antes del call se
 #     guardan en la pila los temporales en uso y se recuperan después:
-#          addi sp, sp, -4 ; sw t0, 0(sp)     # guardar t0
+#          addi sp, sp, -16 ; sw t0, 0(sp)    # guardar t0
 #          call factorial
 #          mv   t1, a0                        # resultado
-#          lw   t0, 0(sp) ; addi sp, sp, 4    # recuperar t0
+#          lw   t0, 0(sp) ; addi sp, sp, 16   # recuperar t0
 #     Lo mismo pasa en main con  factorial(3) + factorial(4) .
+#   - Se reservan 16 bytes aunque t0 solo ocupe 4: el convenio de llamada
+#     de RISC-V exige que sp sea múltiplo de 16 en cada call.
 #   - n <= 1 se calcula como  no (1 < n):  slt + xori.
 #   - El "j si_fin1" tras el primer return no se ejecuta nunca, pero
 #     es lo que genera el esquema del if/else; se deja para que el código
@@ -45,7 +47,8 @@
 #      s0 -  8 : s0 del llamador
 #      s0 - 12 : n   (parámetro, de a0)
 #      s0 - 16 : (relleno)                <- sp
-#      (debajo, temporales guardados durante las llamadas)
+#      (debajo, bloques de 16 bytes con los temporales guardados
+#       durante las llamadas)
 
         .text
         call main               # arranque: llamar a main...
@@ -81,12 +84,12 @@ si_else1:
         li      t2, 1
         sub     t1, t1, t2      # t1 = n - 1 (argumento)
         mv      a0, t1
-        addi    sp, sp, -4      # guardar el temporal vivo t0 (= n)
-        sw      t0, 0(sp)
+        addi    sp, sp, -16     # guardar el temporal vivo t0 (= n);
+        sw      t0, 0(sp)       #   16 bytes para que sp siga alineado
         call    factorial
         mv      t1, a0          # t1 = factorial(n - 1)
         lw      t0, 0(sp)       # recuperar t0
-        addi    sp, sp, 4
+        addi    sp, sp, 16
         mul     t0, t0, t1      # t0 = n * factorial(n - 1)
         mv      a0, t0
         j       factorial_fin
@@ -140,12 +143,12 @@ main:
         mv      t0, a0          # t0 = factorial(3)
         li      t1, 4
         mv      a0, t1
-        addi    sp, sp, -4      # guardar el temporal vivo t0
-        sw      t0, 0(sp)
+        addi    sp, sp, -16     # guardar el temporal vivo t0
+        sw      t0, 0(sp)       #   (16 bytes: sp alineado)
         call    factorial
         mv      t1, a0          # t1 = factorial(4)
         lw      t0, 0(sp)       # recuperar t0
-        addi    sp, sp, 4
+        addi    sp, sp, 16
         add     t0, t0, t1
         mv      a0, t0
         li      a7, 1
