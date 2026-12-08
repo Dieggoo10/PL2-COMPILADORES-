@@ -14,12 +14,12 @@ import org.antlr.v4.runtime.tree.ParseTree;
 
 public class PracticaCompiladores{
     public static void main(String[] args) {
-        // Sin argumentos analiza pruebas; con uno, un archivo o carpeta.
+        // Sin argumentos analiza ../pruebas_cminus; con uno, un archivo o carpeta.
         if (args.length > 1) {
             System.out.println("Uso: PracticaCompiladores [archivo.c | carpeta]");
             return;
         }
-        Path entrada = Path.of(args.length == 0 ? "pruebas/pruebas" : args[0]);
+        Path entrada = Path.of(args.length == 0 ? "../pruebas_cminus" : args[0]);
         if (Files.isRegularFile(entrada)) {
             analizarArchivo(entrada);
             return;

@@ -71,15 +71,22 @@ public class Compilador {
         System.exit(compilar(entrada, salida, tabla) ? 0 : 1);
     }
 
+    /** prog.c -> prog.s; si no acaba en .c se añade .s (nunca coincide con la entrada). */
     private static Path salidaPorDefecto(Path c) {
         String n = c.getFileName().toString();
-        return c.resolveSibling(n.substring(0, n.length() - 2) + ".s");
+        String base = n.endsWith(".c") ? n.substring(0, n.length() - 2) : n;
+        return c.resolveSibling(base + ".s");
     }
 
     /** Compila un fichero. Devuelve true si no hay errores y se ha generado el .s. */
     public static boolean compilar(Path fuente, Path salida, boolean volcarTabla) throws IOException {
         System.out.println();
         System.out.println("=== " + fuente.getFileName());
+        // Nunca se escribe ni se borra el propio fichero de entrada.
+        if (Files.exists(salida) && Files.isSameFile(fuente, salida)) {
+            System.out.println("El fichero de salida no puede ser el mismo que el de entrada: " + salida);
+            return false;
+        }
         Errores errores = new Errores();
 
         // 1. Análisis léxico y sintáctico
@@ -123,6 +130,7 @@ public class Compilador {
             }
         }
 
+        for (String m : errores.avisos()) System.out.println(m);
         if (errores.hay()) {
             for (String m : errores.lista()) System.out.println(m);
             System.out.println("Programa RECHAZADO: " + errores.cantidad()

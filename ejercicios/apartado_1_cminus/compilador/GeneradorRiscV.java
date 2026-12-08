@@ -7,8 +7,8 @@ import org.antlr.v4.runtime.tree.ParseTreeProperty;
 
 /**
  * Generación de código RISC-V (RV32IM, para Ripes) directamente desde el
- * árbol sintáctico, con un visitor. Sigue los patrones de riscv/PATRONES.md
- * (los mismos que los ejemplos 1 a 12 hechos a mano).
+ * árbol sintáctico, con un visitor. Sigue los mismos patrones que los
+ * ejemplos 1 a 12 hechos a mano de la carpeta riscv/.
  *
  * Expresiones: cada visita deja el valor en el siguiente temporal libre
  * (t0, t1, ... t5) y devuelve su número. En un operador binario el
@@ -580,7 +580,9 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
         if (ctx.call() != null) return visit(ctx.call());
         int r = nuevo(ctx);
         if (ctx.NUM() != null) {
-            ins("li", t(r) + ", " + ctx.NUM().getText());
+            // Se escribe el valor en decimal, no el texto: "010" es 10 en C- pero
+            // un ensamblador podría leerlo en octal. El semántico ya comprobó que cabe.
+            ins("li", t(r) + ", " + Integer.parseInt(ctx.NUM().getText()));
         } else if (ctx.CHAR_LITERAL() != null) {
             String lit = ctx.CHAR_LITERAL().getText();
             out.append(String.format("        %-7s %-15s# %s%n", "li", t(r) + ", " + codigoCaracter(lit), lit));
@@ -680,8 +682,10 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
      * La aritmética de int en Java es la misma que la de RV32IM (32 bits en
      * complemento a 2, división truncada hacia cero), así que el resultado
      * coincide con el que daría el programa.
+     * También la usa el análisis semántico (¿una función termina siempre con
+     * return?), así que no supone que las constantes caben en 32 bits.
      */
-    private static Integer constante(ParserRuleContext ctx) {
+    static Integer constante(ParserRuleContext ctx) {
         if (ctx instanceof CMinusParser.ExpressionContext e) {
             return e.var() != null ? null : constante(e.logicalOrExpression());
         }
@@ -747,7 +751,13 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
         }
         if (ctx instanceof CMinusParser.FactorContext f) {
             if (f.expression() != null) return constante(f.expression());
-            if (f.NUM() != null) return (int) Long.parseLong(f.NUM().getText());
+            if (f.NUM() != null) {
+                try {
+                    return Integer.parseInt(f.NUM().getText());
+                } catch (NumberFormatException e) {
+                    return null;                             // no cabe: ya es un error semántico
+                }
+            }
             if (f.CHAR_LITERAL() != null) return codigoCaracter(f.CHAR_LITERAL().getText());
             if (f.TRUE() != null) return 1;
             if (f.FALSE() != null) return 0;
@@ -780,7 +790,7 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
         int vivos = ocupados;       // temporales que hay que conservar durante la llamada
         int n = args.size();
         // 1. Argumentos de izquierda a derecha, en temporales. Si no caben
-        //    todos en t0..t6 junto a los vivos, cada argumento se apila en
+        //    todos en t0..t5 junto a los vivos, cada argumento se apila en
         //    cuanto se calcula y luego se cargan en a0..a7 desde la pila.
         boolean enPila = vivos + n > NUM_TEMPORALES;
         if (enPila) comentario("argumentos de " + f.nombre + " en la pila (no caben en temporales)");

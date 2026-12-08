@@ -1,3 +1,121 @@
+# Cómo ejecutar cada parte (Windows y macOS)
+
+**Requisitos:** un JDK instalado (`java -version` y `javac -version` tienen que funcionar en la terminal) y un navegador para Ripes. ANTLR no hay que instalarlo: está en `bin/antlr-4.13.2-complete.jar` y lo usan los scripts.
+
+**Terminal:** en VS Code, *Terminal → New Terminal*. En Windows suele abrirse PowerShell: los scripts se llaman con `.\` delante (`.\cminus.bat`), lo que también funciona en `cmd`. En macOS se llaman con `sh` delante (`sh cminus.sh`). Todos los comandos de esta guía se escriben desde la carpeta indicada; las rutas son relativas a ella.
+
+Cada carpeta tiene los mismos scripts en las dos versiones:
+
+| Carpeta | Windows | macOS / Linux | Para qué |
+|---|---|---|---|
+| `ejercicios/apartado_1_cminus/compilador/` | `compilar.bat` | `compilar.sh` | Compilar el compilador (una vez, y cada vez que cambie su código) |
+| | `cminus.bat` | `cminus.sh` | Compilar un programa C− a `.s` |
+| | `probar.bat` | `probar.sh` | Compilar todas las baterías en `salida/` |
+| `ejercicios/apartado_2_pokemontcg/traductor/` | `compilar.bat` | `compilar.sh` | Compilar el traductor (una vez, y cada vez que cambie su código) |
+| | `traducir.bat` | `traducir.sh` | Traducir un log a retransmisión |
+
+## Cómo ejecutar un `.s` en Ripes
+
+La salida de los programas RISC-V (apartado 1) **no sale en la terminal de VS Code**, sino en la consola de Ripes:
+
+1. Abrir https://ripes.dk.
+2. Pulsar el icono del procesador (chip, arriba a la izquierda) y elegir uno de 32 bits **con la extensión M** (RV32IM), por ejemplo *Single-cycle processor*. Sin la M, `mul`, `div` y `rem` dan error.
+3. Pestaña **Editor**, *Input type: Assembly*. Pegar el contenido del `.s` en el panel izquierdo (en VS Code: abrir el `.s`, `Ctrl+A` / `Cmd+A` y copiar), o abrirlo con *File → Load Program*. Si no sale nada en rojo, se ha ensamblado bien.
+4. Pulsar **Run** (⏩). La salida aparece en la **consola** de abajo. `Program exited with code: 0` lo escribe Ripes y no forma parte de la salida.
+5. Para medir: pestaña **Processor**, cuadro de estadísticas, **Instructions retired** (o *Cycles*).
+
+## Apartado 1, primera parte: ejemplos RISC-V a mano
+
+Carpeta `ejercicios/apartado_1_cminus/riscv/`. Son ensamblador escrito a mano: **no se compilan ni se ejecutan desde VS Code**, se cargan directamente en Ripes como se explica arriba. Cada fichero lleva en sus comentarios el programa C− que traduce y su salida esperada:
+
+| Fichero | Salida en la consola de Ripes |
+|---|---|
+| `ejemplo01_vacio.s` | nada (solo termina con código 0) |
+| `ejemplo02_entero.s` | `42` |
+| `ejemplo03_multiplicacion.s` | `42` |
+| `ejemplo04_expresion.s` | `90`, `-3` |
+| `ejemplo05_comparaciones.s` | `1`, `0`, `0`, `0`, `1` |
+| `ejemplo06_cadena.s` | `Practica de compiladores, curso 2026`, `Siguiente: 2027` |
+| `ejemplo07_if_anidado.s` | `1`, `2`, `3`, `4` |
+| `ejemplo08_while.s` | `5`, `4`, `3`, `2`, `1`, `0` |
+| `ejemplo09_array_global.s` | `61` |
+| `ejemplo10_funcion_void.s` | `1`, `2`, `3` |
+| `ejemplo11_funcion_parametros.s` | `123`, `12344` |
+| `ejemplo12_recursiva.s` | `120`, `3628800`, `30` |
+
+(cada valor en una línea)
+
+## Apartado 1, segunda parte: compilador de C−
+
+Se trabaja en dos pasos: en la terminal el compilador convierte un `.c` en un `.s` (o muestra los errores), y después ese `.s` se ejecuta en Ripes.
+
+**1. Compilar el compilador** (la primera vez, y después de cada `git pull` que lo cambie), desde `ejercicios/apartado_1_cminus/compilador/`:
+
+| Windows | macOS |
+|---|---|
+| `.\compilar.bat` | `sh compilar.sh` |
+
+Debe terminar con `Compilador listo.` Crea las carpetas `generado/` y `clases/` (no se suben al repositorio).
+
+**2. Compilar un programa C−**, desde la misma carpeta:
+
+| Qué | Windows | macOS |
+|---|---|---|
+| Un programa (deja `prueba02.s` al lado del `.c`) | `.\cminus.bat ..\pruebas_cminus\prueba02.c` | `sh cminus.sh ../pruebas_cminus/prueba02.c` |
+| Con otro nombre de salida | `.\cminus.bat ..\pruebas_cminus\prueba02.c salida.s` | `sh cminus.sh ../pruebas_cminus/prueba02.c salida.s` |
+| Sin optimizaciones | `.\cminus.bat -O0 ..\pruebas_cminus\prueba02.c sinopt.s` | `sh cminus.sh -O0 ../pruebas_cminus/prueba02.c sinopt.s` |
+| Mostrando la tabla de símbolos | `.\cminus.bat -tabla ..\pruebas_semanticas\semantica01.c` | `sh cminus.sh -tabla ../pruebas_semanticas/semantica01.c` |
+| Todos los `.c` de una carpeta | `.\cminus.bat ..\pruebas_cminus salida` | `sh cminus.sh ../pruebas_cminus salida` |
+| Todas las baterías en `salida/` | `.\probar.bat` | `sh probar.sh` |
+
+En la terminal sale `Programa ACEPTADO. Código generado en …` o, si hay errores, cada uno con su línea (`Error semántico (línea 6): la variable b no está declarada`) y `Programa RECHAZADO`, sin generar `.s`.
+
+**3. Ejecutar el `.s` en Ripes** y comparar con la salida esperada (las de `prueba01`–`07` están en la tabla de [Pruebas](#pruebas); las de las ampliaciones, en `pruebas_ampliaciones/salidas/`).
+
+Comprobaciones recomendadas:
+
+| Programa | Qué debe pasar |
+|---|---|
+| `../pruebas_cminus/prueba01.c` a `prueba07.c` | Aceptados; en Ripes dan la salida esperada |
+| `../pruebas_cminus/prueba08.c` a `prueba10.c` | Rechazados (errores sintácticos) |
+| `../pruebas_semanticas/semantica01.c` | Aceptado; en Ripes da `12`, `3`, `4` |
+| `../pruebas_semanticas/semantica02.c` a `semantica10.c` | Rechazados (ver la tabla de [Pruebas](#pruebas)) |
+| `../pruebas_ampliaciones/ampliacion01.c` a `05.c` | Aceptados; en Ripes dan lo que pone en `salidas/` |
+| `pruebas_propias/propia01_indice_negativo.c` | En Ripes muestra `5` y termina con `Program exited with code: 1` |
+| `pruebas_propias/error03_tipos.c` | Rechazado con 13 errores de tipos |
+| `pruebas_propias/aviso01_sin_return.c` | Aceptado con 4 avisos (`Aviso (línea N): …`); en Ripes da `27` |
+
+**Medir las optimizaciones:** compilar el mismo programa con y sin `-O0` (por ejemplo `prueba02.c` → `opt.s` y `sinopt.s`), ejecutar los dos en Ripes y comparar *Instructions retired*.
+
+**Probar `input()`:** crear un `.c` con `a = input(); b = input(); output(a + b);`, compilarlo y ejecutarlo en Ripes. La consola de Ripes espera a que se escriba un número y se pulse Enter.
+
+## Apartado 2: traductor de logs a retransmisión
+
+Aquí todo se ejecuta en la terminal: la retransmisión sale por pantalla.
+
+**1. Compilar el traductor** (la primera vez, y después de cada `git pull` que lo cambie), desde `ejercicios/apartado_2_pokemontcg/traductor/`:
+
+| Windows | macOS |
+|---|---|
+| `.\compilar.bat` | `sh compilar.sh` |
+
+Debe terminar con `Traductor listo.`
+
+**2. Traducir un log**, desde la misma carpeta:
+
+| Qué | Windows | macOS |
+|---|---|---|
+| Retransmisión por pantalla (semilla 1) | `.\traducir.bat ..\logs_tcg_live\prueba_profe_1.txt` | `sh traducir.sh ../logs_tcg_live/prueba_profe_1.txt` |
+| Con otra semilla (otras frases, mismos hechos) | `.\traducir.bat ..\logs_tcg_live\prueba_profe_1.txt -semilla 2` | `sh traducir.sh ../logs_tcg_live/prueba_profe_1.txt -semilla 2` |
+| Guardarla en un fichero | `.\traducir.bat ..\logs_tcg_live\prueba_profe_1.txt -semilla 2 -o retransmision.txt` | `sh traducir.sh ../logs_tcg_live/prueba_profe_1.txt -semilla 2 -o retransmision.txt` |
+| Un log con errores (no se traduce) | `.\traducir.bat ..\logs_de_error\log_e_6_ee.txt` | `sh traducir.sh ../logs_de_error/log_e_6_ee.txt` |
+
+Los logs están en `../logs_tcg_live/` (`prueba_profe_1.txt`, `prueba_profe_2.txt`, `partida_1.txt` … `partida_16.txt`) y en `../logs_de_error/`. La misma semilla da siempre el mismo texto. Con un log erróneo se muestran los errores con su línea y `LOG RECHAZADO: no se traduce.`
+
+Para ver los distintos finales: `partida_14` (rendición), `partida_16` (mazo agotado), `partida_8` y `partida_9` (sin Pokémon en la banca), `partida_5` (todos los Pokémon del rival K.O.), `partida_6` (premios).
+
+---
+
 # Compilador de C− a RISC-V (PL2, Apartado 1, segunda parte)
 
 Compilador en Java con ANTLR 4.13.2 (carpeta `ejercicios/apartado_1_cminus/compilador/`). Recibe un `.c` en C− y, si no hay errores, genera un `.s` para Ripes (RV32IM). Si hay errores los muestra todos con su línea y no genera código.
@@ -6,29 +124,7 @@ Cubre los niveles **básico**, **medio** y **avanzado**: `for`, `%`, menos unari
 
 ## Compilar y ejecutar
 
-Hace falta un JDK (`java` y `javac` en el PATH).
-
-**Windows**, desde la carpeta `compilador\`:
-
-```bat
-compilar.bat                                       :: genera el parser con ANTLR (generado\) y compila (clases\)
-cminus.bat ..\pruebas_cminus\prueba02.c            :: deja prueba02.s al lado del .c
-cminus.bat ..\pruebas_cminus\prueba02.c salida.s   :: o con el nombre que se quiera
-cminus.bat -tabla ..\pruebas_semanticas\semantica01.c  :: además muestra la tabla de símbolos
-cminus.bat -O0 ..\pruebas_cminus\prueba02.c        :: sin optimizaciones
-probar.bat                                         :: compila pruebas_cminus y pruebas_propias en salida\
-```
-
-**macOS / Linux**, desde la carpeta `compilador/` (no hay scripts `.sh`, son los mismos comandos que hacen los `.bat`):
-
-```sh
-ANTLR=../../../bin/antlr-4.13.2-complete.jar
-java -jar $ANTLR -visitor -no-listener -o generado CMinus.g4
-mkdir -p clases && javac -encoding UTF-8 -cp $ANTLR -d clases generado/*.java *.java
-java -cp "clases:$ANTLR" Compilador [-tabla] [-O0] ../pruebas_cminus/prueba02.c [salida.s]
-```
-
-Si en lugar de un fichero se pasa una carpeta (`cminus.bat carpeta [carpeta_salida]`), se compilan todos sus `.c`. El `.s` se abre en Ripes tal cual (Editor → Open, o pegar el texto), con un procesador que tenga la extensión **M**.
+Ver [Cómo ejecutar cada parte](#cómo-ejecutar-cada-parte-windows-y-macos) al principio de este README. Resumen: `compilar.bat` / `sh compilar.sh` una vez, y después `cminus.bat [-tabla] [-O0] fichero.c [salida.s]` / `sh cminus.sh …`. Si en lugar de un fichero se pasa una carpeta, se compilan todos sus `.c`. Si la entrada no acaba en `.c`, la salida por defecto es el mismo nombre con `.s` añadido, y nunca se escribe ni se borra el propio fichero de entrada.
 
 ## Ficheros
 
@@ -40,8 +136,9 @@ Si en lugar de un fichero se pasa una carpeta (`cminus.bat carpeta [carpeta_sali
 | `AnalizadorSemantico.java` | Visitor que construye la tabla, hace las comprobaciones y calcula el registro de activación. |
 | `GeneradorRiscV.java` | Visitor que genera el ensamblador directamente desde el árbol, con el plegado de constantes, el paso de temporales a la pila y la rutina de `input()`. |
 | `Mirilla.java` | Optimización de mirilla sobre el ensamblador generado. |
-| `Errores.java` | Lista de errores con el formato `Error semántico (línea N): ...`. |
+| `Errores.java` | Lista de errores con el formato `Error semántico (línea N): ...` y de avisos (`Aviso (línea N): ...`), que no impiden generar código. |
 | `compilar.bat`, `cminus.bat`, `probar.bat` | Scripts para Windows. |
+| `compilar.sh`, `cminus.sh`, `probar.sh` | Los mismos scripts para macOS / Linux. |
 | `pruebas_propias/` | Programas propios (válidos y erróneos). |
 
 ## Diseño (resumen para la memoria)
@@ -50,7 +147,9 @@ Si en lugar de un fichero se pasa una carpeta (`cminus.bat carpeta [carpeta_sali
 
 **Tabla de símbolos.** Pila de ámbitos; cada ámbito es una tabla hash `nombre → Simbolo`. Se abre el ámbito global (con `input` y `output` predefinidas), uno por función (parámetros y variables del principio del cuerpo juntos) y uno por cada bloque `{ }` anidado. La búsqueda va del ámbito interno al global (ocultación). Cada entrada guarda: nombre, categoría (variable, parámetro, función), tipo, si es array y su tamaño, línea de declaración, si es global o su desplazamiento respecto a `s0`, y en las funciones la lista de parámetros, las locales y el tamaño del marco. `-tabla` imprime cada ámbito al cerrarse.
 
-**Comprobaciones semánticas** (todas las del enunciado): declarar antes de usar (por eso `semantica09` se rechaza: C− no tiene prototipos), sin repetir nombre en el mismo ámbito, `input`/`output` no redeclarables, nada de variables ni parámetros `void`, la última declaración es `void main(void)`, número de argumentos, parámetro array solo recibe un array, solo se llama a funciones y una función no se usa como variable, `void` no devuelve valor ni se usa como valor, `int` siempre devuelve valor, array solo indexado (salvo como argumento array) y variable simple no indexada. Si hay errores léxicos o sintácticos no se hace el análisis semántico (el árbol estaría incompleto). Las mezclas de tipos están en la sección del nivel avanzado.
+**Comprobaciones semánticas** (todas las del enunciado): declarar antes de usar (por eso `semantica09` se rechaza: C− no tiene prototipos), sin repetir nombre en el mismo ámbito, `input`/`output` no redeclarables, nada de variables ni parámetros `void`, la última declaración es `void main(void)`, número de argumentos, parámetro array solo recibe un array, solo se llama a funciones y una función no se usa como variable, `void` no devuelve valor ni se usa como valor, en una función `int` cada `return` lleva valor, array solo indexado (salvo como argumento array) y variable simple no indexada. Si hay errores léxicos o sintácticos no se hace el análisis semántico (el árbol estaría incompleto). Las mezclas de tipos están en la sección del nivel avanzado.
+
+**Aviso (comprobación extra): función no `void` que puede terminar sin `return`.** El enunciado no pide comprobar que todos los caminos acaben en un `return`, así que no es un error: se muestra `Aviso (línea N): ...` y el programa se compila igual, como un *warning* de GCC. Se considera que una sentencia no deja seguir al final de la función si es un `return`, un bloque que contiene uno, un `if`/`else` con `return` en las dos ramas, o un bucle con condición constante cierta o un `for` sin condición (C− no tiene `break`, así que de ellos solo se sale con `return`). Es un análisis conservador: en `if (x < 0) return -1; if (x == 0) return 0; if (x > 0) return 1;` avisa aunque siempre se devuelve algo, y por eso no puede ser un error.
 
 **Registro de activación** (igual para todas las funciones; `s0` es el puntero de marco):
 
@@ -204,6 +303,7 @@ Verificado ejecutando el código generado en un simulador RV32IM con las llamada
 | error01_varios | Rechazado con 15 errores semánticos distintos | |
 | error02_main | Rechazado: `main` con parámetros | |
 | error03_tipos | Rechazado con 13 errores: mezclas de tipos con `bool` y array demasiado grande | |
+| aviso01_sin_return | Aceptado con 4 avisos: funciones no `void` que pueden terminar sin `return` (las otras 4 del fichero, que devuelven por todos los caminos, no dan aviso) | `27` |
 
 Además se ha probado (sin dejarlo en `pruebas_propias/`):
 - expresiones muy anidadas con arrays y llamadas, que obligan a pasar temporales a la pila;
@@ -227,14 +327,7 @@ Carpeta `ejercicios/apartado_2_pokemontcg/traductor/`. Recibe un log de partida,
 
 ## Compilar y ejecutar
 
-```bat
-compilar.bat                                      :: Windows: genera el parser (generado\) y compila (clases\)
-traducir.bat ..\logs_tcg_live\partida_6.txt       :: retransmisión por pantalla (semilla 1)
-traducir.bat ..\logs_tcg_live\partida_6.txt -semilla 7
-traducir.bat ..\logs_tcg_live\partida_6.txt -semilla 7 -o retransmision.txt
-```
-
-En macOS / Linux: `sh compilar.sh` y `sh traducir.sh log.txt [-semilla N] [-o salida.txt]`. La misma semilla da siempre el mismo texto; semillas distintas dan textos distintos (en las partidas de prueba, entre la semilla 1 y la 2 coinciden alrededor del 6–11 % de las frases).
+Ver [Cómo ejecutar cada parte](#cómo-ejecutar-cada-parte-windows-y-macos) al principio de este README. Resumen: `compilar.bat` / `sh compilar.sh` una vez, y después `traducir.bat log.txt [-semilla N] [-o salida.txt]` / `sh traducir.sh …`. La misma semilla da siempre el mismo texto; semillas distintas dan textos distintos (en las partidas de prueba, entre la semilla 1 y la 2 coinciden alrededor del 6–11 % de las frases).
 
 ## Ficheros
 

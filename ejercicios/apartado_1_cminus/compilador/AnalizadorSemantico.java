@@ -196,7 +196,7 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
             }
         }
         if (f.parametros.size() > 8) {
-            errores.limite(id.getLine(), "la función " + f.nombre
+            error(id.getLine(), "la función " + f.nombre
                 + " tiene más de 8 parámetros; el compilador solo pasa argumentos en a0-a7");
         }
 
@@ -204,6 +204,16 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
         CMinusParser.CompoundStmtContext cuerpo = ctx.compoundStmt();
         for (CMinusParser.LocalDeclarationsContext d : cuerpo.localDeclarations()) visit(d);
         for (CMinusParser.StatementContext s : cuerpo.statement()) visit(s);
+
+        // El enunciado solo pide que cada return de una función no void lleve
+        // valor (visitReturnStmt), no que todos los caminos acaben en return.
+        // Por eso esto es un aviso, como el warning de GCC: el análisis no
+        // sabe, p. ej., que tras if (x < 0) ... if (x == 0) ... if (x > 0)
+        // no queda ningún caso, y no debe rechazar programas válidos.
+        if (tipo != Tipo.VOID && !siempreDevuelve(cuerpo.statement())) {
+            errores.aviso(cuerpo.getStop().getLine(), "la función " + f.nombre + " es de tipo " + tipo
+                + " y puede terminar sin devolver un valor (falta un return)");
+        }
 
         // Los arrays locales van al final del marco, debajo de los escalares,
         // para que los escalares queden siempre cerca de s0.
@@ -216,6 +226,48 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
         tabla.cerrar();
         funcionActual = null;
         return null;
+    }
+
+    // ------------------------------------------------------------------
+    // ¿Termina siempre con return?
+    // ------------------------------------------------------------------
+
+    /** Una secuencia de sentencias no llega a su final si alguna de ellas no lo hace. */
+    private static boolean siempreDevuelve(List<CMinusParser.StatementContext> sentencias) {
+        for (CMinusParser.StatementContext s : sentencias) {
+            if (siempreDevuelve(s)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * true si la ejecución de la sentencia nunca sigue con la siguiente:
+     * acaba en un return por todos los caminos o es un bucle que no termina
+     * (C- no tiene break, así que de un bucle con condición siempre cierta
+     * solo se sale con return).
+     */
+    private static boolean siempreDevuelve(CMinusParser.StatementContext s) {
+        if (s.returnStmt() != null) return true;
+        if (s.compoundStmt() != null) return siempreDevuelve(s.compoundStmt().statement());
+        if (s.selectionStmt() != null) {
+            var si = s.selectionStmt();
+            Integer c = GeneradorRiscV.constante(si.expression());
+            boolean entonces = siempreDevuelve(si.statement(0));
+            boolean sino = si.ELSE() != null && siempreDevuelve(si.statement(1));
+            if (c == null) return entonces && sino;
+            return c != 0 ? entonces : sino;       // condición constante: solo cuenta una rama
+        }
+        if (s.iterationStmt() != null) {
+            Integer c = GeneradorRiscV.constante(s.iterationStmt().expression());
+            return c != null && c != 0;
+        }
+        if (s.forStmt() != null) {
+            var cond = s.forStmt().condicion;
+            if (cond == null) return true;          // for (...; ; ...) no termina
+            Integer c = GeneradorRiscV.constante(cond);
+            return c != null && c != 0;
+        }
+        return false;
     }
 
     // ------------------------------------------------------------------
