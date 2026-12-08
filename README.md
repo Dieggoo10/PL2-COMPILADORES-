@@ -28,7 +28,7 @@ mkdir -p clases && javac -encoding UTF-8 -cp $ANTLR -d clases generado/*.java *.
 java -cp "clases:$ANTLR" Compilador [-tabla] [-O0] ../pruebas_cminus/prueba02.c [salida.s]
 ```
 
-Si en lugar de un fichero se pasa una carpeta (`cminus.bat carpeta [carpeta_salida]`), se compilan todos sus `.c`. El `.s` se abre en Ripes tal cual (Editor → Open, o pegar el texto), con un procesador que tenga la extensión **M**.
+Si en lugar de un fichero se pasa una carpeta (`cminus.bat carpeta [carpeta_salida]`), se compilan todos sus `.c`. Si la entrada no acaba en `.c`, la salida por defecto es el mismo nombre con `.s` añadido, y nunca se escribe ni se borra el propio fichero de entrada. El `.s` se abre en Ripes tal cual (Editor → Open, o pegar el texto), con un procesador que tenga la extensión **M**.
 
 ## Ficheros
 
@@ -50,7 +50,7 @@ Si en lugar de un fichero se pasa una carpeta (`cminus.bat carpeta [carpeta_sali
 
 **Tabla de símbolos.** Pila de ámbitos; cada ámbito es una tabla hash `nombre → Simbolo`. Se abre el ámbito global (con `input` y `output` predefinidas), uno por función (parámetros y variables del principio del cuerpo juntos) y uno por cada bloque `{ }` anidado. La búsqueda va del ámbito interno al global (ocultación). Cada entrada guarda: nombre, categoría (variable, parámetro, función), tipo, si es array y su tamaño, línea de declaración, si es global o su desplazamiento respecto a `s0`, y en las funciones la lista de parámetros, las locales y el tamaño del marco. `-tabla` imprime cada ámbito al cerrarse.
 
-**Comprobaciones semánticas** (todas las del enunciado): declarar antes de usar (por eso `semantica09` se rechaza: C− no tiene prototipos), sin repetir nombre en el mismo ámbito, `input`/`output` no redeclarables, nada de variables ni parámetros `void`, la última declaración es `void main(void)`, número de argumentos, parámetro array solo recibe un array, solo se llama a funciones y una función no se usa como variable, `void` no devuelve valor ni se usa como valor, `int` siempre devuelve valor, array solo indexado (salvo como argumento array) y variable simple no indexada. Si hay errores léxicos o sintácticos no se hace el análisis semántico (el árbol estaría incompleto). Las mezclas de tipos están en la sección del nivel avanzado.
+**Comprobaciones semánticas** (todas las del enunciado): declarar antes de usar (por eso `semantica09` se rechaza: C− no tiene prototipos), sin repetir nombre en el mismo ámbito, `input`/`output` no redeclarables, nada de variables ni parámetros `void`, la última declaración es `void main(void)`, número de argumentos, parámetro array solo recibe un array, solo se llama a funciones y una función no se usa como variable, `void` no devuelve valor ni se usa como valor, `int` siempre devuelve valor (un `return` con valor, y además una función no `void` no puede llegar a su `}` final por ningún camino: cuenta como que termina un `return`, un bloque que contiene uno, un `if`/`else` que termina en `return` en las dos ramas y un bucle con condición constante cierta o un `for` sin condición, de los que solo se sale con `return` porque C− no tiene `break`), array solo indexado (salvo como argumento array) y variable simple no indexada. Si hay errores léxicos o sintácticos no se hace el análisis semántico (el árbol estaría incompleto). Las mezclas de tipos están en la sección del nivel avanzado.
 
 **Registro de activación** (igual para todas las funciones; `s0` es el puntero de marco):
 
@@ -204,6 +204,7 @@ Verificado ejecutando el código generado en un simulador RV32IM con las llamada
 | error01_varios | Rechazado con 15 errores semánticos distintos | |
 | error02_main | Rechazado: `main` con parámetros | |
 | error03_tipos | Rechazado con 13 errores: mezclas de tipos con `bool` y array demasiado grande | |
+| error04_sin_return | Rechazado con 4 errores: funciones no `void` que pueden terminar sin `return` (las otras 4 del fichero, que devuelven por todos los caminos, no dan error) | |
 
 Además se ha probado (sin dejarlo en `pruebas_propias/`):
 - expresiones muy anidadas con arrays y llamadas, que obligan a pasar temporales a la pila;
