@@ -40,7 +40,7 @@ Si en lugar de un fichero se pasa una carpeta (`cminus.bat carpeta [carpeta_sali
 | `AnalizadorSemantico.java` | Visitor que construye la tabla, hace las comprobaciones y calcula el registro de activación. |
 | `GeneradorRiscV.java` | Visitor que genera el ensamblador directamente desde el árbol, con el plegado de constantes, el paso de temporales a la pila y la rutina de `input()`. |
 | `Mirilla.java` | Optimización de mirilla sobre el ensamblador generado. |
-| `Errores.java` | Lista de errores con el formato `Error semántico (línea N): ...`. |
+| `Errores.java` | Lista de errores con el formato `Error semántico (línea N): ...` y de avisos (`Aviso (línea N): ...`), que no impiden generar código. |
 | `compilar.bat`, `cminus.bat`, `probar.bat` | Scripts para Windows. |
 | `pruebas_propias/` | Programas propios (válidos y erróneos). |
 
@@ -50,7 +50,9 @@ Si en lugar de un fichero se pasa una carpeta (`cminus.bat carpeta [carpeta_sali
 
 **Tabla de símbolos.** Pila de ámbitos; cada ámbito es una tabla hash `nombre → Simbolo`. Se abre el ámbito global (con `input` y `output` predefinidas), uno por función (parámetros y variables del principio del cuerpo juntos) y uno por cada bloque `{ }` anidado. La búsqueda va del ámbito interno al global (ocultación). Cada entrada guarda: nombre, categoría (variable, parámetro, función), tipo, si es array y su tamaño, línea de declaración, si es global o su desplazamiento respecto a `s0`, y en las funciones la lista de parámetros, las locales y el tamaño del marco. `-tabla` imprime cada ámbito al cerrarse.
 
-**Comprobaciones semánticas** (todas las del enunciado): declarar antes de usar (por eso `semantica09` se rechaza: C− no tiene prototipos), sin repetir nombre en el mismo ámbito, `input`/`output` no redeclarables, nada de variables ni parámetros `void`, la última declaración es `void main(void)`, número de argumentos, parámetro array solo recibe un array, solo se llama a funciones y una función no se usa como variable, `void` no devuelve valor ni se usa como valor, `int` siempre devuelve valor (un `return` con valor, y además una función no `void` no puede llegar a su `}` final por ningún camino: cuenta como que termina un `return`, un bloque que contiene uno, un `if`/`else` que termina en `return` en las dos ramas y un bucle con condición constante cierta o un `for` sin condición, de los que solo se sale con `return` porque C− no tiene `break`), array solo indexado (salvo como argumento array) y variable simple no indexada. Si hay errores léxicos o sintácticos no se hace el análisis semántico (el árbol estaría incompleto). Las mezclas de tipos están en la sección del nivel avanzado.
+**Comprobaciones semánticas** (todas las del enunciado): declarar antes de usar (por eso `semantica09` se rechaza: C− no tiene prototipos), sin repetir nombre en el mismo ámbito, `input`/`output` no redeclarables, nada de variables ni parámetros `void`, la última declaración es `void main(void)`, número de argumentos, parámetro array solo recibe un array, solo se llama a funciones y una función no se usa como variable, `void` no devuelve valor ni se usa como valor, en una función `int` cada `return` lleva valor, array solo indexado (salvo como argumento array) y variable simple no indexada. Si hay errores léxicos o sintácticos no se hace el análisis semántico (el árbol estaría incompleto). Las mezclas de tipos están en la sección del nivel avanzado.
+
+**Aviso (comprobación extra): función no `void` que puede terminar sin `return`.** El enunciado no pide comprobar que todos los caminos acaben en un `return`, así que no es un error: se muestra `Aviso (línea N): ...` y el programa se compila igual, como un *warning* de GCC. Se considera que una sentencia no deja seguir al final de la función si es un `return`, un bloque que contiene uno, un `if`/`else` con `return` en las dos ramas, o un bucle con condición constante cierta o un `for` sin condición (C− no tiene `break`, así que de ellos solo se sale con `return`). Es un análisis conservador: en `if (x < 0) return -1; if (x == 0) return 0; if (x > 0) return 1;` avisa aunque siempre se devuelve algo, y por eso no puede ser un error.
 
 **Registro de activación** (igual para todas las funciones; `s0` es el puntero de marco):
 
@@ -204,7 +206,7 @@ Verificado ejecutando el código generado en un simulador RV32IM con las llamada
 | error01_varios | Rechazado con 15 errores semánticos distintos | |
 | error02_main | Rechazado: `main` con parámetros | |
 | error03_tipos | Rechazado con 13 errores: mezclas de tipos con `bool` y array demasiado grande | |
-| error04_sin_return | Rechazado con 4 errores: funciones no `void` que pueden terminar sin `return` (las otras 4 del fichero, que devuelven por todos los caminos, no dan error) | |
+| error04_sin_return | Aceptado con 4 avisos: funciones no `void` que pueden terminar sin `return` (las otras 4 del fichero, que devuelven por todos los caminos, no dan aviso) | `27` |
 
 Además se ha probado (sin dejarlo en `pruebas_propias/`):
 - expresiones muy anidadas con arrays y llamadas, que obligan a pasar temporales a la pila;

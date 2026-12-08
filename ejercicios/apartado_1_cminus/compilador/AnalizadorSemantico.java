@@ -205,9 +205,13 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
         for (CMinusParser.LocalDeclarationsContext d : cuerpo.localDeclarations()) visit(d);
         for (CMinusParser.StatementContext s : cuerpo.statement()) visit(s);
 
-        // Una función que no es void tiene que devolver un valor por todos los caminos.
+        // El enunciado solo pide que cada return de una función no void lleve
+        // valor (visitReturnStmt), no que todos los caminos acaben en return.
+        // Por eso esto es un aviso, como el warning de GCC: el análisis no
+        // sabe, p. ej., que tras if (x < 0) ... if (x == 0) ... if (x > 0)
+        // no queda ningún caso, y no debe rechazar programas válidos.
         if (tipo != Tipo.VOID && !siempreDevuelve(cuerpo.statement())) {
-            error(cuerpo.getStop().getLine(), "la función " + f.nombre + " es de tipo " + tipo
+            errores.aviso(cuerpo.getStop().getLine(), "la función " + f.nombre + " es de tipo " + tipo
                 + " y puede terminar sin devolver un valor (falta un return)");
         }
 

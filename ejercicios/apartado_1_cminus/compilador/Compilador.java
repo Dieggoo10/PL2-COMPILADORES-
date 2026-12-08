@@ -130,6 +130,7 @@ public class Compilador {
             }
         }
 
+        for (String m : errores.avisos()) System.out.println(m);
         if (errores.hay()) {
             for (String m : errores.lista()) System.out.println(m);
             System.out.println("Programa RECHAZADO: " + errores.cantidad()

@@ -1,27 +1,29 @@
-/* Funciones no void que pueden terminar sin devolver un valor (4 errores).
-   Las que devuelven por todos los caminos no dan error. */
+/* Funciones no void que pueden terminar sin devolver un valor: 4 avisos,
+   pero el programa se acepta y se genera código (el enunciado solo pide
+   que cada return lleve valor). Las que devuelven por todos los caminos
+   no dan aviso. main solo llama a estas últimas. Salida: 27 */
 
 int sinReturn(int x)
 {
     output(x);
-}                                   /* error: no hay ningún return */
+}                                   /* aviso: no hay ningún return */
 
 int soloIf(int x)
 {
     if (x > 0) return 1;
-}                                   /* error: falta el caso x <= 0 */
+}                                   /* aviso: falta el caso x <= 0 */
 
 bool soloWhile(int x)
 {
     while (x > 0) {
         return true;
     }
-}                                   /* error: si x <= 0 no se entra en el bucle */
+}                                   /* aviso: si x <= 0 no se entra en el bucle */
 
 char ifFalso(void)
 {
     if (0) return 'a';
-}                                   /* error: la rama del return nunca se ejecuta */
+}                                   /* aviso: la rama del return nunca se ejecuta */
 
 int ifElse(int x)
 {
