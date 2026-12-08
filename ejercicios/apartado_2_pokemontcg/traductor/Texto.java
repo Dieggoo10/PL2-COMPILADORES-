@@ -99,7 +99,13 @@ public final class Texto {
         if (s.isEmpty()) return s;
         char ult = s.charAt(s.length() - 1);
         if (ult != '.' && ult != '!' && ult != '?') s += ".";
-        return mayuscula(s);
+        s = mayuscula(s);
+        // Tras "!" o "?" empieza otra frase: mayúscula (saltando el "¡" de apertura).
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("([!?] +¡?)(\\p{Ll})").matcher(s);
+        StringBuilder sb = new StringBuilder();
+        while (m.find()) m.appendReplacement(sb, m.group(1) + m.group(2).toUpperCase());
+        m.appendTail(sb);
+        return sb.toString();
     }
 
     /** Sustituye {clave} por su valor: rellenar("{a} y {b}", "a", x, "b", y). */

@@ -9,7 +9,7 @@ import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.Token;
 
 /**
- * Traductor de logs de Pokémon TCG Live a crónica (PL2, Apartado 2).
+ * Traductor de logs de Pokémon TCG Live a retransmisión en directo (PL2, Apartado 2).
  *
  * Uso:
  *   java Traductor log.txt [-semilla N] [-o salida.txt]
@@ -26,7 +26,12 @@ public class Traductor {
         long semilla = 1;
         for (int i = 0; i < args.length; i++) {
             if (args[i].equals("-semilla") && i + 1 < args.length) {
-                semilla = Long.parseLong(args[++i]);
+                try {
+                    semilla = Long.parseLong(args[++i]);
+                } catch (NumberFormatException ex) {
+                    out.println("La semilla tiene que ser un número entero: " + args[i]);
+                    System.exit(2);
+                }
             } else if (args[i].equals("-o") && i + 1 < args.length) {
                 salida = args[++i];
             } else {
@@ -65,15 +70,15 @@ public class Traductor {
         Partida partida = Partida.desdeArbol(arbol);
 
         // 3) De la partida al texto
-        String cronica = new Narrador(partida, semilla).narrar();
+        String narracion = new Narrador(partida, semilla).narrar();
         String titulo = partida.jugadores.size() >= 2
-                ? "Crónica: " + partida.jugadores.get(0) + " contra " + partida.jugadores.get(1)
-                : "Crónica de la partida";
-        String resultado = titulo + "\n\n" + cronica;
+                ? "Retransmisión: " + partida.jugadores.get(0) + " contra " + partida.jugadores.get(1)
+                : "Retransmisión de la partida";
+        String resultado = titulo + "\n\n" + narracion;
 
         if (salida != null) {
             Files.writeString(Path.of(salida), resultado, StandardCharsets.UTF_8);
-            out.println("Crónica guardada en " + salida);
+            out.println("Retransmisión guardada en " + salida);
         } else {
             out.print(resultado);
         }

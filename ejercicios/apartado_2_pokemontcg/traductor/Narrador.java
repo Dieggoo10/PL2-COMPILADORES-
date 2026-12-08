@@ -5,8 +5,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Convierte la partida en una crónica: texto en pasado y en tercera persona,
- * como la de la sección de deportes de un periódico.
+ * Convierte la partida en una retransmisión: narración en directo, en
+ * presente, con el ritmo y las exclamaciones de un comentarista deportivo.
+ * Las exclamaciones se reservan para lo importante (golpes fuertes, K.O.,
+ * premios, evoluciones a Mega o ex, el final), para que sigan destacando.
  *
  * Estructura: un párrafo de introducción (preparación), uno por turno y uno
  * de cierre con el resultado.
@@ -14,9 +16,9 @@ import java.util.Map;
  * Dentro de cada turno los eventos se recorren en orden y se convierten en
  * "acciones" (cláusulas que empiezan por el verbo, con un sujeto) o en frases
  * completas (ataques, K.O., premios). Las acciones seguidas del mismo jugador
- * se juntan en una sola frase ("robó una carta, bajó a Riolu a la banca y
- * jugó Switch"), y cuando el sujeto ya se ha nombrado se omite y se usa un
- * conector ("Después, ...").
+ * se juntan en una sola frase ("roba una carta, baja a Riolu a la banca y
+ * juega Switch"), y cuando el sujeto ya se ha nombrado se omite y se usa un
+ * conector ("Ahora, ...").
  *
  * El narrador lleva el estado de la partida (premios tomados, K.O.,
  * Pokémon activo de cada jugador, mayor daño visto) para elegir la expresión
@@ -95,7 +97,7 @@ public class Narrador {
     private void abrirTurno() {
         if (apertura == null) return;
         frases.add(Texto.frase(Texto.rellenar(v.elige("turnoSolo",
-                "llegó el turno de {J}", "turno para {J}", "le tocaba mover a {J}"), "J", turnoDe)));
+                "¡turno para {J}!", "le toca mover a {J}", "¡atención, que mueve {J}!"), "J", turnoDe)));
         apertura = null;
         ultimoSujeto = turnoDe;
     }
@@ -106,13 +108,14 @@ public class Narrador {
         String cuerpo = Texto.lista(acciones);
         String s;
         if (apertura != null) {
-            s = Texto.rellenar(apertura, "J", sujetoAcciones) + cuerpo;
+            String ap = Texto.rellenar(apertura, "J", sujetoAcciones);
+            s = ap + (ap.endsWith("! ") ? Texto.mayuscula(cuerpo) : cuerpo);
             apertura = null;
         } else if (sujetoAcciones.equals(ultimoSujeto) && !frases.isEmpty()
                    && (cuerpo.startsWith("la ") || cuerpo.startsWith("lo "))) {
-            s = cuerpo;                      // "La jugó de inmediato", sin conector delante
+            s = cuerpo;                      // "La juega de inmediato", sin conector delante
         } else if (sujetoAcciones.equals(ultimoSujeto) && !frases.isEmpty()) {
-            s = v.elige("conector", "después, ", "a continuación, ", "luego ", "acto seguido, ", "", "además, ") + cuerpo;
+            s = v.elige("conector", "ahora, ", "a continuación, ", "sin perder tiempo, ", "acto seguido, ", "", "además, ", "y ojo, que ") + cuerpo;
         } else {
             s = nombre(sujetoAcciones) + " " + cuerpo;
         }
@@ -198,9 +201,10 @@ public class Narrador {
         List<String> js = p.jugadores;
         if (js.size() >= 2) {
             frases.add(Texto.frase(Texto.rellenar(v.elige("presentacion",
-                    "la partida enfrentó a {A} y {B}",
-                    "{A} y {B} se vieron las caras sobre el tapete",
-                    "{A} y {B} se midieron en esta partida"), "A", js.get(0), "B", js.get(1))));
+                    "¡bienvenidos a esta partida entre {A}{Y}{B}!",
+                    "¡arranca el duelo! {A}{Y}{B} se ven las caras sobre el tapete",
+                    "buenas tardes, amigos: hoy se miden {A}{Y}{B}"),
+                    "A", js.get(0), "B", js.get(1), "Y", Texto.conjuncion(js.get(1)))));
         }
         String elige = null, lado = null, ganaMoneda = null, decision = null;
         Map<String, Integer> manos = new LinkedHashMap<>();
@@ -227,14 +231,16 @@ public class Narrador {
                 case "mulliganLine": {
                     int n = e.tiene("a") || e.datos.numeros.isEmpty() ? 1 : e.num(0);
                     otras.add(Texto.frase(Texto.rellenar(v.elige("mulligan",
-                            "{J} tuvo que hacer {M} por no tener ningún Pokémon básico en la mano",
-                            "{J} empezó con mal pie: {M}"),
+                            "{J} tiene que hacer {M}: no tiene ningún Pokémon básico en la mano",
+                            "¡mal comienzo para {J}: {M}!"),
                             "J", j, "M", Texto.cantidad(n, "mulligan", "mulligans", false))));
                     break;
                 }
                 case "mulliganDrawLine":
-                    otras.add(Texto.frase(j + " robó " + Texto.cantidad(e.num(0), "carta extra", "cartas extra", true)
-                            + " como compensación por el mulligan de su rival"));
+                    otras.add(Texto.frase(Texto.rellenar(v.elige("mulliganRobo",
+                            "{J} roba {N} como compensación por el mulligan de su rival",
+                            "a cambio, {J} se lleva {N}"),
+                            "J", j, "N", Texto.cantidad(e.num(0), "carta extra", "cartas extra", true))));
                     break;
                 case "playCardLine":
                     if (e.tiene("bench")) {
@@ -255,16 +261,16 @@ public class Narrador {
             String s;
             if (elige != null && elige.equals(ganaMoneda)) {
                 s = Texto.rellenar(v.elige("moneda",
-                        "{E} eligió {L} en el sorteo inicial, acertó y decidió {D}",
-                        "{E} ganó el sorteo inicial con {L} y prefirió {D}"),
+                        "{E} pide {L} en el sorteo inicial, acierta y decide {D}",
+                        "¡{L} para {E}, que gana el sorteo y prefiere {D}!"),
                         "E", elige, "L", lado, "D", decision == null ? "empezar" : decision);
             } else if (elige != null) {
                 s = Texto.rellenar(v.elige("monedaFalla",
-                        "{E} eligió {L} en el sorteo inicial, pero la moneda favoreció a {G}, que decidió {D}",
-                        "{E} pidió {L} y falló, así que fue {G} quien decidió {D}"),
+                        "{E} pide {L} en el sorteo inicial, pero la moneda favorece a {G}, que decide {D}",
+                        "{E} pide {L} y falla, así que es {G} quien decide {D}"),
                         "E", elige, "L", lado, "G", ganaMoneda, "D", decision == null ? "empezar" : decision);
             } else {
-                s = ganaMoneda + " ganó el sorteo inicial y decidió " + (decision == null ? "empezar" : decision);
+                s = ganaMoneda + " gana el sorteo inicial y decide " + (decision == null ? "empezar" : decision);
             }
             frases.add(Texto.frase(s));
         }
@@ -272,11 +278,12 @@ public class Narrador {
         if (!manos.isEmpty()) {
             boolean iguales = manos.values().stream().distinct().count() == 1;
             if (iguales && manos.size() == p.jugadores.size()) {
-                frases.add(Texto.frase("ambos robaron " + Texto.cartas(manos.values().iterator().next())
-                        + " para su mano inicial"));
+                frases.add(Texto.frase(Texto.rellenar(v.elige("manos",
+                        "los dos roban {N} para su mano inicial", "cada uno coge {N} para su mano inicial",
+                        "{N} en la mano para cada jugador"), "N", Texto.cartas(manos.values().iterator().next()))));
             } else {
                 List<String> partes = new ArrayList<>();
-                manos.forEach((j, n) -> partes.add(j + " robó " + Texto.cartas(n)));
+                manos.forEach((j, n) -> partes.add(j + " roba " + Texto.cartas(n)));
                 frases.add(Texto.frase(Texto.lista(partes) + " para su mano inicial"));
             }
         }
@@ -290,13 +297,13 @@ public class Narrador {
             if (a != null) {
                 // Cada forma lleva su propia continuación para la banca ("con Solrock", "y a Solrock").
                 String[] forma = v.elige("activoInicial",
-                        "{J} abrió con {A} como Pokémon activo|, con {L} en la banca",
-                        "{J} colocó a {A} en el puesto activo| y {LA} en la banca",
-                        "{J} salió con {A} al frente|, con {L} esperando en la banca").split("\\|");
+                        "{J} abre con {A} como Pokémon activo|, con {L} en la banca",
+                        "{J} coloca a {A} en el puesto activo| y {LA} en la banca",
+                        "{J} sale con {A} al frente|, con {L} esperando en la banca").split("\\|");
                 String banca = b.isEmpty() ? "" : Texto.rellenar(forma[1], "L", Texto.lista(b), "LA", Texto.lista(bA));
                 despliegues.add(Texto.rellenar(forma[0], "J", j, "A", a) + banca);
             } else {
-                despliegues.add(j + " colocó " + Texto.lista(bA) + " en la banca");
+                despliegues.add(j + " coloca " + Texto.lista(bA) + " en la banca");
             }
         }
         if (despliegues.size() == 2) {
@@ -357,20 +364,20 @@ public class Narrador {
                     nuevoActivo(e);
                     break;
                 case "cardAddedHandAction":
-                    accion(j, e.carta(0) != null ? "se llevó " + objeto(e.carta(0)) + " a la mano"
-                                                 : "añadió una carta a su mano");
+                    accion(j, e.carta(0) != null ? "se lleva " + objeto(e.carta(0)) + " a la mano"
+                                                 : "añade una carta a su mano");
                     break;
                 case "timeoutAction":
                     frase(Texto.rellenar(v.elige("tiempo",
-                            "a {J} se le agotó el tiempo para actuar",
-                            "{J} no actuó a tiempo y el reloj decidió por él"), "J", j), j);
+                            "¡a {J} se le agota el tiempo!",
+                            "¡{J} no actúa a tiempo y el reloj decide por él!"), "J", j), j);
                     break;
                 case "endTurnAction":
                     if (!ataco) {
                         boolean vacio = frases.isEmpty() && acciones.isEmpty();
-                        accion(j, vacio ? v.elige("pasaVacio", "se limitó a pasar turno", "pasó turno sin más")
-                                : v.elige("pasa", "pasó turno sin atacar", "cerró su turno sin atacar",
-                                          "terminó su turno sin llegar a atacar"));
+                        accion(j, vacio ? v.elige("pasaVacio", "se limita a pasar turno", "pasa turno sin más")
+                                : v.elige("pasa", "pasa turno sin atacar", "cierra su turno sin atacar",
+                                          "termina su turno sin llegar a atacar"));
                     }
                     break;
                 case "checkupSection":
@@ -395,7 +402,7 @@ public class Narrador {
         }
         volcar();
         if (frases.isEmpty()) {
-            frases.add(Texto.frase(Texto.rellenar("{J} no llegó a hacer nada en su turno", "J", turnoDe)));
+            frases.add(Texto.frase(Texto.rellenar("{J} no llega a hacer nada en su turno", "J", turnoDe)));
         }
         cerrarParrafo();
     }
@@ -403,7 +410,7 @@ public class Narrador {
     /** Comienzo del primer párrafo de un turno, según el momento de la partida. */
     private String aperturaTurno(Partida.Turno t) {
         if (t.numero == 1) {
-            return v.elige("primerTurno", "{J} abrió la partida: ", "{J} rompió el hielo: ");
+            return v.elige("primerTurno", "¡empieza la partida! {J} ", "{J} rompe el hielo: ");
         }
         String j = t.jugador, r = p.rival(j);
         int mios = premios.getOrDefault(j, 0), suyos = r == null ? 0 : premios.getOrDefault(r, 0);
@@ -411,12 +418,13 @@ public class Narrador {
             return Texto.rellenar(v.elige("trasPerder",
                     "tras perder a {P}, {J} ",
                     "sin {P} sobre la mesa, {J} ",
-                    "con la baja de {P} aún reciente, {J} "), "P", perdidoNombre);
+                    "con la baja de {P} todavía doliendo, {J} "), "P", perdidoNombre);
         }
         if (suyos - mios >= 2 && v.probabilidad(0.6)) {
             return Texto.rellenar(v.elige("detras",
                     "con el marcador en contra ({M} a {S} en premios), {J} ",
-                    "obligado a remontar un {S} a {M}, {J} "), "M", mios, "S", suyos);
+                    "¡{J} necesita remontar un {S} a {M}! De momento, ",
+                    "toca reaccionar para {J}, que pierde {M} a {S}, y "), "M", mios, "S", suyos, "J", j);
         }
         if (mios - suyos >= 2 && v.probabilidad(0.6)) {
             return Texto.rellenar(v.elige("delante",
@@ -424,11 +432,11 @@ public class Narrador {
                     "dominando por {M} premios a {S}, {J} "), "M", mios, "S", suyos);
         }
         return Texto.rellenar(v.elige("apertura",
-                "en su {O} turno, {J} ",
-                "llegó el turno de {J}, que ",
+                "¡{O} turno de {J}! ",
+                "turno para {J}, que ",
                 "{J} ",
-                "ya en el turno {N}, {J} ",
-                "le tocaba a {J}, que "), "O", Texto.ordinal(t.numeroJugador), "N", t.numero);
+                "vamos con el turno {N}: {J} ",
+                "le toca a {J}, que "), "O", Texto.mayuscula(Texto.ordinal(t.numeroJugador)), "N", t.numero);
     }
 
     // ---- acciones simples ----
@@ -436,11 +444,11 @@ public class Narrador {
     private String robo(Partida.Evento e) {
         if (e.carta(0) != null) {
             recien = e.carta(0);
-            return "robó " + e.carta(0);
+            return "roba " + e.carta(0);
         }
         int n = e.datos.numeros.isEmpty() ? 1 : e.num(0);
-        if (n == 1) return v.elige("robo", "robó una carta", "empezó robando", "robó carta");
-        return "robó " + Texto.cartas(n);
+        if (n == 1) return v.elige("robo", "roba una carta", "empieza robando", "roba carta");
+        return "roba " + Texto.cartas(n);
     }
 
     private void jugarCarta(Partida.Evento e, String j) {
@@ -456,47 +464,47 @@ public class Narrador {
                 pos++;
             }
             if (bajados.size() == 1 && carta.equals(mencionAnterior)) {
-                // Acaba de robarlo o buscarlo: "y lo bajó a la banca"
-                accion(j, v.elige("bancaPronombre", "lo bajó a la banca", "lo puso en la banca", "lo colocó en la banca"));
+                // Acaba de robarlo o buscarlo: "y lo baja a la banca"
+                accion(j, v.elige("bancaPronombre", "lo baja a la banca", "lo pone en la banca", "lo coloca en la banca"));
             } else {
                 accion(j, Texto.rellenar(v.elige("banca",
-                        "bajó {L} a la banca", "puso {L} en la banca", "sacó {L} a la banca", "colocó {L} en la banca"),
+                        "baja {L} a la banca", "pone {L} en la banca", "saca {L} a la banca", "coloca {L} en la banca"),
                         "L", Texto.lista(Texto.agrupar(bajados, "a "))));
             }
             return;
         }
         if (e.tiene("active spot")) {
             activo.put(j, carta);
-            accion(j, "puso a " + carta + " como Pokémon activo");
+            accion(j, "pone a " + carta + " como Pokémon activo");
             return;
         }
         String jugada;
         switch (p.categoria(carta)) {
             case PARTIDARIO:
-                jugada = v.elige("partidario", "jugó {C}", "recurrió a {C}", "echó mano de {C}", "tiró de {C}");
+                jugada = v.elige("partidario", "juega {C}", "recurre a {C}", "echa mano de {C}", "tira de {C}");
                 break;
             case HERRAMIENTA:
-                jugada = v.elige("herramienta", "equipó la herramienta {C}", "jugó la herramienta {C}");
+                jugada = v.elige("herramienta", "equipa la herramienta {C}", "juega la herramienta {C}");
                 break;
             case ESTADIO:
-                jugada = v.elige("estadio", "puso en juego el estadio {C}", "desplegó el estadio {C}");
+                jugada = v.elige("estadio", "pone en juego el estadio {C}", "despliega el estadio {C}");
                 break;
             default:
-                jugada = v.elige("objeto", "usó {C}", "jugó {C}", "empleó {C}");
+                jugada = v.elige("objeto", "usa {C}", "juega {C}", "tira de {C}");
                 break;
         }
         jugada = Texto.rellenar(jugada, "C", carta);
         if (carta.equals(mencionAnterior)) {
-            // Acaba de robarla o buscarla: "la jugó de inmediato"
-            jugada = v.elige("entrenadorPronombre", "la jugó de inmediato", "no tardó en jugarla", "la jugó sin esperar");
+            // Acaba de robarla o buscarla: "la juega de inmediato"
+            jugada = v.elige("entrenadorPronombre", "la juega de inmediato", "la juega sin pensárselo", "la pone en juego en el acto");
         }
         List<String> ef = efectos(e, j);
-        if (ef.size() == 1 && ef.get(0).startsWith("buscó ") && recien != null) {
-            // Carta de búsqueda: "usó Ultra Ball para buscar a Riolu en su mazo"
+        if (ef.size() == 1 && ef.get(0).startsWith("busca ") && recien != null) {
+            // Carta de búsqueda: "usa Ultra Ball para buscar a Riolu en su mazo"
             accion(j, Texto.rellenar(v.elige("busqueda",
-                    "usó {C} para buscar {X} en su mazo",
-                    "con {C} se hizo con {Y}",
-                    "recurrió a {C} para encontrar {X}"), "C", carta, "X", objeto(recien), "Y", recien));
+                    "usa {C} para buscar {X} en su mazo",
+                    "con {C} se hace con {Y}",
+                    "tira de {C} para encontrar {X}"), "C", carta, "X", objeto(recien), "Y", recien));
         } else if (ef.isEmpty()) {
             accion(j, jugada);
         } else {
@@ -519,7 +527,7 @@ public class Narrador {
         for (Map.Entry<String, List<String>> en : porDestino.entrySet()) {
             astPokemon.Ref r = destinos.get(en.getKey());
             partes.add(Texto.rellenar(v.elige("energia",
-                    "unió {E} {P}", "le dio {E} {P}", "cargó {E} en {Q}"),
+                    "une {E} {P}", "le da {E} {P}", "carga {E} en {Q}"),
                     "E", energias(en.getValue()), "P", aPokemon(r, j), "Q", pokemon(r, j)));
         }
         if (!e.detalles.isEmpty()) {
@@ -555,15 +563,16 @@ public class Narrador {
         }
         String lista = Texto.lista(partes);
         if (destacada && evos.size() == 1) {
+            // Evolución a Mega o ex: se destaca con una frase propia.
             String[] ev = evos.get(0);
-            accion(j, Texto.rellenar(v.elige("evolucionEx",
-                    "dio el gran paso: evolucionó a su {A} en {B}",
-                    "hizo evolucionar {L}",
-                    "convirtió a su {A} en todo un {B}",
-                    "evolucionó {L}"), "L", lista, "A", ev[0], "B", ev[1]));
+            frase(Texto.rellenar(v.elige("evolucionEx",
+                    "¡atención, que {J} evoluciona a su {A}! ¡{B} entra en escena!",
+                    "¡y {J} da el gran paso: su {A} evoluciona en {B}!",
+                    "{J} convierte a su {A} en todo un {B}, ¡menuda amenaza!",
+                    "¡ahí está {B}! {J} hace evolucionar a su {A}"), "J", nombre(j), "A", ev[0], "B", ev[1]), j);
         } else {
             accion(j, Texto.rellenar(v.elige("evolucion",
-                    "evolucionó {L}", "hizo evolucionar {L}"), "L", lista));
+                    "evoluciona {L}", "hace evolucionar {L}"), "L", lista));
         }
     }
 
@@ -575,12 +584,12 @@ public class Narrador {
             activo.put(j, nuevo);
             if (nuevo.equals(e.carta(0))) nuevo = "otro " + nuevo;
             accion(j, Texto.rellenar(v.elige("retiradaRelevo",
-                    "retiró a {P} a la banca para dar paso a {N}",
-                    "relevó a {P} con {N} en el puesto activo",
-                    "mandó a {P} a la banca para que {N} ocupara su lugar"), "P", e.carta(0), "N", nuevo));
+                    "retira a {P} a la banca para dar paso a {N}",
+                    "releva a {P} con {N} en el puesto activo",
+                    "manda a {P} a la banca para que {N} ocupe su lugar"), "P", e.carta(0), "N", nuevo));
         } else {
             accion(j, Texto.rellenar(v.elige("retirada",
-                    "retiró a {P} a la banca", "mandó a {P} de vuelta a la banca"), "P", e.carta(0)));
+                    "retira a {P} a la banca", "manda a {P} de vuelta a la banca"), "P", e.carta(0)));
         }
     }
 
@@ -589,7 +598,7 @@ public class Narrador {
         String j = dueno(r);
         String nombre = e.datos.nombre;
         String c = Texto.rellenar(v.elige("habilidad",
-                "activó {N} {DP}", "usó {N} con {P}", "recurrió a {N} {DP}"),
+                "activa {N} {DP}", "usa {N} con {P}", "recurre a {N} {DP}"),
                 "N", nombre, "P", pokemon(r, j), "DP", dePokemon(r, j));
         List<String> ef = efectos(e, j);
         if (!ef.isEmpty()) c += ": " + Texto.lista(ef);
@@ -602,13 +611,14 @@ public class Narrador {
         if (r.carta.equals(activo.get(d))) return;      // ya se ha contado (Switch, retirada...)
         activo.put(d, r.carta);
         if (d.equals(turnoDe)) {
-            accion(d, "subió a " + r.carta + " al puesto activo");
+            accion(d, Texto.rellenar(v.elige("subeActivo", "sube a {X} al puesto activo", "adelanta a {X}", "pone a {X} al frente"),
+                    "X", r.carta));
         } else {
             frase(Texto.rellenar(v.elige("nuevoActivo",
-                    "{O} tuvo que adelantar a su {X}",
-                    "{O} subió a {X} al puesto activo",
-                    "{X} pasó a ocupar el puesto activo de {O}",
-                    "el relevo de {O} fue {X}"), "O", d, "X", r.carta), d);
+                    "{O} tiene que adelantar a su {X}",
+                    "{O} sube a {X} al puesto activo",
+                    "{X} pasa a ocupar el puesto activo de {O}",
+                    "el relevo de {O} es {X}"), "O", d, "X", r.carta), d);
         }
     }
 
@@ -649,30 +659,35 @@ public class Narrador {
         String s;
         if (d == 0) {
             s = Texto.rellenar(v.elige("ataqueCero",
-                    "{Atk} usó {A} contra {O}, aunque no le hizo daño",
-                    "{Atk} lanzó {A} sobre {O} sin llegar a hacerle daño"),
+                    "{Atk} usa {A} contra {O}, pero no le hace daño",
+                    "{Atk} lanza {A} sobre {O}... ¡y no le hace ni un rasguño!"),
                     "Atk", atkTxt, "A", ataque, "O", objSin);
         } else {
             String dano;
             if (d >= 200) {
-                dano = v.elige("danoAlto", "nada menos que {d} puntos de daño", "unos tremendos {d} puntos de daño",
-                        "{d} puntos de daño, un golpe demoledor");
+                dano = v.elige("danoAlto", "¡nada menos que {d} puntos de daño!", "¡{d} puntos de daño, qué barbaridad!",
+                        "¡{d} de daño, un golpe demoledor!");
             } else if (d <= 50) {
-                dano = v.elige("danoBajo", "apenas {d} puntos de daño", "{d} puntos de daño", "unos discretos {d} puntos de daño");
+                dano = v.elige("danoBajo", "apenas {d} puntos de daño", "{d} puntos de daño", "unos tímidos {d} puntos de daño");
             } else {
                 dano = v.elige("danoMedio", "{d} puntos de daño", "{d} de daño");
             }
             dano = Texto.rellenar(dano, "d", d);
             s = Texto.rellenar(v.elige("ataque",
-                    "{Atk} atacó con {A} {OA} y le hizo {D}",
-                    "{Atk} lanzó {A} contra {O}: {D}",
-                    "con {A}, {atk} castigó {OA} con {D}",
-                    "{Atk} golpeó {OA} con {A} y le causó {D}"),
+                    "{Atk} ataca con {A} {OA} y le hace {D}",
+                    "¡{A}! {Atk} se lanza contra {O}: {D}",
+                    "con {A}, {atk} castiga {OA} con {D}",
+                    "{Atk} golpea {OA} con {A} y le causa {D}"),
                     "Atk", atkTxt, "atk", atkTxt, "A", ataque, "OA", objA, "O", objSin, "D", dano);
-            s += modificadores(e);
+            // Si la frase acaba en "!", los añadidos van detrás como frases aparte.
+            boolean aparte = s.endsWith("!");
+            s += modificadores(e, aparte);
             if (d > mayorDano && mayorDano > 0 && d >= 100) {
-                s += v.elige("record", ", el golpe más fuerte de la partida hasta ese momento",
-                        ", el mayor daño visto hasta entonces");
+                s += aparte
+                        ? " " + Texto.frase(v.elige("recordAparte", "es el golpe más fuerte de la partida hasta ahora",
+                                "¡el mayor daño que hemos visto hoy!", "¡nuevo récord de daño en esta partida!"))
+                        : v.elige("record", ", el golpe más fuerte de la partida hasta ahora",
+                                ", el mayor daño que hemos visto hoy");
             }
         }
         if (d > mayorDano) {
@@ -684,25 +699,30 @@ public class Narrador {
         frases.add(Texto.frase(s));
         ultimoSujeto = atacante;
         if (!ef.isEmpty()) {
-            frases.add(Texto.frase(v.elige("efectoAtaque", "además, ", "con el mismo ataque, ") + Texto.lista(ef)));
+            frases.add(Texto.frase(v.elige("efectoAtaque", "además, ", "y con el mismo ataque, ") + Texto.lista(ef)));
         }
         // Si entre el ataque y el K.O. hay otra frase, el K.O. no puede contarse con pronombre ("lo dejó...").
         consecuencias(ef.isEmpty() ? obj : null);
     }
 
     /** Debilidad, resistencia y desglose del daño. */
-    private String modificadores(Partida.Evento e) {
+    private String modificadores(Partida.Evento e, boolean aparte) {
         StringBuilder sb = new StringBuilder();
         for (Partida.Evento x : e.extras) {
             String tipo = Texto.tipoEnergia(x.energia);
-            if (x.tiene("more")) {
+            if (aparte) {
+                sb.append(" ").append(Texto.frase(Texto.rellenar(x.tiene("more")
+                        ? v.elige("debilidadAparte", "la debilidad al tipo {T} suma {x}", "¡{x} de ellos por la debilidad al tipo {T}!")
+                        : v.elige("resistenciaAparte", "la resistencia al tipo {T} le resta {x}", "la resistencia al tipo {T} le ahorra {x}"),
+                        "x", x.num(0), "T", tipo)));
+            } else if (x.tiene("more")) {
                 sb.append(Texto.rellenar(v.elige("debilidad",
                         ", {x} de ellos por su debilidad al tipo {T}",
-                        " (la debilidad al tipo {T} sumó {x})"), "x", x.num(0), "T", tipo));
+                        " (la debilidad al tipo {T} suma {x})"), "x", x.num(0), "T", tipo));
             } else {
                 sb.append(Texto.rellenar(v.elige("resistencia",
-                        ", aunque la resistencia al tipo {T} le restó {x}",
-                        " (la resistencia al tipo {T} le ahorró {x})"), "x", x.num(0), "T", tipo));
+                        ", aunque la resistencia al tipo {T} le resta {x}",
+                        " (la resistencia al tipo {T} le ahorra {x})"), "x", x.num(0), "T", tipo));
             }
         }
         // Desglose: "(130 de base y 30 más de Premium Power Pro)"
@@ -727,7 +747,9 @@ public class Narrador {
                 partes.add((negativo ? valor + " menos por " : valor + " más de ") + fuente);
             }
         }
-        if (base >= 0 && !partes.isEmpty()) {
+        if (base >= 0 && !partes.isEmpty() && aparte) {
+            sb.append(" ").append(Texto.frase(base + " de base y " + Texto.lista(partes)));
+        } else if (base >= 0 && !partes.isEmpty()) {
             sb.append(" (").append(base).append(" de base y ").append(Texto.lista(partes)).append(")");
         }
         return sb.toString();
@@ -759,23 +781,23 @@ public class Narrador {
                     String ko;
                     if (decisivo) {
                         ko = Texto.rellenar(v.elige("koFinal",
-                                "{P} no lo resistió y cayó fuera de combate: era el K.O. decisivo",
-                                "fue el golpe definitivo: {p} cayó fuera de combate",
-                                "{P} quedó fuera de combate, y eso lo decidía todo"),
+                                "¡{P} no lo resiste y cae fuera de combate! ¡Es el K.O. decisivo!",
+                                "¡es el golpe definitivo! ¡{P} cae fuera de combate!",
+                                "¡{P} queda fuera de combate, y eso lo decide todo!"),
                                 "P", Texto.mayuscula(pokemon(r, null)), "p", pokemon(r, null));
                     } else if (esElAtacado) {
                         ko = v.elige("koAtaque",
-                                "fue suficiente para dejarlo fuera de combate",
-                                "el golpe lo dejó fuera de combate",
-                                Texto.mayuscula(pokemon(r, null)) + " no lo resistió y cayó fuera de combate",
-                                Texto.mayuscula(pokemon(r, null)) + " no aguantó más");
+                                "¡y es suficiente para dejarlo fuera de combate!",
+                                "¡el golpe lo deja fuera de combate!",
+                                "¡" + Texto.mayuscula(pokemon(r, null)) + " no lo resiste y cae fuera de combate!",
+                                "¡" + Texto.mayuscula(pokemon(r, null)) + " no aguanta más!");
                     } else {
                         ko = Texto.rellenar(v.elige("ko",
-                                "{P} cayó fuera de combate", "{P} quedó fuera de combate"),
+                                "¡{P} cae fuera de combate!", "¡{P} queda fuera de combate!"),
                                 "P", pokemon(r, null));
                     }
                     if (r.carta.startsWith("Mega ") && !decisivo && v.probabilidad(0.5)) {
-                        ko += ", una baja que dolía";
+                        ko += " Una baja que duele";
                     }
                     frase(ko, d);
                     break;
@@ -794,30 +816,32 @@ public class Narrador {
                     if (despues >= 6) {
                         partidaDecidida = true;
                         s = n == 1
-                                ? v.elige("premioFinal1", "{J} se llevó su último premio y cerró la partida",
-                                          "con ese último premio, {J} completó sus seis")
-                                : v.elige("premioFinalN", "{J} se llevó {N}, los últimos que le quedaban, y cerró la partida",
-                                          "con esos {N}, {J} completó sus seis premios");
+                                ? v.elige("premioFinal1", "¡{J} se lleva su último premio y cierra la partida!",
+                                          "¡y con ese último premio, {J} completa sus seis!")
+                                : v.elige("premioFinalN", "¡{J} se lleva {N}, los últimos que le quedaban, y cierra la partida!",
+                                          "¡con esos {N}, {J} completa sus seis premios!");
                         s = Texto.rellenar(s, "J", j, "N", Texto.premios(n));
                     } else if (n == 1) {
                         s = Texto.rellenar(v.elige("premio",
-                                "{J} se llevó su {O} premio",
-                                "{O} premio para {J}",
-                                "{J} sumó su {O} premio"), "J", j, "O", Texto.ordinal(despues));
+                                "{J} se lleva su {O} premio",
+                                "¡{O} premio para {J}!",
+                                "{J} suma su {O} premio"), "J", j, "O", Texto.ordinal(despues));
                     } else {
                         s = Texto.rellenar(v.elige("premios",
-                                "{J} se llevó {N} de golpe",
-                                "aquello valió {N} para {J}",
-                                "{J} cobró {N} de una vez"), "J", j, "N", Texto.premios(n));
+                                "¡{J} se lleva {N} de golpe!",
+                                "¡eso vale {N} para {J}!",
+                                "¡{J} cobra {N} de una vez!"), "J", j, "N", Texto.premios(n));
                     }
                     if (despues < 6 && v.probabilidad(0.5)) {
+                        String m;
                         if (despues == otro) {
-                            s += Texto.rellenar(", y el marcador quedaba igualado a {M}", "M", despues);
+                            m = Texto.rellenar("¡empate a {M} en el marcador!", "M", despues);
                         } else {
-                            s += Texto.rellenar(v.elige("marcador",
-                                    " y el marcador se puso {A} a {B}", ", con lo que el marcador quedaba {A} a {B}"),
+                            m = Texto.rellenar(v.elige("marcador",
+                                    "el marcador se pone {A} a {B}", "{A} a {B} en el marcador"),
                                     "A", despues, "B", otro);
                         }
+                        s = Texto.frase(s) + " " + Texto.frase(m);
                     }
                     frase(s, j);
                     break;
@@ -900,9 +924,11 @@ public class Narrador {
             case "subLineDraw": {
                 if (d.jugador() == null) return null;           // "- 7 drawn cards."
                 if (d.tiene("and")) {
-                    if (d.carta(0) != null) return "sacó a " + d.carta(0) + " de su mazo directamente a la banca";
-                    return "puso " + Texto.cantidad(d.num(0), "Pokémon", "Pokémon", false)
-                            + " de su mazo directamente en la banca" + entreParentesis(d.lista);
+                    if (d.carta(0) != null) return Texto.rellenar(v.elige("mazoBanca",
+                            "saca a {X} de su mazo directamente a la banca", "planta a {X} en la banca desde el mazo"), "X", d.carta(0));
+                    return Texto.rellenar(v.elige("mazoBancaN",
+                            "pone {N} de su mazo directamente en la banca", "saca {N} del mazo y los planta en la banca"),
+                            "N", Texto.cantidad(d.num(0), "Pokémon", "Pokémon", false)) + entreParentesis(d.lista);
                 }
                 if (d.carta(0) != null) {
                     if (actor.equals(turnoDe)) recien = d.carta(0);
@@ -911,29 +937,30 @@ public class Narrador {
                             && actor.equals(lista.get(i[0] + 1).jugador());
                     if (baraja) {
                         i[0]++;
-                        return "buscó " + objeto(d.carta(0)) + " en su mazo";
+                        return "busca " + objeto(d.carta(0)) + " en su mazo";
                     }
-                    return "robó " + d.carta(0);
+                    return v.elige("roboEfecto", "roba ", "se hace con ", "consigue ") + d.carta(0);
                 }
                 int n = d.datos.numeros.isEmpty() ? 1 : d.num(0);
-                return "robó " + Texto.cartas(n) + entreParentesis(d.lista);
+                return v.elige("roboN", "roba ", "saca ", "se lleva ") + Texto.cartas(n) + entreParentesis(d.lista);
             }
             case "drawAction":
                 return robo(d);
             case "subLineShuffleDeck":
-                return d.carta(0) != null ? "devolvió " + objeto(d.carta(0)) + " a su mazo" : "barajó su mazo";
+                return d.carta(0) != null ? "devuelve " + objeto(d.carta(0)) + " a su mazo"
+                        : v.elige("baraja", "baraja su mazo", "mezcla el mazo");
             case "subLineShuffleHand":
-                if (d.carta(0) != null) return "devolvió " + objeto(d.carta(0)) + " al mazo";
-                return "devolvió " + (d.datos.numeros.isEmpty() ? "una carta" : Texto.cartas(d.num(0))) + " al mazo";
+                if (d.carta(0) != null) return v.elige("devuelve1", "devuelve ", "manda de vuelta ") + objeto(d.carta(0)) + " al mazo";
+                return v.elige("devuelveN", "devuelve ", "manda de vuelta ", "mete ") + (d.datos.numeros.isEmpty() ? "una carta" : Texto.cartas(d.num(0))) + " al mazo";
             case "subLineDiscard":
             case "discardAction": {
                 if (d.ref(0) != null) {
                     String de = pokemon(d.ref(0), actor);
-                    if (d.carta(0) != null) return Texto.mayuscula(d.carta(0)) + " se fue al descarte desde " + de;
-                    return Texto.cartas(d.num(0)) + " " + dePokemon(d.ref(0), actor) + " acabaron en el descarte";
+                    if (d.carta(0) != null) return Texto.mayuscula(d.carta(0)) + " se va al descarte desde " + de;
+                    return Texto.cartas(d.num(0)) + " " + dePokemon(d.ref(0), actor) + " acaban en el descarte";
                 }
-                if (d.carta(0) != null) return "descartó " + objeto(d.carta(0));
-                return "descartó " + Texto.cartas(d.num(0)) + entreParentesis(d.lista);
+                if (d.carta(0) != null) return v.elige("descarta1", "descarta ", "tira al descarte ", "se deshace de ") + objeto(d.carta(0));
+                return v.elige("descartaN", "descarta ", "tira al descarte ", "se deshace de ") + Texto.cartas(d.num(0)) + entreParentesis(d.lista);
             }
             case "subLineAttach":
             case "attachEnergyAction": {
@@ -946,86 +973,92 @@ public class Narrador {
                     es.add(s.carta(0));
                     i[0]++;
                 }
-                return Texto.rellenar(v.elige("energiaEfecto", "unió {E} {P}", "cargó {E} en {Q}"),
+                return Texto.rellenar(v.elige("energiaEfecto", "une {E} {P}", "carga {E} en {Q}"),
                         "E", energias(es), "P", aPokemon(d.ref(0), actor), "Q", pokemon(d.ref(0), actor));
             }
             case "subLineEvolve":
                 if (d.tiene("active spot")) activo.put(actor, d.carta(1));
-                return "evolucionó a " + d.carta(0) + " en " + d.carta(1);
+                return Texto.rellenar(v.elige("evolucionEfecto", "evoluciona a {A} en {B}", "convierte a {A} en {B}"),
+                        "A", d.carta(0), "B", d.carta(1));
             case "subLineSwitch": {
                 astPokemon.Ref nuevo = d.ref(0), viejo = d.ref(1);
                 String dn = dueno(nuevo);
                 activo.put(dn, nuevo.carta);
                 if (!dn.equals(actor)) {
                     return Texto.rellenar(v.elige("forzar",
-                            "obligó a {O} a adelantar a su {X}", "forzó a {O} a sacar a {X} al puesto activo"),
+                            "obliga a {O} a adelantar a su {X}", "fuerza a {O} a sacar a {X} al puesto activo",
+                            "arrastra al {X} de {O} al puesto activo"),
                             "O", dn, "X", nuevo.carta);
                 }
                 if (viejo != null && viejo.carta.equals(nuevo.carta)) {
-                    return "cambió su " + nuevo.carta + " activo por otro de la banca";
+                    return "cambia su " + nuevo.carta + " activo por otro de la banca";
                 }
-                return "cambió a " + (viejo == null ? "su activo" : viejo.carta) + " por " + nuevo.carta
-                        + " en el puesto activo";
+                return Texto.rellenar(v.elige("cambio",
+                        "cambia a {V} por {N} en el puesto activo", "sube a {N} al puesto activo en lugar de {V}",
+                        "manda a {V} a la banca y adelanta a {N}"),
+                        "V", viejo == null ? "su activo" : viejo.carta, "N", nuevo.carta);
             }
             case "subLineMoveCard": {
                 String que = d.carta(0) != null ? objeto(d.carta(0)) : Texto.cartas(d.num(0));
-                if (d.tiene("hand")) return "recuperó " + que + " para su mano";
-                return "movió " + que + " a sus cartas de premio";
+                if (d.tiene("hand")) return Texto.rellenar(v.elige("recupera",
+                        "recupera {Q} para su mano", "vuelve a meter {Q} en la mano", "se devuelve {Q} a la mano"), "Q", que);
+                return "mueve " + que + " a sus cartas de premio";
             }
             case "subLineDamageCounters": {
                 int n = d.datos.numeros.isEmpty() ? 1 : d.num(0);
-                return "puso " + Texto.cantidad(n, "contador de daño", "contadores de daño", false)
-                        + " sobre " + pokemon(d.ref(0), actor);
+                return Texto.rellenar(v.elige("contadores", "pone {N} sobre {P}", "coloca {N} encima de {P}", "reparte {N} sobre {P}"),
+                        "N", Texto.cantidad(n, "contador de daño", "contadores de daño", false), "P", pokemon(d.ref(0), actor));
             }
             case "damageCounterAction": {
                 int n = d.num(0);
-                return Texto.causaEstado(d.datos.nombre) + " le hizo " + (10 * n) + " puntos de daño "
-                        + aPokemon(d.ref(0), null);
+                return Texto.rellenar(v.elige("estadoDano",
+                        "{C} le hace {D} puntos de daño {A}", "{C} le resta {D} puntos {A}", "{C} sigue haciendo efecto: {D} de daño {A}"),
+                        "C", Texto.causaEstado(d.datos.nombre), "D", 10 * n, "A", aPokemon(d.ref(0), null));
             }
             case "subLinePrizeOperations":
-                if (d.tiene("bottom")) return "colocó " + Texto.cartas(d.num(0)) + " en el fondo de su mazo";
-                return "barajó sus cartas de premio";
+                if (d.tiene("bottom")) return "coloca " + Texto.cartas(d.num(0)) + " en el fondo de su mazo";
+                return "baraja sus cartas de premio";
             case "subLineSpecialCondition":
-                if (d.tiene("longer")) return pokemon(d.ref(0), actor) + " dejó de estar " + Texto.estado(d.datos.nombre);
-                return pokemon(d.ref(0), actor) + " quedó " + Texto.estado(d.datos.nombre);
+                if (d.tiene("longer")) return pokemon(d.ref(0), actor) + " deja de estar " + Texto.estado(d.datos.nombre);
+                return pokemon(d.ref(0), actor) + v.elige("estado", " queda ", " está ahora ", " acaba ") + Texto.estado(d.datos.nombre);
             case "subLineDamage":
-                return pokemon(d.ref(0), actor) + " recibió " + d.num(0) + " puntos de daño";
+                return pokemon(d.ref(0), actor) + v.elige("recibe", " recibe ", " encaja ", " se come ") + d.num(0) + " puntos de daño";
             case "subLineDamagePrevented":
-                return "el daño " + aPokemon(d.ref(0), actor) + " quedó anulado";
+                return "el daño " + aPokemon(d.ref(0), actor) + " queda anulado";
             case "choiceSubLine":
-                return "eligió " + d.datos.nombre;
+                return v.elige("elige", "elige ", "se decide por ", "escoge ") + d.datos.nombre;
             case "healAction":
-                return pokemon(d.ref(0), actor) + " recuperó " + d.num(0) + " puntos de salud";
+                return pokemon(d.ref(0), actor) + v.elige("cura", " recupera ", " se cura ", " recobra ") + d.num(0) + " puntos de salud";
             case "activateAction":
-                return "se activó " + d.carta(0);
+                return "se activa " + d.carta(0);
             case "effectUsedAction":
-                return "se usó el efecto Tera " + dePokemon(d.ref(0), actor);
+                return "se usa el efecto Tera " + dePokemon(d.ref(0), actor);
             case "timeoutAction":
-                return "no actuó a tiempo";
+                return "no actúa a tiempo";
             case "endTurnAction":
-                return "pasó turno";
+                return "pasa turno";
             case "cardAddedHandAction":
-                return d.carta(0) != null ? "se llevó " + objeto(d.carta(0)) + " a la mano" : "añadió una carta a su mano";
+                return d.carta(0) != null ? "se lleva " + objeto(d.carta(0)) + " a la mano" : "añade una carta a su mano";
             case "playAction":
             case "playCardLine":
-                return "jugó " + d.carta(0);
+                return "juega " + d.carta(0);
             case "evolveAction":
-                return "evolucionó a " + d.carta(0) + " en " + d.carta(1);
+                return "evoluciona a " + d.carta(0) + " en " + d.carta(1);
             case "subLineDamageBreakdownHeader":
             case "damageBreakdownItem":
             case "cardBulletLine":
             case "mulliganRevealedHeader":
                 return null;
             case "koAction":
-                return pokemon(d.ref(0), null) + " cayó fuera de combate";
+                return pokemon(d.ref(0), null) + " cae fuera de combate";
             case "prizeAction":
-                return "se llevó " + Texto.premios(d.datos.numeros.isEmpty() ? 1 : d.num(0));
+                return "se lleva " + Texto.premios(d.datos.numeros.isEmpty() ? 1 : d.num(0));
             case "activeSpotUpdateAction":
-                return pokemon(d.ref(0), actor) + " pasó al puesto activo";
+                return pokemon(d.ref(0), actor) + " pasa al puesto activo";
             case "attackAction":
-                return "atacó con " + d.datos.nombre;
+                return "ataca con " + d.datos.nombre;
             case "abilityOrCardEffectAction":
-                return "usó " + d.datos.nombre;
+                return "usa " + d.datos.nombre;
             default:
                 return null;
         }
@@ -1043,7 +1076,7 @@ public class Narrador {
             for (String j : p.jugadores) if (premios.getOrDefault(j, 0) >= 6) ganador = j;
         }
         if (ganador == null) {
-            frases.add(Texto.frase("el registro termina aquí, sin que conste cómo acabó la partida"));
+            frases.add(Texto.frase("y aquí se corta la señal: el registro no recoge cómo acaba la partida"));
             cerrarParrafo();
             return;
         }
@@ -1052,33 +1085,33 @@ public class Narrador {
         String s;
         if (motivo == null || motivo.equals("ALL_PRIZE_CARDS_TAKEN") || motivo.equals("OPPONENT_TOOK_ALL_PRIZES")) {
             s = partidaDecidida
-                    ? v.elige("finPremios", "así, {G} ganó la partida por premios",
-                              "la victoria fue para {G}, que se llevó los seis premios",
-                              "{G} se impuso al completar sus seis premios")
-                    : "{G} se llevó todos sus premios y, con ellos, la victoria";
+                    ? v.elige("finPremios", "¡se acabó! {G} gana la partida por premios",
+                              "¡final! La victoria es para {G}, que se lleva los seis premios",
+                              "¡{G} se impone al completar sus seis premios!")
+                    : "¡{G} se lleva todos sus premios y, con ellos, la victoria!";
         } else if (motivo.equals("KNOCKED_OUT_ALL")) {
-            s = "{G} ganó la partida al dejar a {P} sin ningún Pokémon en juego";
+            s = "¡se acabó! {G} gana la partida al dejar a {P} sin ningún Pokémon en juego";
         } else if (motivo.equals("OPPONENT_CONCEDED") || motivo.equals("YOU_CONCEDED")) {
-            s = v.elige("finRendicion", "{P} acabó rindiéndose y la victoria fue para {G}",
-                    "la partida terminó con la rendición de {P}: {G} se llevó la victoria");
+            s = v.elige("finRendicion", "¡{P} se rinde! La victoria es para {G}",
+                    "¡y {P} tira la toalla! {G} se lleva la victoria");
         } else if (motivo.equals("KNOCKED_OUT_NO_BENCH") || motivo.equals("NO_BENCHED_POKEMON")) {
-            s = "{P} se quedó sin Pokémon en la banca para sustituir a su activo, y la victoria fue para {G}";
+            s = "¡{P} se queda sin Pokémon en la banca para sustituir a su activo! La victoria es para {G}";
         } else if (motivo.equals("DECK_OUT")) {
-            s = "{P} se quedó sin cartas en el mazo, y eso le dio la victoria a {G}";
+            s = "¡{P} se queda sin cartas en el mazo, y eso le da la victoria a {G}!";
         } else {
-            s = "la victoria fue para {G}";
+            s = "¡la victoria es para {G}!";
         }
         int nTurnos = p.turnos.size();
-        frases.add(Texto.frase(Texto.rellenar(s, "G", ganador, "P", perdedor == null ? "su rival" : perdedor)
-                + " tras " + nTurnos + (nTurnos == 1 ? " turno" : " turnos")));
+        frases.add(Texto.frase(Texto.rellenar(s, "G", ganador, "P", perdedor == null ? "su rival" : perdedor)));
+        frases.add(Texto.frase("han hecho falta " + nTurnos + (nTurnos == 1 ? " turno" : " turnos")));
         if (perdedor != null && (a > 0 || b > 0)) {
             frases.add(Texto.frase(Texto.rellenar(v.elige("marcadorFinal",
-                    "el marcador de premios quedó {A} a {B}",
-                    "en premios, la partida terminó {A} a {B}"), "A", a, "B", b)));
+                    "el marcador de premios se queda en {A} a {B}",
+                    "en premios, la partida termina {A} a {B}"), "A", a, "B", b)));
         }
         if (mayorDanoTexto != null && mayorDano >= 100) {
             frases.add(Texto.frase(Texto.rellenar(v.elige("mejorGolpe",
-                    "el golpe más fuerte fue {X}", "para el recuerdo quedó {X}"), "X", mayorDanoTexto)));
+                    "el golpe más fuerte de la tarde: {X}", "para el recuerdo queda {X}"), "X", mayorDanoTexto)));
         }
         cerrarParrafo();
     }
