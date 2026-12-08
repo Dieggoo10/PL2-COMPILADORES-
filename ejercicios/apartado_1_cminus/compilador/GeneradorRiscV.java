@@ -24,6 +24,8 @@ import org.antlr.v4.runtime.tree.ParseTreeProperty;
  * operación ya no queda ningún temporal libre, el primero se guarda en la
  * pila, el segundo se calcula en ese mismo temporal y el primero se
  * recupera en t6 justo antes de operar (apilarSiLleno / desapilar).
+ * 'pilaExtra' cuenta lo apilado así, para que en cada call sp quede
+ * alineado a 16 bytes (convenio de llamada de RISC-V).
  *
  * Optimizaciones (se desactivan con -O0):
  *  - plegado de constantes: una (sub)expresión cuyos operandos son todos
@@ -68,6 +70,7 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
 
     private final boolean optimizar;
     private int ocupados;           // temporales en uso
+    private int pilaExtra;          // bytes apilados de 4 en 4 por encima del marco
     private int etiquetas;          // contador para etiquetas únicas
     private Simbolo funcionActual;
     private boolean usaArrays;      // hace falta la rutina error_indice
@@ -122,6 +125,7 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
         comentario("no quedan temporales libres: " + t(a) + " se guarda en la pila");
         ins("addi", "sp, sp, -4");
         ins("sw", t(a) + ", 0(sp)");
+        pilaExtra += 4;
         liberar();
         return true;
     }
@@ -130,6 +134,7 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
     private String desapilar() {
         ins("lw", AUX + ", 0(sp)");
         ins("addi", "sp, sp, 4");
+        pilaExtra -= 4;
         return AUX;
     }
 
@@ -270,6 +275,7 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
     public Integer visitFunDeclaration(CMinusParser.FunDeclarationContext ctx) {
         Simbolo f = sem.simbolos.get(ctx);
         funcionActual = f;
+        pilaExtra = 0;
         int marco = f.tamanoMarco;
         String et = nombre(f.nombre);
 
@@ -790,20 +796,30 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
             if (enPila) {
                 ins("addi", "sp, sp, -4");
                 ins("sw", t(r) + ", 0(sp)");
+                pilaExtra += 4;
                 liberar();
             }
         }
         if (enPila) {
             for (int i = 0; i < n; i++) ins("lw", "a" + i + ", " + 4 * (n - 1 - i) + "(sp)");
             ins("addi", "sp, sp, " + 4 * n);
+            pilaExtra -= 4 * n;
         } else {
             for (int i = 0; i < n; i++) ins("mv", "a" + i + ", " + t(vivos + i));
         }
         ocupados = vivos;
-        // 2. Guardar los temporales en uso
+        // 2. Guardar los temporales en uso. Se reserva un bloque que, junto a
+        //    lo que ya haya apilado (pilaExtra), deje sp alineado a 16 bytes
+        //    en el call, como exige el convenio de llamada de RISC-V.
+        int reserva = 4 * vivos;
+        reserva += (16 - (pilaExtra + reserva) % 16) % 16;
+        if (reserva > 0) {
+            out.append(String.format("        %-7s %-15s# %s%n", "addi", "sp, sp, -" + reserva,
+                vivos > 0 ? "guardar temporales vivos (sp alineado a 16)" : "alinear sp a 16 bytes"));
+        }
         for (int i = 0; i < vivos; i++) {
-            ins("addi", "sp, sp, -4");
-            out.append(String.format("        %-7s %-15s# guardar temporal vivo%n", "sw", t(i) + ", 0(sp)"));
+            out.append(String.format("        %-7s %-15s# guardar temporal vivo%n", "sw",
+                t(i) + ", " + 4 * i + "(sp)"));
         }
         // 3. Llamar y recoger el resultado
         ins("call", nombre(f.nombre));
@@ -813,10 +829,11 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
             ins("mv", t(res) + ", a0");
         }
         // 4. Recuperar los temporales en orden inverso
-        for (int i = vivos - 1; i >= 0; i--) {
-            out.append(String.format("        %-7s %-15s# recuperar temporal%n", "lw", t(i) + ", 0(sp)"));
-            ins("addi", "sp, sp, 4");
+        for (int i = 0; i < vivos; i++) {
+            out.append(String.format("        %-7s %-15s# recuperar temporal%n", "lw",
+                t(i) + ", " + 4 * i + "(sp)"));
         }
+        if (reserva > 0) ins("addi", "sp, sp, " + reserva);
         return res;
     }
 }

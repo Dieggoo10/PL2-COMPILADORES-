@@ -71,7 +71,7 @@ direcciones bajas
 
 Tamaño = `8 + 4·(parámetros + escalares) + 4·(elementos de arrays locales)`, redondeado a 16. Cada función generada lleva en un comentario su marco y dónde está cada variable.
 
-**Expresiones y llamadas.** Cada subexpresión deja su valor en el siguiente temporal libre de `t0`…`t5`; `t6` se reserva como registro auxiliar (dirección de globales y de elementos de array, y operando recuperado de la pila). En una llamada: argumentos de izquierda a derecha en temporales, copia a `a0`–`a7`, se guardan en la pila los temporales vivos, `call`, `mv tK, a0`, y se recuperan. Si los argumentos no caben en los temporales libres, se apilan según se calculan y se cargan en `a0`–`a7` desde la pila. Los índices negativos saltan a `error_indice` (llamada 93, código 1).
+**Expresiones y llamadas.** Cada subexpresión deja su valor en el siguiente temporal libre de `t0`…`t5`; `t6` se reserva como registro auxiliar (dirección de globales y de elementos de array, y operando recuperado de la pila). En una llamada: argumentos de izquierda a derecha en temporales, copia a `a0`–`a7`, se guardan los temporales vivos en un bloque de la pila, `call`, `mv tK, a0`, y se recuperan. El bloque se redondea para que `sp` esté alineado a 16 bytes en cada `call`, como exige el convenio de llamada de RISC-V, aunque en ese momento haya operandos pasados a la pila (el generador lleva la cuenta de lo apilado; si no hay temporales vivos y la pila no está alineada, solo se reserva el relleno). Si los argumentos no caben en los temporales libres, se apilan según se calculan y se cargan en `a0`–`a7` desde la pila. Los índices negativos saltan a `error_indice` (llamada 93, código 1).
 
 **Sin límite de temporales.** Antes de calcular el operando derecho de una operación binaria (o el valor de una asignación a un elemento de array), si ya no queda ningún temporal libre, el operando izquierdo se guarda en la pila (`addi sp, sp, -4 ; sw tK, 0(sp)`) y su temporal queda libre. Justo antes de operar se recupera en `t6` (`lw t6, 0(sp) ; addi sp, sp, 4`). Así cualquier expresión, por muy anidada que esté, se puede compilar con seis temporales.
 
@@ -90,11 +90,11 @@ Tamaño = `8 + 4·(parámetros + escalares) + 4·(elementos de arrays locales)`,
 | `== !=` | entre dos numéricos (`int` o `char`) | solo entre dos `bool` |
 | `&&`, `||`, `!` | sí (distinto de 0 es cierto); el resultado es `bool` | sí |
 | condición de `if`, `while`, `for` | sí, como en C (`while (1)` vale) | sí |
-| asignación, argumento, `return` | `int` y `char` se mezclan libremente (no se trunca el valor) | solo se le puede asignar un `bool`, y un `bool` solo se puede asignar a un `bool` |
+| asignación, argumento, `return` | `int` y `char` se mezclan libremente (no se trunca el valor) | solo se le puede asignar un `bool`, y un `bool` solo se puede asignar a un `bool` (`output` admite los tres) |
 | índice de un array | sí | error |
 | argumento de un parámetro array | el tipo de los elementos tiene que coincidir (`char[]` no vale para `int[]`) | ídem |
 
-En resumen, `int` y `char` forman un único grupo de tipos numéricos, como en C, y `bool` es un tipo aparte con el que no se puede hacer aritmética. La única concesión es que cualquier valor sirve como condición.
+En resumen, `int` y `char` forman un único grupo de tipos numéricos, como en C, y `bool` es un tipo aparte con el que no se puede hacer aritmética. La única concesión es que cualquier valor sirve como condición. La prueba `pruebas_propias/error03_tipos.c` comprueba cada fila de la tabla.
 
 ## Nivel avanzado: `input()`
 
@@ -146,7 +146,7 @@ factorial_fin:                         factorial_fin:
 
 | Programa | ejecutadas `-O0` | ejecutadas optimizado | ahorro | estáticas |
 |---|---:|---:|---:|---|
-| prueba01 (con `a = 0`) | 261 | 261 | 0 % | 41 → 41 |
+| prueba01 | 261 | 261 | 0 % | 41 → 41 |
 | prueba02 | 84 | 65 | 23 % | 84 → 65 |
 | prueba03 | 103 | 100 | 3 % | 79 → 76 |
 | prueba04 | 122 | 120 | 2 % | 97 → 95 |
@@ -160,7 +160,7 @@ factorial_fin:                         factorial_fin:
 | ampliacion04 | 281 | 279 | 1 % | 157 → 156 |
 | ampliacion05 | 86 | 84 | 2 % | 105 → 103 |
 | propia01_indice_negativo | 34 | 29 | 15 % | 53 → 48 |
-| propia02_llamadas_anidadas | 336 | 328 | 2 % | 228 → 226 |
+| propia02_llamadas_anidadas | 334 | 326 | 2 % | 226 → 224 |
 | propia03_arrays | 19248 | 19240 | 0,04 % | 173 → 165 |
 | propia04_bloques | 228 | 213 | 7 % | 133 → 115 |
 
@@ -168,11 +168,11 @@ factorial_fin:                         factorial_fin:
 
 ## Pruebas
 
-Verificado ejecutando el código generado en un simulador RV32IM con las llamadas al sistema de Ripes. Todos terminan con código 0, salvo `propia01`, que debe terminar con código 1. Las salidas son las mismas con y sin `-O0`. **Falta probarlos en Ripes y sacar las capturas.**
+Verificado ejecutando el código generado en un simulador RV32IM con las llamadas al sistema de Ripes. Todos terminan con código 0, salvo `propia01`, que debe terminar con código 1. Las salidas son las mismas con y sin `-O0`. El simulador comprueba también que `sp` es múltiplo de 16 en cada `call`. **Falta probarlos en Ripes y sacar las capturas.**
 
 | Programa | Resultado | Salida |
 |---|---|---|
-| prueba01 | **Rechazado** (léxico, línea 5: `'\q'` no es un carácter válido) | con `a = 0;` (versión del material) da `0 1 1 2 3 5 8 13 21 34` |
+| prueba01 | Aceptado | `0 1 1 2 3 5 8 13 21 34` |
 | prueba02 | Aceptado | `14 20 12 2 41 14` |
 | prueba03 | Aceptado | `1 2 3 4` |
 | prueba04 | Aceptado | `49 9 2` |
@@ -203,6 +203,7 @@ Verificado ejecutando el código generado en un simulador RV32IM con las llamada
 | propia04_bloques | Aceptado (bloques anidados, división negativa) | `3 2 1 8 10 -1 -1` |
 | error01_varios | Rechazado con 15 errores semánticos distintos | |
 | error02_main | Rechazado: `main` con parámetros | |
+| error03_tipos | Rechazado con 13 errores: mezclas de tipos con `bool` y array demasiado grande | |
 
 Además se ha probado (sin dejarlo en `pruebas_propias/`):
 - expresiones muy anidadas con arrays y llamadas, que obligan a pasar temporales a la pila;
@@ -211,6 +212,7 @@ Además se ha probado (sin dejarlo en `pruebas_propias/`):
 
 ## Limitaciones conocidas
 
+- Un array tiene como mucho 1 048 576 elementos (4 MiB); si se declara uno más grande se da un error semántico.
 - Como mucho 8 parámetros por función (los que caben en `a0`–`a7`); con más se da un error semántico.
 - `input()` lee como mucho 16 caracteres por línea y no avisa si lo escrito no es un número (devuelve lo que haya podido leer, o 0).
 - Nombres de variables o funciones que coinciden con un registro o una instrucción (`ra`, `sp`, `add`...) se emiten con `_` al final para no confundir al ensamblador.

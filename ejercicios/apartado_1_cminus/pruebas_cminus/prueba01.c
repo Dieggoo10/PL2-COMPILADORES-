@@ -2,7 +2,7 @@
 void main(void)
 {
     int a; int b; int t; int i;
-    a = '\q';
+    a = 0;
     b = 1;
     i = 0;
     while (i < 10) {

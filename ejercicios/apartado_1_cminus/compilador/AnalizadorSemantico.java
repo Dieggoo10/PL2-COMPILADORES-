@@ -37,7 +37,34 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
         this.tabla = new TablaSimbolos(volcarTabla);
     }
 
+    /** Tamaño máximo de un array (4 MiB): así 4 * tamaño nunca desborda un int. */
+    static final int MAX_ELEMENTOS = 1 << 20;
+
     private void error(int linea, String msg) { errores.semantico(linea, msg); }
+
+    // ------------------------------------------------------------------
+    // Reglas de mezcla de tipos (tabla del README)
+    // int y char son numéricos y se mezclan libremente; bool es aparte.
+    // ERROR y VOID no se comprueban (ya han dado su propio error).
+    // ------------------------------------------------------------------
+
+    private static boolean comprobable(Tipo t) { return t != Tipo.ERROR && t != Tipo.VOID; }
+
+    /** Operando de + - * / % - < <= > >= o índice: no puede ser bool. */
+    private void numerico(Tipo t, ParserRuleContext e, String donde) {
+        if (t == Tipo.BOOL) {
+            error(linea(e), donde + " no admite valores bool (" + e.getText() + ")");
+        }
+    }
+
+    /** Asignación, argumento o return: un bool solo con otro bool. */
+    private void asignable(Tipo destino, Tipo origen, ParserRuleContext e, String donde) {
+        if (!comprobable(destino) || !comprobable(origen)) return;
+        if ((destino == Tipo.BOOL) != (origen == Tipo.BOOL)) {
+            error(linea(e), donde + ": no se puede usar un valor " + origen
+                + " donde se espera " + destino + " (" + e.getText() + ")");
+        }
+    }
 
     private static int linea(ParserRuleContext ctx) { return ctx.getStart().getLine(); }
 
@@ -115,6 +142,10 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
             s.tamano = numero(ctx.NUM().getSymbol());
             if (s.tamano <= 0) {
                 error(id.getLine(), "el array " + id.getText() + " debe tener al menos un elemento");
+                s.tamano = 1;
+            } else if (s.tamano > MAX_ELEMENTOS) {
+                error(id.getLine(), "el array " + id.getText() + " es demasiado grande (máximo "
+                    + MAX_ELEMENTOS + " elementos)");
                 s.tamano = 1;
             }
         }
@@ -234,10 +265,13 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
     @Override
     public Tipo visitReturnStmt(CMinusParser.ReturnStmtContext ctx) {
         if (ctx.expression() != null) {
-            valor(visit(ctx.expression()), ctx.expression());
+            Tipo t = valor(visit(ctx.expression()), ctx.expression());
             if (funcionActual.tipo == Tipo.VOID) {
                 error(linea(ctx), "la función " + funcionActual.nombre
                     + " es void y no puede devolver un valor");
+            } else {
+                asignable(funcionActual.tipo, t, ctx.expression(),
+                    "return de " + funcionActual.nombre);
             }
         } else if (funcionActual.tipo != Tipo.VOID) {
             error(linea(ctx), "la función " + funcionActual.nombre
@@ -254,7 +288,8 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
     public Tipo visitExpression(CMinusParser.ExpressionContext ctx) {
         if (ctx.var() == null) return visit(ctx.logicalOrExpression());
         Tipo destino = visit(ctx.var());
-        valor(visit(ctx.expression()), ctx.expression());
+        Tipo origen = valor(visit(ctx.expression()), ctx.expression());
+        asignable(destino, origen, ctx.expression(), "asignación a " + ctx.var().getText());
         return destino;
     }
 
@@ -275,29 +310,46 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
     @Override
     public Tipo visitSimpleExpression(CMinusParser.SimpleExpressionContext ctx) {
         if (ctx.relop() == null) return visit(ctx.additiveExpression(0));
-        for (var e : ctx.additiveExpression()) valor(visit(e), e);
+        String op = ctx.relop().getText();
+        var izq = ctx.additiveExpression(0);
+        var der = ctx.additiveExpression(1);
+        Tipo ti = valor(visit(izq), izq);
+        Tipo td = valor(visit(der), der);
+        if (op.equals("==") || op.equals("!=")) {
+            if (comprobable(ti) && comprobable(td) && (ti == Tipo.BOOL) != (td == Tipo.BOOL)) {
+                error(linea(ctx), "el operador " + op + " compara dos numéricos o dos bool, no "
+                    + ti + " con " + td + " (" + ctx.getText() + ")");
+            }
+        } else {
+            numerico(ti, izq, "el operador " + op);
+            numerico(td, der, "el operador " + op);
+        }
         return Tipo.BOOL;
     }
 
     @Override
     public Tipo visitAdditiveExpression(CMinusParser.AdditiveExpressionContext ctx) {
         if (ctx.term().size() == 1) return visit(ctx.term(0));
-        for (var e : ctx.term()) valor(visit(e), e);
+        for (var e : ctx.term()) numerico(valor(visit(e), e), e, "la suma o resta");
         return Tipo.INT;
     }
 
     @Override
     public Tipo visitTerm(CMinusParser.TermContext ctx) {
         if (ctx.unaryExpression().size() == 1) return visit(ctx.unaryExpression(0));
-        for (var e : ctx.unaryExpression()) valor(visit(e), e);
+        for (var e : ctx.unaryExpression()) {
+            numerico(valor(visit(e), e), e, "la multiplicación, división o módulo");
+        }
         return Tipo.INT;
     }
 
     @Override
     public Tipo visitUnaryExpression(CMinusParser.UnaryExpressionContext ctx) {
         if (ctx.factor() != null) return visit(ctx.factor());
-        valor(visit(ctx.unaryExpression()), ctx.unaryExpression());
-        return ctx.op.getText().equals("!") ? Tipo.BOOL : Tipo.INT;
+        Tipo t = valor(visit(ctx.unaryExpression()), ctx.unaryExpression());
+        if (ctx.op.getText().equals("!")) return Tipo.BOOL;
+        numerico(t, ctx.unaryExpression(), "el menos unario");
+        return Tipo.INT;
     }
 
     @Override
@@ -319,7 +371,10 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
         String nombre = ctx.ID().getText();
         int lin = ctx.ID().getSymbol().getLine();
         boolean indexada = ctx.expression() != null;
-        if (indexada) valor(visit(ctx.expression()), ctx.expression());
+        if (indexada) {
+            numerico(valor(visit(ctx.expression()), ctx.expression()), ctx.expression(),
+                "el índice de " + nombre);
+        }
 
         Simbolo s = tabla.buscar(nombre);
         if (s == null) {
@@ -370,7 +425,11 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
             if (p != null && p.esArray) {
                 comprobarArgumentoArray(a, f, i + 1);
             } else {
-                valor(visit(a), a);
+                Tipo t = valor(visit(a), a);
+                // output admite int, char y bool (ver README)
+                if (p != null && !f.predefinida) {
+                    asignable(p.tipo, t, a, "argumento " + (i + 1) + " de " + nombre);
+                }
             }
         }
         return f.tipo;
@@ -392,6 +451,10 @@ public class AnalizadorSemantico extends CMinusBaseVisitor<Tipo> {
             error(linea(a), s.nombre + " es una función y no puede usarse como variable");
         } else if (!s.esArray) {
             error(linea(a), msg + " y " + s.nombre + " no lo es");
+        } else if (s.tipo != f.parametros.get(n - 1).tipo) {
+            error(linea(a), "el argumento " + n + " de " + f.nombre + " debe ser un array de "
+                + f.parametros.get(n - 1).tipo + " y " + s.nombre + " es de " + s.tipo);
+            simbolos.put(v, s);
         } else {
             simbolos.put(v, s);
         }
