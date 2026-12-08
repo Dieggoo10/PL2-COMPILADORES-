@@ -214,3 +214,103 @@ Además se ha probado (sin dejarlo en `pruebas_propias/`):
 - Como mucho 8 parámetros por función (los que caben en `a0`–`a7`); con más se da un error semántico.
 - `input()` lee como mucho 16 caracteres por línea y no avisa si lo escrito no es un número (devuelve lo que haya podido leer, o 0).
 - Nombres de variables o funciones que coinciden con un registro o una instrucción (`ra`, `sp`, `add`...) se emiten con `_` al final para no confundir al ensamblador.
+
+---
+
+# Traductor de logs de Pokémon TCG Live a crónica (PL2, Apartado 2)
+
+Carpeta `ejercicios/apartado_2_pokemontcg/traductor/`. Recibe un log de partida, lo analiza con la gramática de la PL1 (`gramaticas/PokemonTCG.g4`, **sin cambios**) y, si es correcto, escribe la partida en prosa. Si el log tiene errores léxicos o sintácticos, los muestra con su línea y no traduce.
+
+**Estilo elegido: crónica**, en **castellano**, en pasado y tercera persona, como la sección de deportes de un periódico. Los nombres de cartas, ataques y jugadores se mantienen como en el log; los tipos de energía (Grass, Fire...) se traducen porque no son nombres de cartas.
+
+## Compilar y ejecutar
+
+```bat
+compilar.bat                                      :: Windows: genera el parser (generado\) y compila (clases\)
+traducir.bat ..\logs_tcg_live\partida_6.txt       :: crónica por pantalla (semilla 1)
+traducir.bat ..\logs_tcg_live\partida_6.txt -semilla 7
+traducir.bat ..\logs_tcg_live\partida_6.txt -semilla 7 -o cronica.txt
+```
+
+En macOS / Linux: `sh compilar.sh` y `sh traducir.sh log.txt [-semilla N] [-o salida.txt]`. La misma semilla da siempre el mismo texto; semillas distintas dan textos distintos (en las partidas de prueba, entre la semilla 1 y la 2 coinciden alrededor del 10–15 % de las frases).
+
+## Ficheros
+
+| Fichero | Qué hace |
+|---|---|
+| `Traductor.java` | `main`: análisis léxico y sintáctico (con `erroresPokemon` de la PL1), construcción de la partida y narración. Opciones `-semilla` y `-o`. |
+| `Partida.java` | Recorre el árbol de ANTLR y construye la partida: preparación, lista de turnos con sus eventos y final. Los datos de cada línea los extrae `constructorAst.extraer` de la PL1. |
+| `Narrador.java` | Pasa de los eventos al texto: plantillas, agrupación de acciones, referencias y estado de la partida. |
+| `Variador.java` | Elección de plantillas con semilla y sin repeticiones cercanas. |
+| `Texto.java` | Castellano: números en letra, concordancia, enumeraciones ("A, B y C", "y" → "e"), ordinales, mayúsculas. |
+| `ejemplos/` | Crónicas generadas: `prueba_profe_1` (el `DrCompiler_Log_1` del material) con las semillas 1 y 2, `prueba_profe_2` y `partida_6`. |
+
+Se reutilizan de la PL1, sin modificarlos, `astPokemon.java`, `constructorAst.java` y `erroresPokemon.java` (los scripts los compilan desde `../gramaticas/`).
+
+## Diseño
+
+**1. Del árbol a la partida** (`Partida.desdeArbol`). Se recorre el árbol sintáctico: `setupSection` da la preparación, cada `turnSection` un turno y `endSection` el final (el motivo sale del primer token: `OPPONENT_CONCEDED`, `DECK_OUT`...). Las reglas envoltorio (`turnAction`, `subLine`, `setupLine`) se atraviesan hasta llegar a la línea concreta, y cada línea se convierte en un **evento** con el nombre de su regla y sus datos (jugadores, cartas, Pokémon con su dueño, números, nombre del ataque). Además:
+- Las sub-líneas (las que empiezan por `-`) son efectos de la línea anterior y se cuelgan de ella como *detalles*: el `- DudeJaden drew 8 cards.` pertenece al `played Lillie's Determination.`.
+- Las listas `• A, B, C` se cuelgan del evento al que detallan, y el desglose del daño del ataque al que pertenece.
+- La revisión entre turnos (`Pokémon Checkup`) es un evento con sus líneas dentro.
+- Se anota la clase de cada carta (Pokémon, partidario, objeto, herramienta, estadio, energía) mirando la regla de `cardName`, para escribir "bajó **a** Riolu" pero "usó Ultra Ball" o "desplegó el estadio Full Metal Lab".
+- Los nombres de jugador con basura de codificación (`áZeredev`) se unifican con el jugador conocido.
+
+**2. De la partida al texto** (`Narrador`). Un párrafo de introducción (sorteo, mulligans, manos iniciales y Pokémon colocados), un párrafo por turno y un cierre con el ganador, cómo ganó (premios, rendición, sin banca, mazo agotado, sin Pokémon en juego), el número de turnos, el marcador de premios y el golpe más fuerte. Dentro de un turno, cada evento se convierte en:
+- una **acción**: una cláusula que empieza por el verbo y tiene un jugador como sujeto ("bajó a Riolu a la banca");
+- o una **frase completa** (ataques, K.O., premios, cambios forzados del activo).
+
+Las acciones seguidas del mismo jugador se juntan en una frase de hasta tres ("robó Night Stretcher, unió una Basic Fighting Energy a su Riolu e hizo evolucionar a Riolu en Mega Lucario ex"). Si el sujeto es el mismo que el de la frase anterior, no se repite y se pone un conector ("Después,", "A continuación,", "Acto seguido,"...).
+
+**Estado de la partida.** El narrador lleva la cuenta de los premios de cada jugador, los Pokémon derribados, el Pokémon activo de cada uno, el mayor daño visto y quién perdió un Pokémon en el turno anterior. Con eso elige la expresión según el contexto:
+
+| Situación | Ejemplo |
+|---|---|
+| Daño bajo (≤ 50), medio o alto (≥ 200) | "apenas 20 puntos de daño" / "130 de daño" / "nada menos que 270 puntos de daño" |
+| Nuevo récord de daño | "..., el golpe más fuerte de la partida hasta ese momento" |
+| K.O. normal, del Pokémon atacado o decisivo | "cayó fuera de combate" / "el golpe lo dejó fuera de combate" / "fue el golpe definitivo" |
+| Premio: el n-ésimo, varios a la vez o el último | "segundo premio para DudeJaden" / "aquello valió tres premios" / "se llevó su último premio y cerró la partida" |
+| Marcador al empezar el turno | "Con el marcador en contra (0 a 2 en premios), ..." / "Dominando por 4 premios a 0, ..." |
+| Pokémon perdido en el turno anterior | "Tras perder a Mega Lucario ex, DudeJaden..." |
+| Pase de turno sin ataque | "y pasó turno sin atacar" (solo si en el turno no hubo ataque) |
+
+## Variación y naturalidad
+
+- **Plantillas.** Cada tipo de acción tiene varias (de 2 a 5). `Variador.elige(clave, opciones...)` elige una al azar con un `Random` inicializado con la semilla. Para no repetirse:
+  - recuerda las últimas usadas de cada clave y no las repite mientras queden otras;
+  - evita que las últimas elecciones de cualquier tipo empiecen por el mismo verbo ("recurrió a X... recurrió a Y").
+- **Agrupar y omitir.**
+  - Las energías unidas seguidas se juntan por Pokémon ("le dio dos Basic Fighting Energy a su Makuhita").
+  - Los Pokémon bajados a la banca seguidos van en una enumeración, y las cartas repetidas se cuentan ("a dos Frillish").
+  - Una carta jugada se cuenta con sus efectos tras dos puntos ("jugó Lillie's Determination: devolvió tres cartas al mazo y robó ocho cartas").
+  - Una búsqueda en el mazo seguida de barajar se cuenta como "buscó X" (o "usó Ultra Ball para buscar a Riolu en su mazo").
+  - Se omiten: barajar el mazo cuando hay otros efectos, la carta de premio que va a la mano, las cartas que se descartan con un Pokémon derribado, el "Is now in the Active Spot" ya dicho por un Switch, y las listas de más de tres cartas.
+  - Los efectos que afectan al rival van con su propio sujeto ("..., mientras que DrCompiler devolvió siete cartas al mazo y robó cuatro cartas").
+- **Referencias.**
+  - "su Mega Lucario ex" cuando el dueño es el sujeto, "el Makuhita de DrCompiler" si es del rival.
+  - Pronombres cuando la carta se acaba de nombrar: "con Fighting Gong se hizo con Riolu **y lo bajó** a la banca", "buscó Lillie's Determination... **la jugó** de inmediato".
+  - A veces "su rival" en lugar del nombre.
+- **Corrección.**
+  - Concordancia de número ("una carta" / "tres cartas", "un mulligan", "su tercer premio").
+  - Contracciones ("al", "del").
+  - Enumeraciones con "y" / "e".
+  - Mayúscula al principio y punto al final de cada frase.
+
+**Cobertura.** Todos los tipos de línea de la gramática tienen traducción, incluido el desglose del daño ("160 de daño (130 de base y 30 más de Premium Power Pro)"), la debilidad y la resistencia, el veneno en la revisión entre turnos, las curaciones, el efecto Tera, las herramientas activadas, el daño anulado, los contadores de daño, la elección de ataque ("Night Joker (eligiendo Shred)"), el tiempo agotado y todos los finales.
+
+**Fidelidad.** El narrador solo cuenta lo que dice el log:
+- Si una línea no dice de quién es un Pokémon, se nombra sin posesivo, para no suponer el dueño.
+- Si el log no trae la línea final, el ganador se deduce solo si alguien ha tomado los seis premios. Si no, se dice que el registro no recoge el desenlace.
+
+## Pruebas
+
+Se han traducido con tres semillas los 19 logs de `logs_tcg_live/` y los dos del material, sin errores. Las crónicas se han revisado a mano y también automáticamente: sin marcadores sin rellenar, "de el", dobles espacios ni puntuación duplicada. Los logs de `logs_de_error/` se rechazan con su error, salvo `log_e_5_ok.txt`, que es correcto y se traduce.
+
+## Limitaciones
+
+- Solo hay un estilo (crónica) y un idioma (castellano).
+- El traductor no conoce los efectos de las cartas: cuenta lo que dice el log, así que no explica por qué pasa algo (por ejemplo, por qué un Pokémon recibe daño).
+- Las cartas robadas por el rival casi nunca aparecen en el log (solo "drew a card"), así que solo se cuentan.
+- Los turnos con muchas acciones dan párrafos largos: se agrupa, pero no se resume más allá de lo descrito.
+- El pronombre de las cartas de entrenador ("la jugó") supone que se habla de "la carta"; los Pokémon van en masculino ("quedó envenenado").
+- Al usar la gramática de la PL1, los nombres de cartas son una lista cerrada: un log con cartas que no estén en ella se rechaza en el análisis léxico.
