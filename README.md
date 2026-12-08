@@ -10,7 +10,7 @@ Cada carpeta tiene los mismos scripts en las dos versiones:
 |---|---|---|---|
 | `ejercicios/apartado_1_cminus/compilador/` | `compilar.bat` | `compilar.sh` | Compilar el compilador (una vez, y cada vez que cambie su código) |
 | | `cminus.bat` | `cminus.sh` | Compilar un programa C− a `.s` |
-| | `probar.bat` | `probar.sh` | Compilar todas las baterías en `salida/` |
+| | `probar.bat` | `probar.sh` | Compilar las cuatro baterías de prueba en `salida/` |
 | `ejercicios/apartado_2_pokemontcg/traductor/` | `compilar.bat` | `compilar.sh` | Compilar el traductor (una vez, y cada vez que cambie su código) |
 | | `traducir.bat` | `traducir.sh` | Traducir un log a retransmisión |
 
@@ -18,7 +18,7 @@ Cada carpeta tiene los mismos scripts en las dos versiones:
 
 La salida de los programas RISC-V (apartado 1) **no sale en la terminal de VS Code**, sino en la consola de Ripes:
 
-1. Abrir https://ripes.dk.
+1. Abrir https://ripes.me.
 2. Pulsar el icono del procesador (chip, arriba a la izquierda) y elegir uno de 32 bits **con la extensión M** (RV32IM), por ejemplo *Single-cycle processor*. Sin la M, `mul`, `div` y `rem` dan error.
 3. Pestaña **Editor**, *Input type: Assembly*. Pegar el contenido del `.s` en el panel izquierdo (en VS Code: abrir el `.s`, `Ctrl+A` / `Cmd+A` y copiar), o abrirlo con *File → Load Program*. Si no sale nada en rojo, se ha ensamblado bien.
 4. Pulsar **Run** (⏩). La salida aparece en la **consola** de abajo. `Program exited with code: 0` lo escribe Ripes y no forma parte de la salida.
@@ -66,7 +66,7 @@ Debe terminar con `Compilador listo.` Crea las carpetas `generado/` y `clases/` 
 | Sin optimizaciones | `.\cminus.bat -O0 ..\pruebas_cminus\prueba02.c sinopt.s` | `sh cminus.sh -O0 ../pruebas_cminus/prueba02.c sinopt.s` |
 | Mostrando la tabla de símbolos | `.\cminus.bat -tabla ..\pruebas_semanticas\semantica01.c` | `sh cminus.sh -tabla ../pruebas_semanticas/semantica01.c` |
 | Todos los `.c` de una carpeta | `.\cminus.bat ..\pruebas_cminus salida` | `sh cminus.sh ../pruebas_cminus salida` |
-| Todas las baterías en `salida/` | `.\probar.bat` | `sh probar.sh` |
+| Las cuatro baterías (`pruebas_cminus`, `pruebas_semanticas`, `pruebas_ampliaciones` y `pruebas_propias`) en `salida/` | `.\probar.bat` | `sh probar.sh` |
 
 En la terminal sale `Programa ACEPTADO. Código generado en …` o, si hay errores, cada uno con su línea (`Error semántico (línea 6): la variable b no está declarada`) y `Programa RECHAZADO`, sin generar `.s`.
 
@@ -87,7 +87,20 @@ Comprobaciones recomendadas:
 
 **Medir las optimizaciones:** compilar el mismo programa con y sin `-O0` (por ejemplo `prueba02.c` → `opt.s` y `sinopt.s`), ejecutar los dos en Ripes y comparar *Instructions retired*.
 
-**Probar `input()`:** crear un `.c` con `a = input(); b = input(); output(a + b);`, compilarlo y ejecutarlo en Ripes. La consola de Ripes espera a que se escriba un número y se pulse Enter.
+**Probar `input()`:** crear un `.c` con
+
+```c
+void main(void)
+{
+    int a;
+    int b;
+    a = input();
+    b = input();
+    output(a + b);
+}
+```
+
+compilarlo y ejecutarlo en Ripes. La consola de Ripes espera a que se escriba un número y se pulse Enter.
 
 ## Apartado 2: traductor de logs a retransmisión
 
@@ -110,7 +123,7 @@ Debe terminar con `Traductor listo.`
 | Guardarla en un fichero | `.\traducir.bat ..\logs_tcg_live\prueba_profe_1.txt -semilla 2 -o retransmision.txt` | `sh traducir.sh ../logs_tcg_live/prueba_profe_1.txt -semilla 2 -o retransmision.txt` |
 | Un log con errores (no se traduce) | `.\traducir.bat ..\logs_de_error\log_e_6_ee.txt` | `sh traducir.sh ../logs_de_error/log_e_6_ee.txt` |
 
-Los logs están en `../logs_tcg_live/` (`prueba_profe_1.txt`, `prueba_profe_2.txt`, `partida_1.txt` … `partida_16.txt`) y en `../logs_de_error/`. La misma semilla da siempre el mismo texto. Con un log erróneo se muestran los errores con su línea y `LOG RECHAZADO: no se traduce.`
+Los logs están en `../logs_tcg_live/` (`prueba_profe_1.txt`, `prueba_profe_2.txt`, `prueba_z.txt`, `partida_1.txt` … `partida_16.txt`) y en `../logs_de_error/`. La misma semilla da siempre el mismo texto. Con un log erróneo se muestran los errores con su línea y `LOG RECHAZADO: no se traduce.`
 
 Para ver los distintos finales: `partida_14` (rendición), `partida_16` (mazo agotado), `partida_8` y `partida_9` (sin Pokémon en la banca), `partida_5` (todos los Pokémon del rival K.O.), `partida_6` (premios).
 
