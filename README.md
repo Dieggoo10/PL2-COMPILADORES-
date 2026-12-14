@@ -280,7 +280,7 @@ factorial_fin:                         factorial_fin:
 
 ## Pruebas
 
-Verificado ejecutando el código generado en un simulador RV32IM con las llamadas al sistema de Ripes. Todos terminan con código 0, salvo `propia01`, que debe terminar con código 1. Las salidas son las mismas con y sin `-O0`. El simulador comprueba también que `sp` es múltiplo de 16 en cada `call`. **Falta probarlos en Ripes y sacar las capturas.**
+Verificado ejecutando el código generado en un simulador RV32IM con las llamadas al sistema de Ripes. Todos terminan con código 0, salvo `propia01`, que debe terminar con código 1. Las salidas son las mismas con y sin `-O0`. El simulador comprueba también que `sp` es múltiplo de 16 en cada `call`.
 
 | Programa | Resultado | Salida |
 |---|---|---|

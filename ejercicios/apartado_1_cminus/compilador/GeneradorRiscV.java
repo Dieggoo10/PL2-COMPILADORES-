@@ -98,7 +98,18 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
 
     private void etiqueta(String e) { out.append(e).append(":\n"); }
 
-    private void comentario(String c) { out.append("        # ").append(c).append('\n'); }
+    private void comentario(String c) { out.append("        # ").append(equilibrado(c)).append('\n'); }
+
+    /**
+     * Ripes puede negarse a ensamblar una línea cuyo comentario deja un
+     * paréntesis sin cerrar (pasa al recortar el fuente a 70 caracteres o con
+     * el literal '('). Si no cuadran, se cambian por corchetes.
+     */
+    private static String equilibrado(String c) {
+        long abre = c.chars().filter(ch -> ch == '(').count();
+        long cierra = c.chars().filter(ch -> ch == ')').count();
+        return abre == cierra ? c : c.replace('(', '[').replace(')', ']');
+    }
 
     private String t(int k) { return "t" + k; }
 
@@ -280,8 +291,8 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
         String et = nombre(f.nombre);
 
         out.append("\n# ---------------------------------------------------------------\n");
-        out.append("# ").append(fuente(ctx.typeSpecifier())).append(' ').append(f.nombre)
-           .append('(').append(fuente(ctx.params())).append(")\n");
+        out.append("# ").append(equilibrado(fuente(ctx.typeSpecifier()) + " " + f.nombre
+           + "(" + fuente(ctx.params()) + ")")).append('\n');
         out.append("# Marco de ").append(marco).append(" bytes");
         if (!f.parametros.isEmpty()) out.append("; parámetros:");
         for (Simbolo p : f.parametros) out.append(' ').append(p.nombre).append('=').append(p.desplazamiento).append("(s0)");
@@ -585,7 +596,8 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
             ins("li", t(r) + ", " + Integer.parseInt(ctx.NUM().getText()));
         } else if (ctx.CHAR_LITERAL() != null) {
             String lit = ctx.CHAR_LITERAL().getText();
-            out.append(String.format("        %-7s %-15s# %s%n", "li", t(r) + ", " + codigoCaracter(lit), lit));
+            out.append(String.format("        %-7s %-15s# %s%n", "li", t(r) + ", " + codigoCaracter(lit),
+            lit.equals("'('") || lit.equals("')'") ? "carácter paréntesis" : lit));
         } else {
             ins("li", t(r) + ", " + (ctx.TRUE() != null ? 1 : 0));
         }
@@ -661,7 +673,7 @@ public class GeneradorRiscV extends CMinusBaseVisitor<Integer> {
     /** Carga en un temporal nuevo el valor ya calculado de una expresión constante. */
     private int cargarConstante(ParserRuleContext ctx, int valor) {
         int r = nuevo(ctx);
-        out.append(String.format("        %-7s %-15s# plegado: %s%n", "li", t(r) + ", " + valor, fuente(ctx)));
+        out.append(String.format("        %-7s %-15s# plegado: %s%n", "li", t(r) + ", " + valor, equilibrado(fuente(ctx))));
         return r;
     }
 

@@ -47,8 +47,8 @@
 #      s0 -  8 : s0 del llamador
 #      s0 - 12 : n   (parámetro, de a0)
 #      s0 - 16 : (relleno)                <- sp
-#      (debajo, bloques de 16 bytes con los temporales guardados
-#       durante las llamadas)
+#      debajo: bloques de 16 bytes con los temporales guardados
+#      durante las llamadas
 
         .text
         call main               # arranque: llamar a main...
