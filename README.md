@@ -334,7 +334,7 @@ Además se ha probado (sin dejarlo en `pruebas_propias/`):
 
 # Traductor de logs de Pokémon TCG Live a retransmisión (PL2, Apartado 2)
 
-Carpeta `ejercicios/apartado_2_pokemontcg/traductor/`. Recibe un log de partida, lo analiza con la gramática de la PL1 (`gramaticas/PokemonTCG.g4`, **sin cambios**) y, si es correcto, escribe la partida en prosa. Si el log tiene errores léxicos o sintácticos, los muestra con su línea y no traduce.
+Carpeta `ejercicios/apartado_2_pokemontcg/traductor/`. Recibe un log de partida, lo analiza con la gramática de la PL1 (`gramaticas/PokemonTCG.g4`, con las correcciones descritas en [Correcciones de la PL1](#correcciones-de-la-gramática-de-la-pl1)) y, si es correcto, escribe la partida en prosa. Si el log tiene errores léxicos o sintácticos, los muestra con su línea y no traduce.
 
 **Estilo elegido: retransmisión**, en **castellano**: la partida narrada en directo, en presente, con el ritmo y las exclamaciones de un comentarista deportivo. Las exclamaciones se reservan para lo importante (golpes fuertes, K.O., premios, evoluciones a Mega o ex, inicio de algunos turnos y el final), para que no pierdan fuerza. Los nombres de cartas, ataques y jugadores se mantienen como en el log; los tipos de energía (Grass, Fire...) se traducen porque no son nombres de cartas.
 
@@ -414,6 +414,18 @@ Las acciones seguidas del mismo jugador se juntan en una frase de hasta tres ("r
 ## Pruebas
 
 Se han traducido con tres semillas los 19 logs de `logs_tcg_live/` y los dos del material, sin errores. Los textos se han revisado a mano y también automáticamente: sin marcadores sin rellenar, "de el", dobles espacios ni puntuación duplicada. Los logs de `logs_de_error/` se rechazan con su error, salvo `log_e_5_ok.txt`, que es correcto y se traduce.
+
+
+## Correcciones de la gramática de la PL1
+
+Al revisar la PL1 el profesor indicó que el analizador de Pokémon rechazaba el nombre `ÈricTwo`, no reconocía dos finales de partida y rechazaba 2 de sus 14 partidas. Se han corregido en `gramaticas/PokemonTCG.g4` (y regenerado el analizador de `gramaticas/`):
+
+| Problema | Causa | Corrección |
+|---|---|---|
+| Nombres con letras como `È`, `Ñ` o `ç` se rechazaban | `ID: [á-úa-zA-Z0-9_]+` solo admitía vocales acentuadas en minúscula | `ID: [\p{L}\p{N}_]+`: cualquier letra o dígito Unicode |
+| Finales no previstos se rechazaban | `endSection` solo tenía los 8 motivos vistos en nuestros logs, pero el juego escribe siempre `[motivo]. [jugador] wins.` con un motivo libre | Nueva alternativa `otherEndReason playerName WINS DOT`, que acepta cualquier motivo |
+
+El traductor reconoce por palabras clave los motivos nuevos más probables (mazo del rival agotado, tiempo agotado...) y, si no encaja ninguno, cita el motivo del log: «¡La victoria es para X! El registro da como motivo «...»». Comprobado con los 19 logs (mismas retransmisiones que antes con la misma semilla), los 6 de `logs_de_error` (los 5 erróneos se siguen rechazando) y logs modificados con `ÈricTwo`, `ÑandúÇö`, `Opponent's deck ran out of cards.`, `Opponent ran out of time.`, `Opponent's time ran out.`, y un motivo inventado. La batería de la PL1 (`testBateria`) sigue dando 19/19 y `mainPokemon` rechaza los logs erróneos.
 
 ## Limitaciones
 

@@ -402,6 +402,13 @@ public class PokemonTCGBaseVisitor<T> extends AbstractParseTreeVisitor<T> implem
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
+	@Override public T visitOtherEndReason(PokemonTCGParser.OtherEndReasonContext ctx) { return visitChildren(ctx); }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
 	@Override public T visitEndSection(PokemonTCGParser.EndSectionContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}

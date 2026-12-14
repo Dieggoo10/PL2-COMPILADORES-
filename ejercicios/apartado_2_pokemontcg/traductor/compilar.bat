@@ -1,5 +1,5 @@
 @echo off
-rem Genera el analizador con ANTLR (gramatica de la PL1, sin cambios) y compila el traductor (Windows).
+rem Genera el analizador con ANTLR (gramatica de la PL1 corregida) y compila el traductor (Windows).
 rem Hace falta un JDK (java y javac en el PATH).
 setlocal
 cd /d "%~dp0"

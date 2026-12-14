@@ -292,6 +292,10 @@ checkupSection
     : POKEMON_CHECKUP NL (damageCounterAction | subLine)*
     ;
 
+otherEndReason
+    : (~(NL | WINS))+?
+    ;
+
 endSection
     : ALL_PRIZE_CARDS_TAKEN playerName WINS DOT NL*
     | OPPONENT_TOOK_ALL_PRIZES playerName WINS DOT NL*
@@ -301,6 +305,8 @@ endSection
     | KNOCKED_OUT_NO_BENCH playerName WINS DOT NL*
     | NO_BENCHED_POKEMON playerName WINS DOT NL*
     | DECK_OUT playerName WINS DOT NL*
+    // Cualquier otro motivo: el juego escribe siempre "[motivo]. [jugador] wins."
+    | otherEndReason playerName WINS DOT NL*
     ;
 
 /* --- REFERENCIAS Y NOMBRES --- */
@@ -639,7 +645,8 @@ ATTACK_WORD
     | 'Cursed' | 'Blast' | 'Scratch'
     ;
 
-ID: [á-úa-zA-Z0-9_]+;
+// Cualquier letra o dígito Unicode (nombres como ÈricTwo o Ñandú).
+ID: [\p{L}\p{N}_]+;
 
 NL: ('\r'? '\n')+;
 

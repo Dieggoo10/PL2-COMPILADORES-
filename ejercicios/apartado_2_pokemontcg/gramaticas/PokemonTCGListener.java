@@ -557,6 +557,16 @@ public interface PokemonTCGListener extends ParseTreeListener {
 	 */
 	void exitCheckupSection(PokemonTCGParser.CheckupSectionContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link PokemonTCGParser#otherEndReason}.
+	 * @param ctx the parse tree
+	 */
+	void enterOtherEndReason(PokemonTCGParser.OtherEndReasonContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PokemonTCGParser#otherEndReason}.
+	 * @param ctx the parse tree
+	 */
+	void exitOtherEndReason(PokemonTCGParser.OtherEndReasonContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link PokemonTCGParser#endSection}.
 	 * @param ctx the parse tree
 	 */

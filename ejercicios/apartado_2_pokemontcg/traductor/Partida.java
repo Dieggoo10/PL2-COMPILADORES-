@@ -65,6 +65,7 @@ public class Partida {
     public final List<Evento> preparacion = new ArrayList<>();
     public final List<Turno> turnos = new ArrayList<>();
     public Evento fin;                                          // null si el log no trae la línea final
+    public String motivoFin;                                    // texto del motivo si no es uno de los conocidos
     public final Map<String, Categoria> categorias = new HashMap<>();
 
     // ------------------------------------------------------------------
@@ -106,6 +107,14 @@ public class Partida {
                 p.fin = p.evento(c);
                 // El motivo es la primera palabra-token (ALL_PRIZE_CARDS_TAKEN, OPPONENT_CONCEDED...).
                 p.fin.energia = PokemonTCGLexer.VOCABULARY.getSymbolicName(c.getStart().getType());
+                PokemonTCGParser.OtherEndReasonContext otro = ((PokemonTCGParser.EndSectionContext) c).otherEndReason();
+                if (otro != null) {
+                    // Motivo no previsto en la gramática: se guarda su texto tal cual.
+                    p.fin.energia = "OTRO";
+                    p.motivoFin = otro.getStart().getInputStream().getText(
+                            org.antlr.v4.runtime.misc.Interval.of(otro.getStart().getStartIndex(),
+                                                                  otro.getStop().getStopIndex()));
+                }
             }
         }
         return p;

@@ -1068,6 +1068,37 @@ public class Narrador {
     // Final
     // =================================================================
 
+    /**
+     * Motivo de final que la gramática no conoce por su nombre (el juego escribe
+     * siempre "[motivo]. [jugador] wins."). Se reconoce por palabras clave y, si
+     * no encaja con ninguna, se cita el motivo tal como viene en el log.
+     */
+    private String finDesconocido(String motivo) {
+        String m = motivo == null ? "" : motivo.toLowerCase();
+        if (m.contains("deck") && (m.contains("ran out") || m.contains("no cards"))) {
+            return "¡{P} se queda sin cartas en el mazo, y eso le da la victoria a {G}!";
+        }
+        if (m.contains("time")) {
+            return v.elige("finTiempo", "¡a {P} se le acaba el tiempo! La victoria es para {G}",
+                    "¡el reloj juega en contra de {P}, y {G} se lleva la victoria!");
+        }
+        if (m.contains("conced")) {
+            return "¡{P} se rinde! La victoria es para {G}";
+        }
+        if (m.contains("prize")) {
+            return "¡{G} se lleva todos sus premios y, con ellos, la victoria!";
+        }
+        if (m.contains("bench")) {
+            return "¡{P} se queda sin Pokémon en la banca para sustituir a su activo! La victoria es para {G}";
+        }
+        if (m.contains("knocked out")) {
+            return "¡se acabó! {G} gana la partida al dejar a {P} sin ningún Pokémon en juego";
+        }
+        String cita = motivo == null ? "" : motivo.trim().replaceAll("\\.$", "");
+        return cita.isEmpty() ? "¡la victoria es para {G}!"
+                : "¡la victoria es para {G}! El registro da como motivo «" + cita + "»";
+    }
+
     private void narrarFinal() {
         turnoDe = null;
         String ganador = p.fin != null ? p.fin.jugador() : null;
@@ -1099,7 +1130,7 @@ public class Narrador {
         } else if (motivo.equals("DECK_OUT")) {
             s = "¡{P} se queda sin cartas en el mazo, y eso le da la victoria a {G}!";
         } else {
-            s = "¡la victoria es para {G}!";
+            s = finDesconocido(p.motivoFin);
         }
         int nTurnos = p.turnos.size();
         frases.add(Texto.frase(Texto.rellenar(s, "G", ganador, "P", perdedor == null ? "su rival" : perdedor)));

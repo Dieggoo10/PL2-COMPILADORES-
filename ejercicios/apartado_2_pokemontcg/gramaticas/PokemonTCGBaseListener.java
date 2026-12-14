@@ -676,6 +676,18 @@ public class PokemonTCGBaseListener implements PokemonTCGListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterOtherEndReason(PokemonTCGParser.OtherEndReasonContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitOtherEndReason(PokemonTCGParser.OtherEndReasonContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterEndSection(PokemonTCGParser.EndSectionContext ctx) { }
 	/**
 	 * {@inheritDoc}

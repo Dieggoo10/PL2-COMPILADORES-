@@ -340,6 +340,12 @@ public interface PokemonTCGVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitCheckupSection(PokemonTCGParser.CheckupSectionContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link PokemonTCGParser#otherEndReason}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitOtherEndReason(PokemonTCGParser.OtherEndReasonContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link PokemonTCGParser#endSection}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
