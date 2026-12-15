@@ -959,7 +959,10 @@ public class Narrador {
                     if (d.carta(0) != null) return Texto.mayuscula(d.carta(0)) + " se va al descarte desde " + de;
                     return Texto.cartas(d.num(0)) + " " + dePokemon(d.ref(0), actor) + " acaban en el descarte";
                 }
-                if (d.carta(0) != null) return v.elige("descarta1", "descarta ", "tira al descarte ", "se deshace de ") + objeto(d.carta(0));
+                if (d.carta(0) != null) {
+                    String verbo = v.elige("descarta1", "descarta ", "tira al descarte ", "se deshace de ");
+                    return verbo + (verbo.startsWith("se deshace") ? d.carta(0) : objeto(d.carta(0)));
+                }
                 return v.elige("descartaN", "descarta ", "tira al descarte ", "se deshace de ") + Texto.cartas(d.num(0)) + entreParentesis(d.lista);
             }
             case "subLineAttach":
